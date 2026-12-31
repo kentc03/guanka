@@ -2242,7 +2242,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.35';
+var QB_VER='2026-12-31.36';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2504,41 +2504,22 @@ function subStars(subId){
   return {got:got,max:max};
 }
 
-/* ============ 视图历史 + 左缘滑动返回 ============ */
-var HIST=[];
-function navSnap(){return {v:S.view,sub:S.sub,unit:S.unit,mode:S.mode,mmSub:S.mmSub,name:S.unit?S.unit:''}}
-var _inBack=false;
-function navNote(){
-  var n=navSnap();
-  if(!S._nav){S._nav=n;return}
-  var o=S._nav;
-  if(!_inBack){
-    var ch=(o.v!==n.v)||(o.v==='quiz'&&o.unit!==n.unit);
-    var last=HIST[HIST.length-1];
-    if(ch&&!(last&&last.v===o.v&&last.unit===o.unit&&last.sub===o.sub)){
-      HIST.push(o);if(HIST.length>30)HIST.shift();
-    }
-  }
-  S._nav=n;
+/* ============ 层级返回：只往上一级，不记历史 ============ */
+function parentView(){
+  if(S.view==='quiz')return (S.mode==='wrong')?'wrong':(S.unit?'unit':'subject');
+  if(S.view==='unit')return 'subject';
+  if(S.view==='subject')return 'home';
+  return 'home';
 }
-function goBack(silent){
+function goUp(silent){
   var wasQuiz=(S.view==='quiz'),_qTot=wasQuiz?qsOf(S.unit,S.mode).length:0,_qDone=(S.ans?S.ans.length:0);
-  if(wasQuiz){
-    try{progSave()}catch(e){}
-  }
-  if(!HIST.length){
-    if(S.view!=='home'){S.view='home';_inBack=true;render();_inBack=false;window.scrollTo(0,0);if(!silent)toast('回到首页');return true}
-    if(!silent)toast('已经在首页啦');
-    return false
-  }
-  var l=HIST.pop();
-  S.view=l.v;S.sub=l.sub||S.sub;S.mode=l.mode||S.mode;S.mmSub=l.mmSub||S.mmSub;
-  if(l.unit)S.unit=l.unit;
-  _inBack=true;render();_inBack=false;window.scrollTo(0,0);
+  if(wasQuiz){try{progSave()}catch(e){}}
+  if(S.view==='home'){if(!silent)toast('已经在首页啦');return false}
+  S.view=parentView();render();window.scrollTo(0,0);
   if(!silent&&wasQuiz&&_qTot)toast('进度已保存：'+_qDone+'/'+_qTot+' 题，下次点同一关接着做');
   return true
 }
-/* 屏幕左缘起手、向右滑 ≥64px 且横向为主 → 返回上一页 */
+/* 屏幕左缘起手、向右滑 ≥64px 且横向为主 → 返回上一层级 */
 function bindSwipeBack(){
   if(document.getElementById('swHint'))return;
   var hd=document.createElement('div');
@@ -2563,14 +2544,13 @@ function bindSwipeBack(){
     if(!on)return;
     on=false;hide();
     var t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
-    if(dx>=64&&dy<80&&Date.now()-st<2600)goBack(false);
+    if(dx>=64&&dy<80&&Date.now()-st<2600)goUp(false);
   },{passive:true});
   document.addEventListener('touchcancel',function(){on=false;hide()},{passive:true});
 }
 
 /* ============ 渲染 ============ */
 function render(){
-  navNote();
   var el=document.getElementById('app'),h='';
   if(S.view==='home')h=viewHome();
   else if(S.view==='subject')h=viewSubject();
@@ -3191,7 +3171,7 @@ function bindQuiz(){
     var total=list.length,done=S.ans.length;
     progSave();
     if(done&&done<total)toast('进度已保存：第 '+done+'/'+total+' 题，下次点同一关接着做');
-    S.view=(S.mode==='wrong')?'wrong':'subject';_inBack=true;render();_inBack=false;window.scrollTo(0,0)
+    goUp(true)
   }});
 }
 
@@ -3966,7 +3946,7 @@ function bindUnits(){
     }
   });
   document.querySelectorAll('[data-back]').forEach(function(e){
-    e.onclick=function(){goBack(true)}
+    e.onclick=function(){goUp(true)}
   });
   var tb=document.getElementById('tipBtn');
   if(tb)tb.onclick=function(){
