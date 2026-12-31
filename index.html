@@ -296,6 +296,58 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 
 
 /* 底部导航 */
+/* ===== 等级条 / 成就墙 / 滑动动画（第一〇二节） ===== */
+#app{will-change:transform}
+.hm-lv{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.hm-lv .b{font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.hm-lv .bar{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.3);overflow:hidden;min-width:40px}
+.hm-lv .bar i{display:block;height:100%;background:#ffd977;border-radius:999px;transition:width .35s ease}
+.hm-lv .t{font-size:11px;color:rgba(255,255,255,.92);white-space:nowrap}
+html[data-theme="sticker"] .hm-lv .b{border-width:2px;border-color:#20242E;background:#fff;color:#20242E}
+html[data-theme="sticker"] .hm-lv .bar{background:#fff;border:2px solid #20242E;height:9px}
+html[data-theme="sticker"] .hm-lv .bar i{background:#20242E}
+html[data-theme="sticker"] .hm-lv .t{color:#20242E;font-weight:600}
+.lvwrap{display:flex;align-items:center;gap:13px}
+.lvbdg{width:58px;height:56px;flex:0 0 58px;border-radius:16px;background:linear-gradient(160deg,#37896a,#17492f);color:#fff;display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:2px;font-weight:700;font-size:11px;line-height:1;letter-spacing:.3px;padding-top:2px}
+.lvbdg b{font-size:25px;line-height:1;letter-spacing:0}
+.lvmain{flex:1;min-width:0}
+.lvmain .t1{font-size:14.5px;font-weight:700;color:#22252b}
+.lvmain .t2{font-size:11.5px;color:#8a8578;margin-top:3px;line-height:1.5}
+.lvbar2{height:8px;border-radius:999px;background:#eeece4;overflow:hidden;margin-top:9px}
+.lvbar2 i{display:block;height:100%;background:linear-gradient(90deg,#58b184,#1f5e43);border-radius:999px}
+.achh{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ach{background:#faf9f5;border:1px solid #ecebe4;border-radius:12px;padding:9px 5px;text-align:center;min-width:0}
+.ach .ic{font-size:19px;line-height:1.15}
+.ach .nm{font-size:11px;color:#3f3f45;margin-top:4px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach .st{font-size:9.5px;color:#a9a49a;margin-top:3px;line-height:1.35}
+.ach.off{opacity:.45;filter:grayscale(1)}
+.ach.on{background:#f1f9f2;border-color:#cfe8d4}
+.ach.on .nm{color:#1f6b3d}
+.ach.on .st{color:#54a06f}
+.ach.off{opacity:.58;filter:grayscale(.85)}
+.lvnext{font-size:11.5px;font-weight:600;color:#7a5c14;background:#fff7e2;border:1px solid #f2dfa4;border-radius:9px;padding:6px 9px;margin-top:11px}
+.lvnext b{color:#8a6a1f}
+/* 描边主题 */
+html[data-theme="sticker"] .lvbdg{border:2.5px solid #20242E;border-radius:14px;box-shadow:3px 3px 0 #20242E}
+html[data-theme="sticker"] .lvbar2{background:#fff;border:2px solid #20242E;height:10px}
+html[data-theme="sticker"] .lvbar2 i{background:#20242E}
+html[data-theme="sticker"] .ach{border:2px solid #20242E;border-radius:10px;background:#fff}
+html[data-theme="sticker"] .ach.on{background:#eaf6ee}
+html[data-theme="sticker"] .ach.off{opacity:.7}
+html[data-theme="sticker"] .lvnext{background:#fff;border:2px solid #20242E;color:#20242E;box-shadow:2px 2px 0 #20242E}
+/* 动漫主题 */
+html[data-theme="anime"] .lvbdg{background:linear-gradient(160deg,#7f8dff,#b06dff);border-radius:18px;box-shadow:0 6px 16px rgba(120,110,255,.28)}
+html[data-theme="anime"] .lvbar2{background:rgba(140,140,220,.18)}
+html[data-theme="anime"] .lvbar2 i{background:linear-gradient(90deg,#8ea2ff,#c07bff)}
+html[data-theme="anime"] .ach{background:#fbfaff;border-color:#e7e2fb}
+html[data-theme="anime"] .ach.on{background:#f2f0ff;border-color:#d7d0fb}
+html[data-theme="anime"] .ach.on .nm{color:#5d4bc4}
+html[data-theme="anime"] .ach.on .st{color:#8b7ad8}
+html[data-theme="anime"] .lvnext{background:#f6f3ff;border-color:#dcd4fb;color:#5d4bc4}
+html[data-theme="anime"] .lvnext b{color:#7a63d8}
+.xpline{display:inline-flex;align-items:center;gap:6px;background:#fff7e2;border:1px solid #f2dfa4;color:#8a6a1f;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;margin-top:13px}
+@keyframes slideInL{from{opacity:.5;transform:translate3d(-24px,0,0)}to{opacity:1;transform:none}}
+.slidein{animation:slideInL .22s ease}
 #swHint{position:fixed;left:0;top:50%;width:46px;height:46px;border-radius:23px;background:rgba(255,255,255,.96);
   box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;
   font-size:26px;line-height:1;color:#1f5e43;pointer-events:none;z-index:60;
@@ -2242,7 +2294,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.36';
+var QB_VER='2026-12-31.37';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2279,7 +2331,7 @@ function load(){
           dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1),
           time:d.time||0,timeDay:d.timeDay||{d:'',s:0},defV:d.defV||'',gen:d.gen||''
           ,avatar:d.avatar||'fox'
-          ,mnOpen:d.mnOpen||{},mnSeen:d.mnSeen||{}};
+          ,mnOpen:d.mnOpen||{},mnSeen:d.mnSeen||{},ach:d.ach||{},hadWrong:d.hadWrong||0};
   /* 存档代 GEN：一次性把学习记录清零（进度/星级/错题/统计/累计时长/愿望/提交日志），
      主题与自测、设备等偏好保留，之后照常累积 */
   if(r.gen!==GEN){
@@ -2519,34 +2571,64 @@ function goUp(silent){
   if(!silent&&wasQuiz&&_qTot)toast('进度已保存：'+_qDone+'/'+_qTot+' 题，下次点同一关接着做');
   return true
 }
-/* 屏幕左缘起手、向右滑 ≥64px 且横向为主 → 返回上一层级 */
+/* 屏幕左缘起手、向右滑 → 整页跟手，松手过阈值就返回上一层级（第一〇二节：改跟手） */
 function bindSwipeBack(){
   if(document.getElementById('swHint'))return;
   var hd=document.createElement('div');
   hd.id='swHint';hd.innerHTML='<span>‹</span>';
   document.body.appendChild(hd);
-  var sx=0,sy=0,st=0,on=false;
+  var sx=0,sy=0,st=0,on=false,moved=false,busy=false;
+  function app(){return document.getElementById('app')}
+  function tab(){return document.getElementById('tab')}
   function hide(){hd.className='';hd.style.opacity=0;hd.style.transform='translate(-46px,-50%) scale(.86)'}
   function show(p){hd.className='on';hd.style.opacity=Math.min(.95,0.35+p);hd.style.transform='translate('+(8*p)+'px,-50%) scale('+(0.86+0.14*p)+')'}
+  function clear(){var a=app(),t=tab();a.style.transition='';a.style.transform='';t.style.transition='';t.style.transform=''}
   document.addEventListener('touchstart',function(e){
     var m=document.getElementById('avMask');
-    if(e.touches.length!==1||(m&&m.className.indexOf('on')>=0))return;
+    if(busy||e.touches.length!==1||(m&&m.className.indexOf('on')>=0))return;
     var t=e.touches[0];
-    sx=t.clientX;sy=t.clientY;st=Date.now();on=(sx<64);
+    sx=t.clientX;sy=t.clientY;st=Date.now();moved=false;on=(sx<64);
+    if(on){var a=app(),b=tab();a.style.transition='none';b.style.transition='none'}
   },{passive:true});
   document.addEventListener('touchmove',function(e){
     if(!on||e.touches.length!==1)return;
     var t=e.touches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
-    if(dy>70&&dy>Math.abs(dx)){on=false;hide();return}
-    if(dx>8)show(Math.min(dx/150,1));
+    if(dy>18&&dy>Math.abs(dx)){on=false;hide();clear();return}
+    if(dx<=0)return;
+    if(dx>6)moved=true;
+    var k=dx*0.88;
+    var a=app(),b=tab();
+    a.style.transform='translate3d('+k+'px,0,0)';
+    b.style.transform='translate3d('+(k*0.5)+'px,0,0)';
+    show(Math.min(dx/150,1));
   },{passive:true});
   document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t?(t.clientX-sx):0,dy=t?Math.abs(t.clientY-sy):0;
     if(!on)return;
     on=false;hide();
-    var t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);
-    if(dx>=64&&dy<80&&Date.now()-st<2600)goUp(false);
+    var a=app(),b=tab();
+    var ok=moved&&dx>=64&&dy<80&&(Date.now()-st)<2600;
+    if(ok){
+      busy=true;
+      a.style.transition='transform .17s cubic-bezier(.22,.7,.3,1)';
+      b.style.transition='transform .17s cubic-bezier(.22,.7,.3,1)';
+      a.style.transform='translate3d(102%,0,0)';
+      b.style.transform='translate3d(60%,0,0)';
+      setTimeout(function(){
+        a.style.transition='none';b.style.transition='none';
+        a.style.transform='';b.style.transform='';
+        goUp(false);
+        if(a.classList){a.classList.add('slidein');setTimeout(function(){a.classList.remove('slidein')},240)}
+        busy=false;
+      },168);
+    }else{
+      a.style.transition='transform .2s cubic-bezier(.22,.8,.28,1)';
+      b.style.transition='transform .2s cubic-bezier(.22,.8,.28,1)';
+      a.style.transform='';b.style.transform='';
+      setTimeout(function(){a.style.transition='';b.style.transition=''},220);
+    }
   },{passive:true});
-  document.addEventListener('touchcancel',function(){on=false;hide()},{passive:true});
+  document.addEventListener('touchcancel',function(){on=false;hide();clear()},{passive:true});
 }
 
 /* ============ 渲染 ============ */
@@ -2653,6 +2735,7 @@ function achOn(k){
   return !!a[k]
 }
 function achCount(){var n=0;HM_ACH.forEach(function(m){if(achOn(m[0]))n++});return n}
+function achCountAll(){var n=0;achList(achStats()).forEach(function(x){if(x.on)n++});return n}
 /* 上次没做完的那一关（用于"继续上次 · 第 N 题"） */
 function resumeInfo(){
   var best=null;
@@ -2813,6 +2896,7 @@ function viewHome(){
   var eta=rec?(rec.cont?('⏱ 还剩 '+(rec.n-(rec.done||0))+' 题 · 约 '+Math.max(1,Math.round((rec.n-(rec.done||0))*0.4))+' 分钟'):('⏱ 约 2 分钟 · 推荐 '+subOf(rec.u.s).n+'·'+unitWhere(rec.u))):'⏱ 约 2 分钟 · 先选一科';
   h+='<div class="hm-hero"><div class="hm-hr"><span class="hm-tag">今日任务</span>'
    +'<span class="hm-eta">'+eta+'</span></div>'
+   +'<div class="hm-lv">'+lvHome()+'</div>'
    +'<h2>完成 1 关，就算今天赢了</h2>'
    +'<p class="hm-subtxt">不用刷很多，每天一点点，错题会自己变少。</p>'
    +'<div class="hm-chips">'
@@ -2842,8 +2926,8 @@ function viewHome(){
    +'<div class="ar">›</div></div>';
 
   /* 闯关成就 */
-  var ac=achCount();
-  h+='<div class="hm-ach"><div class="ah"><b>闯关成就</b><span>'+ac+' / 4</span></div><div class="ar4">';
+  var ac=achCountAll();
+  h+='<div class="hm-ach" id="hmAchGo"><div class="ah"><b>闯关成就</b><span>'+ac+' / '+ACH.length+' ›</span></div><div class="ar4">';
   HM_ACH.forEach(function(m){
     var on=achOn(m[0]);
     h+='<div><div class="bg'+(on?' on':'')+'">'+m[1]+'</div><div class="at'+(on?' on':'')+'">'+m[2]+'</div></div>';
@@ -3100,9 +3184,15 @@ function bindQuiz(){
         else if(i===pos)x.classList.add('no');
         else x.classList.add('dim');
       });
+      var _xpPre=xpOf();
       ST.stat.n++;if(ok)ST.stat.r++;
       var w=ST.wrong[q.id]||null;
       dayAdd(!w,ok);                                  /* 没进过错题本＝第一次做，算"新做" */
+      setTimeout(function(){
+        checkAch();
+        var a1=lvlOf(_xpPre),b1=lvlOf(xpOf());
+        if(b1.lv>a1.lv)setTimeout(function(){toast('升级！Lv.'+b1.lv+' '+b1.name)},900);
+      },600);
       var cleared=0,stillLeft=0;
       if(!ok){
         w=w||{n:0,streak:0,reps:0,ivl:0,due:0,firstOk:0,cause:'',causes:{},my:''};
@@ -3217,6 +3307,7 @@ function pickEncourage(st,mode){
 }
 
 function finish(u,list){
+  var _xp0=xpOf();
   progClear(S.mode==='wrong'?'wrong':((u?u.id:'')+'-'+S.mode));
   var right=S.ans.filter(function(a){return a.ok}).length;
   var wrongN=S.ans.filter(function(a){return !a.ok}).length;
@@ -3240,8 +3331,9 @@ function finish(u,list){
     qsnap={list:ST.q.list.slice(),pos:ST.q.pos,mode:ST.q.mode,sub:ST.q.sub};
   }
   S.lastRes={right:right,wrongN:wrongN,total:total,st:st,u:u,mode:S.mode,ans:S.ans.slice(),
-    q:qsnap,enc:pickEncourage(st,S.mode)};
+    q:qsnap,enc:pickEncourage(st,S.mode),xp0:_xp0};
   S.ans=[];S.view='result';render();window.scrollTo(0,0);
+  checkAch();
 }
 
 function viewResult(){
@@ -3253,6 +3345,11 @@ function viewResult(){
   h+='<div class="grid2"><div><b>'+r.right+'/'+r.total+'</b><span>答对</span></div>'
    +'<div><b>'+Math.round(r.right/r.total*100)+'%</b><span>正确率</span></div>'
    +'<div><b>'+r.wrongN+'</b><span>进错题本</span></div></div>';
+  (function(){
+    if(typeof r.xp0!=='number')return;
+    var g=r.right*10+(r.total-r.right)*4+15,a=lvlOf(r.xp0),b=lvlOf(xpOf());
+    h+='<div class="xpline">+'+g+' XP'+(b.lv>a.lv?(' · 升到 Lv.'+b.lv+' '+b.name):(' · 距 Lv.'+(b.lv+1)+' 还差 '+b.tonext))+'</div>';
+  })();
   if(r.u&&r.u.zj)h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e;margin:14px 0 0">本份覆盖：'+r.u.d+'。答错的题已进错题本，可以按它对应的章节回课本查。</div>';
   var _acc=Math.round(r.right/r.total*100);
   var _isBase=(r.mode==='base'&&r.u&&!r.u.zj&&!r.u.cu&&!r.u.mz);
@@ -3587,6 +3684,107 @@ function reportText(){
   }
   return L.join('\n');
 }
+/* ===== 等级（XP）与成就墙（第一〇二节） ===== */
+var LVS=[[0,'启程'],[120,'入门'],[300,'上路'],[560,'熟练'],[900,'进阶'],[1300,'高手'],[1800,'学霸'],[2400,'大师'],[3100,'学神'],[4000,'传说']];
+function achStats(){
+  var o={done:0,three:0,adv3:0,bySub:{},subs:0};
+  Object.keys(ST.star||{}).forEach(function(k){
+    var v=ST.star[k]||0;if(!v)return;
+    var p=k.lastIndexOf('-'),uid=(p>0?k.slice(0,p):k),md=(p>0?k.slice(p+1):'base'),u=null,i;
+    o.done++;if(v>=3)o.three++;if(v>=3&&md==='adv')o.adv3++;
+    for(i=0;i<UNITS.length;i++){if(UNITS[i].id===uid){u=UNITS[i];break}}
+    if(u)o.bySub[u.s]=(o.bySub[u.s]||0)+1;
+  });
+  o.subs=Object.keys(o.bySub).length;
+  o.n=ST.stat.n||0;o.r=ST.stat.r||0;o.wrong=Object.keys(ST.wrong||{}).length;
+  o.time=ST.time||0;o.streak=streakDays();o.hour=(new Date()).getHours();
+  o.bestDay=0;Object.keys(ST.day||{}).forEach(function(k){var f=ST.day[k]&&ST.day[k].fin||0;if(f>o.bestDay)o.bestDay=f});
+  return o
+}
+function xpOf(){
+  var o=achStats();
+  return o.r*10+(o.n-o.r)*4+o.done*15+Math.floor(o.time/60)
+}
+function lvlOf(xp){
+  var i=0;
+  for(i=LVS.length-1;i>=0;i--){if(xp>=LVS[i][0])break}
+  if(i<0)i=0;
+  var cur=LVS[i],next=LVS[i+1]||null;
+  var span=next?(next[0]-cur[0]):1;
+  return {lv:i+1,name:cur[1],xp:xp,next:next,
+    tonext:next?Math.max(0,next[0]-xp):0,
+    pct:next?Math.max(0,Math.min(1,(xp-cur[0])/span)):1}
+}
+var ACH=[
+ {id:'a1',ic:'🚩',n:'旗开得胜',d:'完成第 1 小关',f:function(o){return o.done>=1}},
+ {id:'a5',ic:'🎯',n:'小有所成',d:'完成 5 小关',f:function(o){return o.done>=5}},
+ {id:'a15',ic:'🔥',n:'越战越勇',d:'完成 15 小关',f:function(o){return o.done>=15}},
+ {id:'fd3',ic:'⚡',n:'一日三关',d:'一天里完成 3 关',f:function(o){return o.bestDay>=3}},
+ {id:'p3',ic:'⭐',n:'满星一关',d:'某关拿满三星',f:function(o){return o.three>=1}},
+ {id:'p5',ic:'🌟',n:'五星连闪',d:'5 个关卡满星',f:function(o){return o.three>=5}},
+ {id:'subs',ic:'🧭',n:'五科登门',d:'每科各完成 1 关',f:function(o){return o.subs>=5}},
+ {id:'q100',ic:'📚',n:'百题斩',d:'累计答满 100 题',f:function(o){return o.n>=100}},
+ {id:'q300',ic:'📖',n:'三百题斩',d:'累计答满 300 题',f:function(o){return o.n>=300}},
+ {id:'clr',ic:'🧹',n:'错题清零',d:'做满 30 题且错题本空',f:function(o){return o.n>=30&&o.wrong===0}},
+ {id:'d3',ic:'📅',n:'连续三天',d:'连续 3 天完成关卡',f:function(o){return o.streak>=3}},
+ {id:'d7',ic:'🗓️',n:'连续七天',d:'连续 7 天完成关卡',f:function(o){return o.streak>=7}},
+ {id:'adv3',ic:'🏔',n:'拔高满分',d:'任一拔高关三星',f:function(o){return o.adv3>=1}},
+ {id:'t60',ic:'⏱',n:'一小时',d:'累计练习 60 分钟',f:function(o){return o.time>=3600}},
+ {id:'early',ic:'🌅',n:'早起鸟',d:'早上 6–8 点做过题',f:function(o){return o.hour>=6&&o.hour<8&&o.n>0}}
+];
+function achList(o){return ACH.map(function(a){return {a:a,on:!!a.f(o)}})}
+/* 可量化的成就：当前进度 / 目标（用于"下一枚"提示） */
+function achProg(o){
+  return {a1:[o.done,1],a5:[o.done,5],a15:[o.done,15],fd3:[o.bestDay,3],p3:[o.three,1],p5:[o.three,5],
+    subs:[o.subs,5],q100:[o.n,100],q300:[o.n,300],clr:[o.wrong?0:o.n,30],
+    d3:[o.streak,3],d7:[o.streak,7],adv3:[o.adv3,1],t60:[Math.floor(o.time/60),60],early:[0,1]}
+}
+function nextAch(o){
+  var list=achList(o),pg=achProg(o),best=null,bestR=-1;
+  list.forEach(function(x){
+    if(x.on)return;
+    var p=pg[x.a.id];if(!p||!p[1])return;
+    var r=Math.min(1,p[0]/p[1]);
+    if(r>bestR){bestR=r;best={a:x.a,cur:p[0],need:p[1],r:r}}
+  });
+  return best
+}
+function checkAch(silent){
+  var list=achList(achStats()),un=[];
+  ST.ach=ST.ach||{};
+  list.forEach(function(x){if(x.on&&!ST.ach[x.a.id]){ST.ach[x.a.id]=1;un.push(x.a)}});
+  if(un.length)save();
+  if(!silent&&un.length)un.forEach(function(a,i){
+    setTimeout(function(){toast('解锁成就 '+a.ic+' '+a.n)},150+i*1200);
+  });
+  return un
+}
+function lvHome(){
+  var xp=xpOf(),l=lvlOf(xp);
+  return '<span class="b">Lv.'+l.lv+' '+l.name+'</span>'
+    +'<div class="bar"><i style="width:'+Math.round(l.pct*100)+'%"></i></div>'
+    +'<span class="t">'+(l.next?('还差 '+l.tonext+' 升 Lv.'+(l.lv+1)):'已到顶')+'</span>'
+}
+function lvCard(){
+  var xp=xpOf(),l=lvlOf(xp),list=achList(achStats());
+  var got=list.filter(function(x){return x.on}).length;
+  var h='<div class="card" style="padding:16px"><div class="lvwrap">'
+   +'<div class="lvbdg"><span>LV</span><b>'+l.lv+'</b></div>'
+   +'<div class="lvmain"><div class="t1">'+l.name+' · 共 '+xp+' XP</div>'
+   +'<div class="t2">'+(l.next?('距 Lv.'+(l.lv+1)+' '+(l.next[1])+' 还差 '+l.tonext+' XP'):'已经是最高等级')+'<br>答对 1 题 +10 · 答错也算 +4 · 完成一关 +15<br>这是总等级（按 XP 累计）；学科页的 Lv 是那一科的星级等级</div>'
+   +'<div class="lvbar2"><i style="width:'+Math.round(l.pct*100)+'%"></i></div></div></div>';
+  h+='<div class="achh">'+list.map(function(x){
+      return '<div class="ach'+(x.on?' on':' off')+'" title="'+x.a.n+'：'+x.a.d+'">'
+        +'<div class="ic">'+x.a.ic+'</div><div class="nm">'+x.a.n+'</div>'
+        +'<div class="st">'+(x.on?'已解锁':x.a.d)+'</div></div>'
+    }).join('')+'</div>';
+  var na=nextAch(achStats());
+  h+='<div class="lvnext">'+(got>=ACH.length?'全部成就已解锁，厉害！':
+      ('下一枚：'+na.a.ic+' '+na.a.n+' · <b>'+na.cur+'/'+na.need+'</b>'))+'</div>';
+  h+='<div class="mut" style="font-size:11.5px;margin-top:6px">成就 '+got+'/'+ACH.length+' 个已解锁</div></div>';
+  return h
+}
+
 function viewReport(){
   var d=dayKey(),t=ST.day[d]||{n:0,r:0,new:0,rev:0},w7=last7(),arr=wrongListSorted();
   var h='<div class="hd"><h1>学习状态</h1><p>今天和近 7 天做了多少 · 每科到哪一步 · 哪些必须重讲</p></div>';
@@ -3596,6 +3794,7 @@ function viewReport(){
   h+='<div class="sec" style="margin:16px 0 8px">近 7 天</div>';
   h+='<div class="grid3"><div><b>'+(w7.new||0)+'</b><span>新做</span></div><div><b>'+(w7.rev||0)+'</b><span>复习</span></div><div><b>'+(w7.n?Math.round(w7.r/w7.n*100):0)+'%</b><span>正确率</span></div></div>';
   h+='</div>';
+  h+='<div class="sec">等级与成就</div>'+lvCard();
   h+='<div class="sec">按科</div><div class="card" style="padding:6px 16px">';
   SUB.forEach(function(s){
     var r=subReport(s);
@@ -3995,6 +4194,8 @@ function bindUnits(){
     var e2=document.getElementById(id);
     if(e2)e2.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)}
   });
+  var ag=document.getElementById('hmAchGo');
+  if(ag)ag.onclick=function(){S.view='report';render();window.scrollTo(0,0)};
   /* 刷新看新题：带时间戳绕过缓存，本地存档（进度/错题/星）不丢 */
   var hr=document.getElementById('hmReload');
   if(hr)hr.onclick=function(){
