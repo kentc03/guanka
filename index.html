@@ -264,6 +264,79 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
   color:#fff;font-size:13.5px;padding:10px 18px;border-radius:22px;z-index:99;
   opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;text-align:center}
 .toast.on{opacity:1}
+
+/* ===== 首页（第二十八节改版 / home_mockup）===== */
+.hm-top{display:flex;align-items:flex-end;gap:12px;padding:13px 0 2px}
+.hm-top .who{flex:1;min-width:0}
+.hm-top .dt{font-size:12.5px;color:#a0a0a5;letter-spacing:.3px}
+.hm-top h1{margin:4px 0 0;font-size:26px;line-height:1.25;letter-spacing:-.6px}
+.hm-top h1 em{font-style:normal}
+.hm-top .fox{width:50px;height:50px;flex:0 0 50px;border-radius:16px;background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;font-size:28px}
+.hm-hero{margin:10px 0 15px;border-radius:24px;padding:16px 16px 13px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#2f7a58 0%,#256b4c 48%,#1f5e43 100%);
+  box-shadow:0 8px 24px rgba(31,94,67,.22)}
+.hm-hero:before{content:"";position:absolute;right:-52px;top:-58px;width:190px;height:190px;
+  border-radius:50%;background:rgba(255,255,255,.09)}
+.hm-hero:after{content:"";position:absolute;right:-96px;top:52px;width:210px;height:210px;
+  border-radius:50%;background:rgba(255,255,255,.055)}
+.hm-hero>*{position:relative}
+.hm-hr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hm-tag{font-size:12.5px;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.22)}
+.hm-days{font-size:12.5px;color:rgba(255,255,255,.78)}
+.hm-hero h2{margin:0;font-size:22px;line-height:1.32;letter-spacing:-.5px;font-weight:700}
+.hm-hero .hm-subtxt{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+.hm-chips{display:flex;gap:7px;margin:11px 0 12px;flex-wrap:wrap}
+.hm-chip{font-size:12px;padding:6px 11px;border-radius:20px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);white-space:nowrap}
+.hm-chip.on{background:#fff;color:#256b4c;border-color:#fff;font-weight:600}
+.hm-main{width:100%;border:0;border-radius:20px;background:#fff;color:#1f5e43;font-size:17.5px;
+  font-weight:700;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;
+  font-family:inherit;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.10)}
+.hm-main:active{transform:scale(.985)}
+.hm-main i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#1f5e43;color:#fff;
+  font-size:17px;display:flex;align-items:center;justify-content:center}
+.hm-hint{font-size:12px;color:rgba(255,255,255,.72);text-align:center;margin:9px 0 0}
+.hm-rescue{display:flex;align-items:center;gap:8px;justify-content:center;margin:9px 0 0;
+  font-size:12px;color:rgba(255,255,255,.9);cursor:pointer}
+.hm-rescue b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hm-q{margin:11px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);
+  text-align:center;font-size:13px;color:rgba(255,255,255,.8)}
+.hm-h{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 9px}
+.hm-h b{font-size:18px;letter-spacing:-.3px}
+.hm-h span{font-size:12px;color:#a0a0a5}
+.hm-subs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.hm-sub{text-align:center;cursor:pointer;position:relative}
+.hm-sub .ic{height:56px;border-radius:19px;display:flex;align-items:center;justify-content:center;
+  font-size:27px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hm-sub .nn{font-size:12.5px;font-weight:600;margin-top:6px}
+.hm-sub .bd{position:absolute;top:-5px;right:0;font-size:10px;padding:1px 6px;border-radius:9px;
+  background:#e8674a;color:#fff;line-height:1.6;white-space:nowrap}
+.hm-sub .bd.cont{background:#2f7a58}
+.hm-sub .bd.done{background:#9a7326}
+.hm-sub:active .ic{transform:scale(.95)}
+.hm-card{display:flex;align-items:center;gap:13px;background:#fff;border-radius:19px;padding:12px 14px;
+  margin:14px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer}
+.hm-card .em{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:22px}
+.hm-card .tx{flex:1;min-width:0}
+.hm-card .tx b{display:block;font-size:15.5px}
+.hm-card .tx span{display:block;font-size:12.5px;color:#a0a0a5;margin-top:2px}
+.hm-card .ar{color:#c8c8cc;font-size:17px}
+.hm-ach{background:#fff;border-radius:19px;padding:12px 14px;margin:11px 0 0;
+  box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hm-ach .ah{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.hm-ach .ah b{font-size:15.5px}
+.hm-ach .ah span{font-size:12px;color:#a0a0a5}
+.hm-ach .ar4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.hm-ach .bg{height:43px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  font-size:23px;background:#f4f3ef;filter:grayscale(1) opacity(.42)}
+.hm-ach .bg.on{background:#fff6e3;filter:none;box-shadow:inset 0 0 0 1px #f3e2c0}
+.hm-ach .at{font-size:11px;color:#b0b0b5;margin-top:5px}
+.hm-ach .at.on{color:#8a6d3b;font-weight:600}
+.hm-more{text-align:center;font-size:12px;color:#b0b0b5;margin:13px 0 4px}
+.hm-more span{display:block;font-size:11.5px;color:#c4c4c8;margin-top:4px}
 </style>
 </head>
 <body>
@@ -1640,24 +1713,131 @@ function tabbar(){
   bs.forEach(function(b,i){b.onclick=function(){S.view=map[i][0];render();window.scrollTo(0,0)}});
 }
 
+/* ===== 首页（第二十八节：去仪表盘化 · 一个主任务一个主按钮 · 五科等宽一行）===== */
+var HM_ICON={geo:'🌏',bio:'🌿',his:'📜',chn:'📖',eng:'🎧'};
+var HM_ACH=[['first','🚩','首次通关'],['streak','🔥','连续 3 天'],['perfect','⭐','一关满星'],['clear','🛡','错题清空']];
+
+/* 今天做完了几关 / 挑战关是否完成（finish 里写，跨天自动归零） */
+function todayX(){return ST.day[dayKey()]||{}}
+function dayFin(isChal){
+  var k=dayKey(),x=ST.day[k]||{n:0,r:0,new:0,rev:0};
+  x.fin=(x.fin||0)+1;if(isChal)x.chal=(x.chal||0)+1;
+  ST.day[k]=x;save();
+}
+/* 连续天数：今天没做就从昨天往前数（不打断连续） */
+function streakDays(){
+  var n=0,d=new Date();
+  for(var i=0;i<90;i++){
+    var x=ST.day[dayKey(d)];
+    var has=x&&x.fin>0;
+    if(has){n++}else if(i>0){break}
+    d.setDate(d.getDate()-1)
+  }
+  return n
+}
+function achOn(k){
+  var a=ST.ach||{};
+  if(k==='streak')return streakDays()>=3;
+  return !!a[k]
+}
+function achCount(){var n=0;HM_ACH.forEach(function(m){if(achOn(m[0]))n++});return n}
+/* 上次没做完的那一关（用于"继续上次 · 第 N 题"） */
+function resumeInfo(){
+  var best=null;
+  Object.keys(ST.prog||{}).forEach(function(k){
+    if(k==='wrong')return;
+    var p=ST.prog[k];if(!p||!p.ans||!p.ans.length)return;
+    if(!best||(p.ts||0)>(best.p.ts||0))best={k:k,p:p}
+  });
+  if(!best)return null;
+  var i=best.k.lastIndexOf('-'),uid=best.k.slice(0,i),mode=best.k.slice(i+1);
+  var u=unitOf(uid);if(!u||!qsOf(uid,mode).length)return null;
+  return {uid:uid,mode:mode,u:u,qi:best.p.qi||0,n:qsOf(uid,mode).length}
+}
+/* 推荐一关：先做还没拿过星的科，按 地理→生物→历史→语文→英语 */
+function recInfo(){
+  var order=['geo','bio','his','chn','eng'],pick=null;
+  order.forEach(function(sid){
+    if(pick)return;
+    var list=UNITS.filter(function(u){return u.s===sid&&u.ready&&!u.zj&&!u.ts});
+    if(!list.length)return;
+    var fresh=list.filter(function(u){return !starOf(u.id,'base')})[0];
+    pick={uid:(fresh||list[0]).id,mode:'base',u:fresh||list[0]}
+  });
+  return pick
+}
+/* 统一入口：从首页直接进做题页，不绕科目页 */
+function openQuiz(uid,mode){
+  var list=qsOf(uid,mode);
+  if(!list.length){toast('这一关还没题');return}
+  S.unit=uid;S.mode=mode;S.preOpen=null;
+  var cont=progLoad(uid+'-'+mode,list);
+  S.permQ=null;S.view='quiz';render();window.scrollTo(0,0);
+  if(cont)toast('接着上次：第 '+(S.qi+1)+' 题 / 共 '+list.length+' 题');
+}
+function subBadge(sid){
+  var ss=subStars(sid);
+  if(ss.max&&ss.got>=ss.max)return ['已通关','done'];
+  var any=false;
+  UNITS.filter(function(u){return u.s===sid}).forEach(function(u){
+    if(starOf(u.id,'base')||starOf(u.id,'adv'))any=true;
+    var p=ST.prog[u.id+'-base']||ST.prog[u.id+'-adv'];
+    if(p&&p.ans&&p.ans.length)any=true;
+  });
+  return any?['继续','cont']:['新',''];
+}
+
 function viewHome(){
-  var days=daysLeft();
-  var h='<div class="hd"><h1>期末闯关</h1><p>烟台 · 初二上（七年上）· 五科全本 · 一关 5 题</p></div>';
-  h+='<div class="cd"><div class="n">'+days+'</div><div class="t"><b>离期末还有 '+days+' 天</b>按 10 天准备计划走，每天 30 题</div></div>';
-  h+='<div class="grid">';
+  var now=new Date(),days=daysLeft(),x=todayX();
+  var wn=wrongListSorted().length;
+  var res=resumeInfo(),rec=recInfo();
+  var wk=['周一','周二','周三','周四','周五','周六','周日'][now.getDay()===0?6:now.getDay()-1];
+  var q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  var h='<div class="hm-top"><div class="who"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+wk+'</div>'
+   +'<h1>今天也来闯一关吧 🌿</h1></div><div class="fox">🦊</div></div>';
+
+  /* 今日任务大卡 */
+  var c1=(x.fin||0)>0,c2=(x.rev||0)>0,c3=(x.chal||0)>0;
+  h+='<div class="hm-hero"><div class="hm-hr"><span class="hm-tag">今日任务</span>'
+   +'<span class="hm-days">距离期末 '+(days>0?days:0)+' 天</span></div>'
+   +'<h2>完成 1 关，就算今天赢了</h2>'
+   +'<p class="hm-subtxt">不用刷很多，每天一点点，错题会自己变少。</p>'
+   +'<div class="hm-chips">'
+   +'<span class="hm-chip'+(c1?' on':'')+'">'+(c1?'✓':'①')+' 热身 5 题</span>'
+   +'<span class="hm-chip'+(c2?' on':'')+'">'+(c2?'✓':'②')+' 复习错题</span>'
+   +'<span class="hm-chip'+(c3?' on':'')+'">'+(c3?'✓':'③')+' 挑战 1 关</span></div>'
+   +'<button class="hm-main" id="hmGo"><span>'+(res?'继续上次 · 第 '+(res.qi+1)+' 题':'开始今日第一关')+'</span><i>→</i></button>'
+   +'<div class="hm-hint">约 2 分钟 · 推荐：'+(rec?(subOf(rec.u.s).n+' · 第'+(rec.u.num||'')+'章'):'先选一科')+'</div>';
+  if(wn)h+='<div class="hm-rescue" id="hmWrong">错题本还有 <b>'+wn+' 道</b>在等你 ›</div>';
+  h+='<div class="hm-q">「'+q.t+'」<span style="opacity:.6"> '+q.s+'</span></div></div>';
+
+  /* 五科等宽一行 */
+  h+='<div class="hm-h"><b>选一科开始</b><span>五科 · 随时换</span></div><div class="hm-subs">';
   SUB.forEach(function(s){
-    var d=unitDone(s.id),w=wrongCountOf(s.id),ss=subStars(s.id);
-    var pct=d.b?Math.round(d.a/d.b*100):0;
-    h+='<div class="sub" data-sub="'+s.id+'"><i class="bar" style="background:'+s.c+'"></i>'
-      +'<span class="stars">★ '+ss.got+'/'+ss.max+'</span>'
-      +'<div class="nm">'+s.n+'</div><div class="vr">'+s.v+'</div>'
-      +'<div class="pg"><i style="width:'+pct+'%;background:'+s.c+'"></i></div>'
-      +'<div class="st"><span>已过 '+d.a+'/'+d.b+' 单元</span><span>错题 <em>'+w+'</em></span></div></div>';
+    var b=subBadge(s.id);
+    h+='<div class="hm-sub" data-sub="'+s.id+'"><div class="ic" style="background:'+s.c+'1a">'+HM_ICON[s.id]+'</div>'
+      +'<div class="nn">'+s.n+'</div><span class="bd '+(b[1]||'')+'">'+b[0]+'</span></div>';
   });
   h+='</div>';
-  h+='<div class="note"><b>关于这一版：</b>五科结构已按 2024 版教材目录搭好；每科<b>先填 1 个单元的完整题目</b>作为难度样板（共 55 题），其余单元按批次补。这批题刻意做到"四个选项都要读完、最长的那个不一定对"——你看难度够不够。<br><br><b>中途可以退出</b>：每一关的进度自动保存，下次点同一关就从上次那题接着做；做完一关自动清空。</div>';
-  return h;
+
+  /* 错题急救站 */
+  h+='<div class="hm-card" id="hmWrong2"><div class="em" style="background:#fdeceb">📕</div>'
+   +'<div class="tx"><b>错题急救站</b><span>'+(wn?('还有 '+wn+' 道在等你，去重做一遍'):'还没有错题，继续保持！')+'</span></div>'
+   +'<div class="ar">›</div></div>';
+
+  /* 闯关成就 */
+  var ac=achCount();
+  h+='<div class="hm-ach"><div class="ah"><b>闯关成就</b><span>'+ac+' / 4</span></div><div class="ar4">';
+  HM_ACH.forEach(function(m){
+    var on=achOn(m[0]);
+    h+='<div><div class="bg'+(on?' on':'')+'">'+m[1]+'</div><div class="at'+(on?' on':'')+'">'+m[2]+'</div></div>';
+  });
+  h+='</div></div>';
+
+  h+='<div class="hm-more">更多关卡正在解锁中… <span style="display:inline;margin:0">· 中途退出自动存进度</span></div>';
+  return h
 }
+
 
 function daysLeft(){
   var now=new Date(),end=new Date('2027-01-10T00:00:00');
@@ -1942,6 +2122,15 @@ function finish(u,list){
   /* 星级只看对错，不看用时（22.2：秒数不作判定） */
   var st=right===total?3:(total-right<=1?2:(right>=Math.ceil(total/2)?1:0));
   if(u){var key=u.id+'-'+S.mode;if((ST.star[key]||0)<st)ST.star[key]=st;save()}
+  /* 首页今日任务与成就（第二十八节 28.4）：只在本关真正结算时记一次 */
+  ST.ach=ST.ach||{};
+  dayFin(S.mode!=='wrong'&&(S.mode==='adv'||(u&&u.zj)));
+  ST.ach.first=1;
+  if(st===3)ST.ach.perfect=1;
+  var _wn=wrongListSorted().length;
+  if(_wn>0)ST.hadWrong=1;
+  else if(ST.hadWrong)ST.ach.clear=1;
+  save();
   /* 队列推进（25.2 P1-1）：只在本关确实是当前队列那一关时才推进，综卷/错题重做不算 */
   var qsnap=null;
   if(S.mode!=='wrong'&&u&&!u.zj&&ST.q&&ST.q.sub===u.s&&ST.q.mode===S.mode&&ST.q.list[ST.q.pos]===u.id){
@@ -2468,6 +2657,19 @@ function bindUnits(){
       S.permQ=null;S.view='quiz';render();window.scrollTo(0,0);
       if(cont)toast('接着上次：第 '+(S.qi+1)+' 题 / 共 '+list.length+' 题');
     }
+  });
+  /* 首页唯一主按钮：有没做完的关就继续它，否则进推荐的那一关 */
+  var hg=document.getElementById('hmGo');
+  if(hg)hg.onclick=function(){
+    var r=resumeInfo();
+    if(r){openQuiz(r.uid,r.mode);return}
+    var rec=recInfo();
+    if(rec)openQuiz(rec.uid,rec.mode);
+    else toast('题库还没就绪')
+  };
+  ['hmWrong','hmWrong2'].forEach(function(id){
+    var e2=document.getElementById(id);
+    if(e2)e2.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)}
   });
 }
 
