@@ -390,6 +390,116 @@ html.wm #tab{padding-right:126px;padding-left:28px}
   border:1px solid #d6ebde;border-radius:12px;padding:3px 9px;margin-left:4px;cursor:pointer}
 .hm-ver button:active{transform:scale(.96)}
 .hm-ver span{color:#a29a86;border-bottom:1px dashed #d8cdb4;cursor:pointer;margin-left:4px}
+
+/* ===== v14：首页 v4 / 学科页 v3 的新组件 ===== */
+.hm-rec{display:flex;justify-content:center;margin:10px 0 0}
+.hm-rec span{font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.26);padding:6px 13px;border-radius:20px}
+.hm-qcard{margin:9px 0 2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start}
+.hm-qcard .qc1{font-size:14px;line-height:1.35;opacity:.95;flex:0 0 auto}
+.hm-qcard .qc2{flex:1;min-width:0}
+.hm-qcard .qc2 b{display:block;font-size:12.5px;line-height:1.55;font-weight:600;color:#fff}
+.hm-qcard .qc2 span{display:block;margin-top:3px;font-size:10.5px;color:rgba(255,255,255,.66)}
+.hm-subs{gap:7px}
+.hm-sub{background:#fff;border-radius:18px;padding:9px 3px 9px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.hm-sub .ic{width:38px;height:38px;margin:0 auto;border-radius:13px;font-size:21px;box-shadow:none}
+.hm-sub .nn{font-size:12px;margin-top:5px;font-weight:600}
+.hm-sub .bd{top:-6px;right:1px}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 13px 13px;
+  background:linear-gradient(120deg,#fff8e9 0%,#fff1d5 100%);border-radius:16px;border-left:4px solid #f0a63c;
+  box-shadow:0 2px 10px rgba(196,140,40,.12);position:relative}
+.tip .tib{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:18px;box-shadow:0 1px 3px rgba(196,140,40,.16)}
+.tip .tbd{flex:1;min-width:0;padding-right:54px}
+.tip .ttl{font-size:12px;font-weight:700;color:#8a5a12;margin-bottom:3px}
+.tip .txx{font-size:13px;line-height:1.6;color:#56442a}
+.tip .txx em{font-style:normal;color:#d2691e;font-weight:700}
+.tip .tnx{position:absolute;right:10px;top:9px;font-size:11.5px;color:#b5813f;background:rgba(255,255,255,.75);
+  border-radius:10px;padding:3px 8px;cursor:pointer;border:1px solid #f0e0c2}
+.tip .tnx:active{transform:scale(.96)}
+/* 学科页 */
+.sb-top{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
+.sb-hero{border-radius:24px;padding:15px 16px 16px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.sb-hero:before{content:"";position:absolute;left:-40px;top:-50px;width:170px;height:170px;border-radius:50%;
+  background:rgba(255,255,255,.10)}
+.sb-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.20) 100%)}
+.sb-hero>*{position:relative;z-index:1}
+.sb-hd{display:flex;align-items:center;gap:13px}
+.sb-ic{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:rgba(255,255,255,.18);
+  border:2px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:28px}
+.sb-hd h1{margin:0;font-size:24px;letter-spacing:-.4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sb-lv{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.20);
+  border:1px solid rgba(255,255,255,.45);letter-spacing:0}
+.sb-meta{margin:9px 0 0;font-size:12px;color:rgba(255,255,255,.82);line-height:1.5}
+.sb-chips{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.sb-chip{font-size:12px;padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.26);white-space:nowrap}
+.sb-chip b{font-weight:700}
+.sb-rec{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;
+  margin:10px 0 0;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.sb-rec .rb{flex:1;min-width:0}
+.sb-rec .rl{font-size:11px;color:#9a7326;background:#fdf4e3;border-radius:9px;padding:2px 8px;display:inline-block}
+.sb-rec .rl i{font-style:normal;color:#a0a0a5;margin-left:6px}
+.sb-rec b{display:block;font-size:16px;margin-top:6px;letter-spacing:-.2px}
+.sb-rec .rd{display:block;font-size:11.5px;color:#a0a0a5;margin-top:3px}
+.sb-rec .rgo{border:0;border-radius:16px;background:#1f5e43;color:#fff;font-family:inherit;font-size:14px;
+  font-weight:600;padding:11px 13px;display:flex;align-items:center;gap:5px;cursor:pointer;
+  box-shadow:0 4px 12px rgba(31,94,67,.26);white-space:nowrap}
+.sb-rec .rgo i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;font-size:12px}
+.sb-sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 9px}
+.sb-sec b{font-size:17px;letter-spacing:-.3px}
+.sb-sec span{font-size:12px;color:#a0a0a5}
+.mode2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mode2 .mc{border-radius:20px;padding:12px 12px 11px;cursor:pointer}
+.mode2 .mc.b{background:#e9f4ee;border:1px solid #d3e8dd}
+.mode2 .mc.a{background:#fdf0e2;border:1px solid #f2ddc4}
+.mode2 .mc .mi{width:32px;height:32px;border-radius:11px;color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:14px;font-weight:700;margin-bottom:9px}
+.mode2 .mc b{display:block;font-size:15.5px}
+.mode2 .mc .md{display:block;font-size:11.5px;color:#8a8a8e;margin-top:3px;line-height:1.4}
+.mode2 .mc .bar{height:4px;border-radius:3px;background:rgba(0,0,0,.07);margin:10px 0 8px;overflow:hidden}
+.mode2 .mc .bar i{display:block;height:100%;background:#2f7a58;border-radius:3px}
+.mode2 .mc.a .bar i{background:#c0752a}
+.mode2 .mc .foot{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#8a8a8e}
+.mode2 .mc .foot .st2{color:#f0a500;letter-spacing:.5px}
+.chk3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chk3 .ck{background:#fff;border-radius:18px;padding:13px 6px 11px;text-align:center;position:relative;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer}
+.chk3 .ck .ci{width:36px;height:36px;border-radius:12px;color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:15px;font-weight:700;margin:0 auto 7px}
+.chk3 .ck b{display:block;font-size:13.5px}
+.chk3 .ck .cs{display:block;font-size:11px;color:#a0a0a5;margin-top:2px}
+.chk3 .ck .cb{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9.5px;
+  background:#e8674a;color:#fff;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.cu2{display:flex;align-items:center;gap:12px;background:#fdf6ea;border:1px solid #f1e2c8;border-radius:18px;
+  padding:11px 13px;margin:9px 0 0;cursor:pointer}
+.cu2 .ci2{width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:#c9a15a;color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.cu2 .ct2{flex:1;min-width:0}
+.cu2 .ct2 b{display:block;font-size:14.5px}
+.cu2 .ct2 .cs2{display:block;font-size:11.5px;color:#a08a6a;margin-top:2px;line-height:1.5}
+.cu2 .cr2{color:#c8bda8;font-size:16px}
+.unline{display:flex;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
+.unline .dot{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:12.5px;font-weight:600;background:#eeece6;color:#b0aca2}
+.unline .dot.on{background:#2f7a58;color:#fff}
+.unline .ln{flex:1;height:2px;background:#e6e3db;min-width:8px}
+.unline .tx3{font-size:11.5px;color:#a0a0a5;margin:7px 0 0;flex:1 0 100%}
+.unit2 .us .sk{white-space:nowrap;margin-right:8px}
+.unit2{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 13px;
+  margin:8px 0 0;box-shadow:0 1px 4px rgba(0,0,0,.05);cursor:pointer}
+.unit2.empty{opacity:.68}
+.unit2 .ui{width:34px;height:34px;flex:0 0 34px;border-radius:11px;color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:15px;font-weight:700}
+.unit2 .ut{flex:1;min-width:0}
+.unit2 .ut b{display:block;font-size:14.5px}
+.unit2 .ut .us{display:block;font-size:11.5px;color:#a0a0a5;margin-top:3px}
+.unit2 .ut .us i{font-style:normal;color:#f0a500;letter-spacing:.5px}
+.unit2 .ur{color:#c8c8cc;font-size:16px}
+.unit2:active{transform:scale(.99)}
 </style>
 </head>
 <body>
@@ -1645,7 +1755,7 @@ Object.keys(Q).forEach(function(uid){
                cause(最近错因), causes(各错因次数), my(上次所选选项文本)} */
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
-var QB_VER='2026-12-31.4';
+var QB_VER='2026-12-31.5';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -1868,6 +1978,7 @@ function render(){
   if(S.view==='quiz')bindQuiz();
   if(S.view==='wrong')bindWish();
   if(S.view==='checklist')bindChk();
+  if(S.view==='report')bindReportVer();
   if(S.view==='mindmap')bindMM();
 }
 
@@ -1883,6 +1994,49 @@ function tabbar(){
 }
 
 /* ===== 首页（第二十八节：去仪表盘化 · 一个主任务一个主按钮 · 五科等宽一行）===== */
+
+/* ===== 今日小贴士：20 条通用池（第五十四节 54.1），首页与学科页共用 ===== */
+var TIPS=[
+ '读题先圈「<em>问法</em>」——是选正确的，还是选<em>不正确 / 不包括</em>的？',
+ '看到「都、一定、完全」这类词，<em>先停一下</em>再想想。',
+ '两个选项看着都对？回到题干，找它限定的是<em>谁、什么时候、在哪</em>。',
+ '做完别急着点下一题，先问自己<em>为什么其他三个不对</em>。',
+ '错题不是看一眼答案，是<em>遮住答案再做一遍</em>。',
+ '每关做完花 30 秒看「为什么容易错」，比多刷 5 题管用。',
+ '拿不准的题先做标记，<em>跳过去</em>，回头再看往往就通了。',
+ '复习先看<em>错题本</em>，再看新题——把会的做十遍，不如把错的弄会一道。',
+ '刚记住的知识点，<em>隔一天再看一次</em>，才真的留得住。',
+ '今天完成 1 关就算赢，<em>能连续</em>比一次刷很多更重要。',
+ '题干长的题，先读完<em>最后一句问的是什么</em>，再回头读材料。',
+ '材料题里的<em>时间、地点、人物</em>圈出来，答案往往就藏在那儿。',
+ '觉得一道题「好简单」时更要<em>慢半拍</em>——越熟越容易看错。',
+ '选完答案，回头扫一眼有没有<em>漏看「不」字</em>。',
+ '别在一道题上死磕 2 分钟，<em>先做会的</em>，回头再想。',
+ '复习不是「看一遍」，是<em>不看答案能说出来、做对</em>。',
+ '错过的题别只记答案，记的是<em>「我当时为什么那么想」</em>。',
+ '今天错了没关系，<em>今天弄懂才是赚到</em>。',
+ '觉得累了就<em>休息 2 分钟</em>再回来，别硬撑着乱选。',
+ '每天睡前想一遍今天学会的一个点，比多刷 10 题更牢。'
+];
+var tipOff=0;
+function tipBase(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)%TIPS.length}
+function tipNow(){return TIPS[(tipBase()+(tipOff||0))%TIPS.length]}
+function tipCard(){
+  return '<div class="tip"><div class="tib">💡</div><div class="tbd">'
+   +'<div class="ttl">今日小贴士</div><div class="txx" id="tipTx">'+tipNow()+'</div></div>'
+   +'<div class="tnx" id="tipBtn">换一条 ↻</div></div>'
+}
+function lvOf(got){
+  var L=[[36,'Lv.5 学霸'],[24,'Lv.4 高手'],[14,'Lv.3 进阶者'],[6,'Lv.2 熟练者'],[0,'Lv.1 探索者']];
+  for(var i=0;i<L.length;i++)if(got>=L[i][0])return L[i][1];
+  return 'Lv.1 探索者'
+}
+function recOf(subId){
+  var list=UNITS.filter(function(u){return u.s===subId&&u.ready&&!u.zj&&!u.ts&&!u.cu});
+  if(!list.length)return null;
+  return list.filter(function(u){return !starOf(u.id,'base')})[0]||list[0]
+}
+
 var HM_ICON={geo:'🌏',bio:'🌿',his:'📜',chn:'📖',eng:'🎧'};
 var HM_ACH=[['first','🚩','首次通关'],['streak','🔥','连续 3 天'],['perfect','⭐','一关满星'],['clear','🛡','错题清空']];
 
@@ -1971,11 +2125,13 @@ function viewHome(){
   var wn=wrongListSorted().length;
   var res=resumeInfo(),rec=recInfo();
   var wk=['周一','周二','周三','周四','周五','周六','周日'][now.getDay()===0?6:now.getDay()-1];
-  var q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  var shortQ=QUOTES.filter(function(o){return (o.t||'').length<=20});
+  var pool=shortQ.length?shortQ:QUOTES;
+  var q=pool[Math.floor((now.getMonth()*31+now.getDate())%pool.length)];
   var h='<div class="hm-top"><div class="who"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+wk+'</div>'
    +'<h1>今天也来闯一关吧 🌿</h1></div><div class="fox">🦊</div></div>';
 
-  /* 今日任务大卡 */
+  /* 今日任务大卡：推荐胶囊 + 今日一句卡（第五十三节 53.1） */
   var c1=(x.fin||0)>0,c2=(x.rev||0)>0,c3=(x.chal||0)>0;
   h+='<div class="hm-hero"><div class="hm-hr"><span class="hm-tag">今日任务</span>'
    +'<span class="hm-days">距离期末 '+(days>0?days:0)+' 天</span></div>'
@@ -1986,18 +2142,22 @@ function viewHome(){
    +'<span class="hm-chip'+(c2?' on':'')+'">'+(c2?'✓':'②')+' 复习错题</span>'
    +'<span class="hm-chip'+(c3?' on':'')+'">'+(c3?'✓':'③')+' 挑战 1 关</span></div>'
    +'<button class="hm-main" id="hmGo"><span>'+(res?'继续上次 · 第 '+(res.qi+1)+' 题':'开始今日第一关')+'</span><i>→</i></button>'
-   +'<div class="hm-hint">约 2 分钟 · 推荐：'+(rec?(subOf(rec.u.s).n+' · 第'+(rec.u.num||'')+'章'):'先选一科')+'</div>';
-  if(wn)h+='<div class="hm-rescue" id="hmWrong">错题本还有 <b>'+wn+' 道</b>在等你 ›</div>';
-  h+='<div class="hm-q">「'+q.t+'」<span style="opacity:.6"> '+q.s+'</span></div></div>';
+   +'<div class="hm-rec"><span>⏱ 约 2 分钟 · 推荐：'+(rec?(subOf(rec.u.s).n+' · 第'+(rec.u.num||'')+'章'):'先选一科')+'</span></div>'
+   +'<div class="hm-qcard"><div class="qc1">📖</div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
+   +'<span>'+(q?q.s:'')+' · 今日一句</span></div></div>'
+   +'</div>';
 
-  /* 五科等宽一行 */
+  /* 五科小卡（白卡 + 浅色图标块 + 新角标） */
   h+='<div class="hm-h"><b>选一科开始</b><span>五科 · 随时换</span></div><div class="hm-subs">';
   SUB.forEach(function(s){
     var b=subBadge(s.id);
-    h+='<div class="hm-sub" data-sub="'+s.id+'"><div class="ic" style="background:'+s.c+'1a">'+HM_ICON[s.id]+'</div>'
+    h+='<div class="hm-sub" data-sub="'+s.id+'"><div class="ic" style="background:'+s.c+'1f">'+HM_ICON[s.id]+'</div>'
       +'<div class="nn">'+s.n+'</div><span class="bd '+(b[1]||'')+'">'+b[0]+'</span></div>';
   });
   h+='</div>';
+
+  /* 今日小贴士（暖色卡，与学科页共用同一个 20 条池子） */
+  h+=tipCard();
 
   /* 错题急救站 */
   h+='<div class="hm-card" id="hmWrong2"><div class="em" style="background:#fdeceb">📕</div>'
@@ -2012,16 +2172,9 @@ function viewHome(){
     h+='<div><div class="bg'+(on?' on':'')+'">'+m[1]+'</div><div class="at'+(on?' on':'')+'">'+m[2]+'</div></div>';
   });
   h+='</div></div>';
-
-  h+='<div class="hm-more">更多关卡正在解锁中… <span style="display:inline;margin:0">· 中途退出自动存进度</span></div>';
-  /* 题库版本 + 手动刷新：没有后端也能让"有新题"这件事可见 */
-  var qn=Object.keys(QMAP).length;
-  h+='<div class="hm-ver">题库 <b>v'+QB_VER+'</b> · '+qn+' 题'
-   +' <button id="hmReload">刷新看新题</button>'
-   +' <span id="hmTell">想让豆包换题 ›</span></div>';
+  /* 首页不放任何开发 meta：版本/刷新入口在学习页底部 */
   return h
 }
-
 
 function daysLeft(){
   var now=new Date(),end=new Date('2027-01-10T00:00:00');
@@ -2030,65 +2183,107 @@ function daysLeft(){
 
 function viewSubject(){
   var s=subOf(S.sub);
-  var h='<div class="qtop"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span>'
-    +'<span class="ct">'+s.n+'</span></div>';
-  var _ss=subStars(s.id);
-  h+='<div class="hd" style="padding-top:4px"><h1 style="font-size:22px">'+s.n+'</h1><p>'+s.v+' · 全本 '+UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts&&!u.cu}).length+' 个单元 · <b style="color:#9a7326">★ '+_ss.got+'/'+_ss.max+'</b></p></div>';
-  h+='<div class="card">';
-  /* 三个入口：基础 / 拔高 / 综合 */
+  var ss=subStars(s.id),ud=unitDone(s.id),wc=wrongCountOf(s.id);
+  var list=UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts&&!u.cu});
+  var readyN=list.filter(function(u){return u.ready}).length;
+  var rec=recOf(s.id);
+  var BOOK={geo:'中国地理 · 共 5 章',bio:'生物与环境／植物的生活',his:'中国近现代史 · 8 个单元',
+            chn:'统编五四制 · 6 个单元',eng:'2024 新教材 · 7 个 Unit'};
+  var h='<div class="sb-top"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span><span class="ct">换一科</span></div>';
+  h+='<div class="sb-hero" style="background:'+s.c+'">'
+   +'<div class="sb-hd"><div class="sb-ic">'+HM_ICON[s.id]+'</div>'
+   +'<div><h1>'+s.n+'<span class="sb-lv">'+lvOf(ss.got)+'</span></h1></div></div>'
+   +'<p class="sb-meta">'+s.v+' · '+(BOOK[s.id]||('全本 '+list.length+' 个单元'))+'</p>'
+   +'<div class="sb-chips"><span class="sb-chip">★ <b>'+ss.got+'/'+ss.max+'</b></span>'
+   +'<span class="sb-chip">已做 <b>'+ud.a+'</b> 关</span>'
+   +'<span class="sb-chip">错题 <b>'+wc+'</b></span></div></div>';
+
+  /* 今日推荐：直接给"开始" */
+  if(rec){
+    var rst=starOf(rec.id,'base'),rn=0,bq=lvQueue(s.id,'base');
+    bq.forEach(function(u,i){if(u.id===rec.id)rn=i+1});
+    h+='<div class="sb-rec"><div class="rb"><span class="rl">今日推荐<i>第 '+rn+'/'+bq.length+' 关</i></span>'
+     +'<b>'+rec.t+'</b><span class="rd">基础关 · 5 题 · 约 2 分钟 · '+(rst?('已得 '+stars(rst)):'刚起步')+'</span></div>'
+     +'<button class="rgo" id="sbStart">开始<i>→</i></button></div>';
+  }
+
+  /* 今日小贴士（暖色卡上移到做题前） */
+  h+=tipCard();
+
+  /* 闯关模式：基 / 拔 两张卡 */
+  h+='<div class="sb-sec"><b>闯关模式</b><span>按顺序连刷</span></div><div class="mode2">';
   ['base','adv'].forEach(function(mode){
-    var list=lvQueue(s.id,mode);
-    if(!list.length)return;
-    var q=ST.q;
-    var sameQ=(q&&q.sub===s.id&&q.mode===mode&&q.list.join()===list.join());
+    var lv=lvQueue(s.id,mode);if(!lv.length)return;
+    var tot=0,got2=0;
+    list.forEach(function(u){
+      var n=qsOf(u.id,mode).length;if(!n)return;tot+=3;got2+=starOf(u.id,mode)
+    });
+    var pct=tot?Math.round(got2/tot*100):0;
+    var q=ST.q,sameQ=(q&&q.sub===s.id&&q.mode===mode&&q.list.join()===lv.join());
     var right;
-    if(sameQ&&q.pos>=list.length)right='<em>已刷完 · 从头再刷</em>';
-    else if(sameQ&&q.pos>0)right='<em>继续 '+(q.pos+1)+'/'+list.length+' 关</em>';
-    else right=list.length+' 关 ›';
-    h+='<div class="qk'+(mode==='adv'?' adv':'')+'" data-queue="'+mode+'">'
-      +'<div class="qi" style="background:'+(mode==='adv'?'#c0752a':s.c)+'">'+(mode==='adv'?'拔':'基')+'</div>'
-      +'<div class="qt"><b>'+(mode==='adv'?'拔高入口':'基础入口')+'</b>'
-      +'<span>'+(mode==='adv'?'换情境 · 举一反三 · 本科 ':'教材与习题 · 本科 ')+list.length+' 关，按单元顺序连续做</span></div>'
-      +'<div class="qr">'+right+'</div></div>';
+    if(sameQ&&q.pos>=lv.length)right='已刷完 · 再刷';
+    else if(sameQ&&q.pos>0)right='继续 '+(q.pos+1)+'/'+lv.length;
+    else right=lv.length+' 关 ›';
+    h+='<div class="mc '+(mode==='adv'?'a':'b')+'" data-queue="'+mode+'">'
+     +'<div class="mi" style="background:'+(mode==='adv'?'#c0752a':s.c)+'">'+(mode==='adv'?'拔':'基')+'</div>'
+     +'<b>'+(mode==='adv'?'拔高关':'基础关')+'</b>'
+     +'<span class="md">'+(mode==='adv'?'换情境 · 举一反三':'先把底子打牢')+'</span>'
+     +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+     +'<div class="foot"><span class="st2">★ '+got2+'/'+tot+'</span><span>'+right+'</span></div></div>';
   });
-  UNITS.filter(function(u){return u.s===s.id&&u.zj}).forEach(function(u){
-    var st=starOf(u.id,'adv'),p=ST.prog[u.id+'-adv'];
-    var cont=(p&&p.ans&&p.ans.length)?' · <b style="color:#9a7326">继续 '+p.ans.length+'/'+qsOf(u.id,'adv').length+'</b>':'';
-    h+='<div class="zj" data-zj="'+u.id+'"><div class="zi">'+(u.t&&u.t.indexOf('诊断')>=0?'诊':'综')+'</div>'
-      +'<div class="zt"><b>'+u.t+'</b><span>'+u.d+cont+'</span></div>'
-      +'<div class="zs">'+(st?stars(st):'☆☆☆')+'</div></div>';
-  });
-  UNITS.filter(function(u){return u.s===s.id&&u.ts}).forEach(function(u){
-    var p=ST.prog[u.id+'-adv'];
-    var cont=(p&&p.ans&&p.ans.length)?' · <b style="color:#5b53a8">继续 '+p.ans.length+'/'+qsOf(u.id,'adv').length+'</b>':'';
-    h+='<div class="ts" data-ts="'+u.id+'"><div class="ti">审</div>'
-      +'<div class="tt"><b>'+u.t+'</b><span>'+u.d+cont+' · 先问“这题要你选什么”再给选项</span></div>'
-      +'<div class="tr">›</div></div>';
-  });
+  h+='</div>';
+
+  /* 检测与挑战：综合卷 / 诊断卷 / 审题专项（三小卡） */
+  var zjs=UNITS.filter(function(u){return u.s===s.id&&u.zj});
+  var tss=UNITS.filter(function(u){return u.s===s.id&&u.ts});
+  if(zjs.length||tss.length){
+    h+='<div class="sb-sec"><b>检测与挑战</b><span>选做</span></div><div class="chk3">';
+    zjs.forEach(function(u){
+      var isDiag=(u.t||'').indexOf('诊断')>=0,n=qsOf(u.id,'adv').length;
+      h+='<div class="ck" data-zj="'+u.id+'">'+(isDiag?'<span class="cb">建议先做</span>':'')
+       +'<div class="ci" style="background:'+(isDiag?'#2b6fa8':'#b8781f')+'">'+(isDiag?'诊':'综')+'</div>'
+       +'<b>'+(isDiag?'诊断卷':'综合卷')+'</b><span class="cs">'+n+' 题'+(isDiag?' · 全本':' · 1 份')+'</span></div>';
+    });
+    tss.forEach(function(u){
+      var n=qsOf(u.id,'adv').length;
+      h+='<div class="ck" data-ts="'+u.id+'"><div class="ci" style="background:#7b5bc4">审</div>'
+       +'<b>审题专项</b><span class="cs">'+n+' 题</span></div>';
+    });
+    h+='</div>';
+  }
+
+  /* 加练 · 错题变式 */
   UNITS.filter(function(u){return u.s===s.id&&u.cu}).forEach(function(u){
     var n=qsOf(u.id,'cust').length;
-    h+='<div class="zj"'+(n?'':' style="opacity:.82"')+' data-cu="'+u.id+'"><div class="zi" style="background:#8a6d3b">加</div>'
-      +'<div class="zt"><b>'+u.t+'</b><span>'+(n?('按你的反馈生成 · '+n+' 题 · 不计入星级'):'还没生成：把「复制反馈给豆包」的内容发给豆包，下一版就出在这里')+'</span></div>'
-      +'<div class="zs" style="font-size:12px;color:#8a8a8e">'+(n?'去练 ›':'待生成')+'</div></div>';
+    h+='<div class="cu2" data-cu="'+u.id+'"><div class="ci2">加</div><div class="ct2"><b>加练 · 错题变式</b>'
+     +'<span class="cs2">'+(n?('按你的反馈生成 · '+n+' 题'):'待生成：把错题反馈给豆包，下一次就出在这里')+'</span></div>'
+     +'<div class="cr2">›</div></div>';
   });
-  h+='</div>';
-  h+='<div class="sec">按单元单独刷</div>';
-  h+='<div class="card">';
-  UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts&&!u.cu}).forEach(function(u){
+
+  /* 按单元刷：进度点 + 单元卡 */
+  h+='<div class="sb-sec"><b>按单元刷</b><span>已解锁 '+readyN+' / '+list.length+'</span></div>';
+  if(list.length){
+    h+='<div class="unline">';
+    list.forEach(function(u,i){
+      h+='<div class="dot'+(u.ready?' on':'')+'">'+(u.num||(i+1))+'</div>'+(i<list.length-1?'<div class="ln"></div>':'')
+    });
+    if(readyN<list.length)h+='<span class="tx3">第 '+(readyN+1)+'–'+list.length+' 单元准备中</span>';
+    h+='</div>';
+  }
+  list.forEach(function(u){
     var b=starOf(u.id,'base'),a=starOf(u.id,'adv');
-    var st='';
-    if(u.ready){st='基础'+stars(b)+' 拔高'+stars(a)}
-    else st='待填充';
-    h+='<div class="un'+(u.ready?'':' empty')+'" data-unit="'+u.id+'">'
-      +'<div class="ic" style="background:'+(u.ready?s.c:'#c7c7cc')+'">'+u.num+'</div>'
-      +'<div class="tx"><b>'+u.t+'</b><span>'+u.d+' · '+st+'</span></div>'
-      +'<div class="rt">›</div></div>';
+    h+='<div class="unit2'+(u.ready?'':' empty')+'" data-unit="'+u.id+'">'
+     +'<div class="ui" style="background:'+(u.ready?s.c:'#c7c7cc')+'">'+u.num+'</div>'
+     +'<div class="ut"><b>'+u.t+'</b><span class="us">'+u.d
+     +(u.ready?(' · <span class="sk">基础 <i>'+st3(b)+'</i></span><span class="sk">拔高 <i>'+st3(a)+'</i></span>'):' · 待填充')+'</span></div>'
+     +'<div class="ur">›</div></div>';
   });
-  h+='</div>';
-  return h;
+  h+='<div class="hm-more">更多单元准备中，先把已解锁的刷起来吧 🌿</div>';
+  return h
 }
 
 function stars(n){if(!n)return'···';var x='';for(var i=0;i<3;i++)x+=i<n?'★':'☆';return x}
+function st3(n){var x='';for(var i=0;i<3;i++)x+=i<(n||0)?'★':'☆';return x}
 
 function viewUnit(){
   var u=unitOf(S.unit),s=subOf(u.s);
@@ -2709,7 +2904,9 @@ function viewReport(){
     h+='</div>';
   }
   h+='<div class="btnrow" style="margin-top:16px"><button class="b1" id="copyReport">一键复制学习报告</button></div>';
-  h+='<div class="btnrow" style="margin-top:8px;gap:8px"><button class="b2" id="expBk">导出备份</button><button class="b2" id="impBk">导入备份</button><input id="impF" type="file" accept=".json,application/json" style="display:none"><button class="b2" id="codeBtn">存档码</button><input id="impF" type="file" accept=".json,application/json" style="display:none"></div><div id="codeBox" style="display:none;margin-top:8px"><div class="mut" style="font-size:12px;margin-bottom:6px">在另一台设备打开同一页面，粘贴这串码即可搬进度（也可以把它存到备忘录）</div><textarea id="codeTa" style="width:100%;height:84px;font-size:11px;padding:6px;border:1px solid #dcdcdc;border-radius:8px;box-sizing:border-box"></textarea><div class="btnrow" style="margin-top:6px;gap:8px"><button class="b2" id="codeCopy">复制存档码</button><button class="b2" id="codeApply">应用存档码</button></div></div>';
+  h+='<div class="btnrow" style="margin-top:8px;gap:8px"><button class="b2" id="expBk">导出备份</button><button class="b2" id="impBk">导入备份</button><input id="impF" type="file" accept=".json,application/json" style="display:none"><button class="b2" id="codeBtn">存档码</button></div><div id="codeBox" style="display:none;margin-top:8px"><div class="mut" style="font-size:12px;margin-bottom:6px">在另一台设备打开同一页面，粘贴这串码即可搬进度（也可以把它存到备忘录）</div><textarea id="codeTa" style="width:100%;height:84px;font-size:11px;padding:6px;border:1px solid #dcdcdc;border-radius:8px;box-sizing:border-box"></textarea><div class="btnrow" style="margin-top:6px;gap:8px"><button class="b2" id="codeCopy">复制存档码</button><button class="b2" id="codeApply">应用存档码</button></div></div>';
+  h+='<div class="hm-ver" style="margin:16px 0 4px">题库 <b>v'+QB_VER+'</b> · '+Object.keys(QMAP).length+' 题'
+   +' <button id="hmReload">刷新看新题</button> <span id="hmTell">想让豆包换题 ›</span></div>';
   h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">这份报告只看"做了多少、哪些还不会"，不看秒数——用时只在本机留个记录，不参与任何判断。</div>';
   return h;
 }
@@ -3014,6 +3211,17 @@ function bindUnits(){
       render();window.scrollTo(0,0)
     }
   });
+  var tb=document.getElementById('tipBtn');
+  if(tb)tb.onclick=function(){
+    tipOff=(tipOff+1)%TIPS.length;
+    var e3=document.getElementById('tipTx');if(e3)e3.innerHTML=tipNow();
+  };
+  var sb2=document.getElementById('sbStart');
+  if(sb2)sb2.onclick=function(){
+    var r=recOf(S.sub);
+    if(r)openQuiz(r.id,'base');
+    else{var u=UNITS.filter(function(x){return x.s===S.sub&&x.ready&&!x.zj&&!x.ts&&!x.cu})[0];if(u)openQuiz(u.id,'base')}
+  };
   var gr=document.getElementById('goReady');
   if(gr)gr.onclick=function(){
     var u=UNITS.filter(function(x){return x.s===S.sub&&x.ready})[0];
@@ -3046,6 +3254,16 @@ function bindUnits(){
     if(e2)e2.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)}
   });
   /* 刷新看新题：带时间戳绕过缓存，本地存档（进度/错题/星）不丢 */
+  var hr=document.getElementById('hmReload');
+  if(hr)hr.onclick=function(){
+    var u=location.href.split('#')[0].split('?')[0]+'?t='+Date.now();
+    try{location.replace(u)}catch(e){location.reload()}
+  };
+  var ht=document.getElementById('hmTell');
+  if(ht)ht.onclick=function(){S.view='wrong';render();window.scrollTo(0,0);toast('在「我想练…」里写一句，点复制发给我')};
+}
+
+function bindReportVer(){
   var hr=document.getElementById('hmReload');
   if(hr)hr.onclick=function(){
     var u=location.href.split('#')[0].split('?')[0]+'?t='+Date.now();
