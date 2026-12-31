@@ -273,7 +273,7 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 .hm-top h1 em{font-style:normal}
 .hm-top .fox{width:50px;height:50px;flex:0 0 50px;border-radius:16px;background:#fff;
   box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;font-size:28px}
-.hm-hero{margin:10px 0 15px;border-radius:24px;padding:16px 16px 13px;color:#fff;position:relative;overflow:hidden;
+.hm-hero{margin:10px 0 13px;border-radius:24px;padding:15px 16px 10px;color:#fff;position:relative;overflow:hidden;
   background:linear-gradient(150deg,#2f7a58 0%,#256b4c 48%,#1f5e43 100%);
   box-shadow:0 8px 24px rgba(31,94,67,.22)}
 .hm-hero:before{content:"";position:absolute;right:-52px;top:-58px;width:190px;height:190px;
@@ -302,7 +302,8 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
   font-size:12px;color:rgba(255,255,255,.9);cursor:pointer}
 .hm-rescue b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hm-q{margin:11px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);
-  text-align:center;font-size:13px;color:rgba(255,255,255,.8)}
+  text-align:center;font-size:13px;color:rgba(255,255,255,.8);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-h{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 9px}
 .hm-h b{font-size:18px;letter-spacing:-.3px}
 .hm-h span{font-size:12px;color:#a0a0a5}
@@ -316,15 +317,15 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 .hm-sub .bd.cont{background:#2f7a58}
 .hm-sub .bd.done{background:#9a7326}
 .hm-sub:active .ic{transform:scale(.95)}
-.hm-card{display:flex;align-items:center;gap:13px;background:#fff;border-radius:19px;padding:12px 14px;
-  margin:14px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer}
+.hm-card{display:flex;align-items:center;gap:13px;background:#fff;border-radius:19px;padding:10px 14px;
+  margin:12px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer}
 .hm-card .em{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;
   justify-content:center;font-size:22px}
 .hm-card .tx{flex:1;min-width:0}
 .hm-card .tx b{display:block;font-size:15.5px}
 .hm-card .tx span{display:block;font-size:12.5px;color:#a0a0a5;margin-top:2px}
 .hm-card .ar{color:#c8c8cc;font-size:17px}
-.hm-ach{background:#fff;border-radius:19px;padding:12px 14px;margin:11px 0 0;
+.hm-ach{background:#fff;border-radius:19px;padding:10px 14px;margin:10px 0 0;
   box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .hm-ach .ah{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
 .hm-ach .ah b{font-size:15.5px}
@@ -335,8 +336,14 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 .hm-ach .bg.on{background:#fff6e3;filter:none;box-shadow:inset 0 0 0 1px #f3e2c0}
 .hm-ach .at{font-size:11px;color:#b0b0b5;margin-top:5px}
 .hm-ach .at.on{color:#8a6d3b;font-weight:600}
-.hm-more{text-align:center;font-size:12px;color:#b0b0b5;margin:13px 0 4px}
+.hm-more{text-align:center;font-size:12px;color:#b0b0b5;margin:10px 0 3px}
 .hm-more span{display:block;font-size:11.5px;color:#c4c4c8;margin-top:4px}
+.hm-ver{text-align:center;font-size:11.5px;color:#b8b8bd;margin:0 0 4px;line-height:1.8}
+.hm-ver b{font-weight:600;color:#9a9a9f}
+.hm-ver button{font-family:inherit;font-size:11.5px;color:#2f7a58;background:#eef7f1;
+  border:1px solid #d6ebde;border-radius:12px;padding:3px 9px;margin-left:4px;cursor:pointer}
+.hm-ver button:active{transform:scale(.96)}
+.hm-ver span{color:#a29a86;border-bottom:1px dashed #d8cdb4;cursor:pointer;margin-left:4px}
 </style>
 </head>
 <body>
@@ -1556,6 +1563,8 @@ Object.keys(Q).forEach(function(uid){
    wrong[qid]={n(错次), streak(连续答对次数), firstOk(首次答对时间), lastAt(最近作答),
                cause(最近错因), causes(各错因次数), my(上次所选选项文本)} */
 var KEY='gk4',OLDKEY='gk3';
+/* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
+var QB_VER='2026-12-31.1';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -1835,6 +1844,11 @@ function viewHome(){
   h+='</div></div>';
 
   h+='<div class="hm-more">更多关卡正在解锁中… <span style="display:inline;margin:0">· 中途退出自动存进度</span></div>';
+  /* 题库版本 + 手动刷新：没有后端也能让"有新题"这件事可见 */
+  var qn=Object.keys(QMAP).length;
+  h+='<div class="hm-ver">题库 <b>v'+QB_VER+'</b> · '+qn+' 题'
+   +' <button id="hmReload">刷新看新题</button>'
+   +' <span id="hmTell">想让豆包换题 ›</span></div>';
   return h
 }
 
@@ -2671,6 +2685,14 @@ function bindUnits(){
     var e2=document.getElementById(id);
     if(e2)e2.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)}
   });
+  /* 刷新看新题：带时间戳绕过缓存，本地存档（进度/错题/星）不丢 */
+  var hr=document.getElementById('hmReload');
+  if(hr)hr.onclick=function(){
+    var u=location.href.split('#')[0].split('?')[0]+'?t='+Date.now();
+    try{location.replace(u)}catch(e){location.reload()}
+  };
+  var ht=document.getElementById('hmTell');
+  if(ht)ht.onclick=function(){S.view='wrong';render();window.scrollTo(0,0);toast('在「我想练…」里写一句，点复制发给我')};
 }
 
 function bindChk(){
