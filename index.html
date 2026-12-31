@@ -520,8 +520,9 @@ html[data-theme="anime"] #avClose{background:linear-gradient(160deg,#5aa9f2,#4a7
 .hm-rec{display:flex;justify-content:center;margin:10px 0 0}
 .hm-rec span{font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);
   border:1px solid rgba(255,255,255,.26);padding:6px 13px;border-radius:20px}
-.hm-qcard{margin:9px 0 2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+.hm-qcard{margin:9px 0 2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
   border-radius:14px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start}
+.hm-qcard:active{transform:scale(.985)}
 .hm-qcard .qc1{font-size:14px;line-height:1.35;opacity:.95;flex:0 0 auto}
 .hm-qcard .qc1 svg{width:20px;height:20px;display:block}
 .hm-qcard .qc2{flex:1;min-width:0}
@@ -2304,7 +2305,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.38';
+var QB_VER='2026-12-31.39';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2341,7 +2342,7 @@ function load(){
           dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1),
           time:d.time||0,timeDay:d.timeDay||{d:'',s:0},defV:d.defV||'',gen:d.gen||''
           ,avatar:d.avatar||'fox'
-          ,mnOpen:d.mnOpen||{},mnSeen:d.mnSeen||{},ach:d.ach||{},hadWrong:d.hadWrong||0};
+          ,mnOpen:d.mnOpen||{},mnSeen:d.mnSeen||{},ach:d.ach||{},hadWrong:d.hadWrong||0,qSlot:d.qSlot||0,qOff:d.qOff||0};
   /* 存档代 GEN：一次性把学习记录清零（进度/星级/错题/统计/累计时长/愿望/提交日志），
      主题与自测、设备等偏好保留，之后照常累积 */
   if(r.gen!==GEN){
@@ -2449,6 +2450,21 @@ setInterval(function(){
   if(S.actAt&&(Date.now()-S.actAt)>180000)return;
   addStudy(20);
 },20000);
+/* 今日一句每 2 小时自动换：页面一直开着也能换（首页时静默重渲染，保留滚动位置） */
+var _qSlot=0;
+setInterval(function(){
+  var s2=qSlotNow();
+  if(!_qSlot){_qSlot=s2;return}
+  if(s2===_qSlot)return;
+  if(S.view!=='home'){_qSlot=s2;return}   /* 不在首页：等下次渲染自然拿到新句 */
+  if(document.hidden)return;              /* 后台时先不刷，回前台再换 */
+  _qSlot=s2;var y=window.scrollY;render();window.scrollTo(0,y);
+},60000);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden||S.view!=='home')return;
+  if(qSlotNow()===_qSlot)return;
+  _qSlot=qSlotNow();var y=window.scrollY;render();window.scrollTo(0,y);
+});
 
 
 function dayAdd(isNew,ok){
@@ -2893,9 +2909,7 @@ function viewHome(){
   var wn=wrongListSorted().length;
   var res=resumeInfo(),rec=nextInfo();
   var wk=['周一','周二','周三','周四','周五','周六','周日'][now.getDay()===0?6:now.getDay()-1];
-  var shortQ=QUOTES.filter(function(o){return (o.t||'').length<=20});
-  var pool=shortQ.length?shortQ:QUOTES;
-  var q=pool[Math.floor((now.getMonth()*31+now.getDate())%pool.length)];
+  var q=quoteNow().q;
   var h='<div class="hm-top"><div class="who"><div class="dtrow"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · <span class="dtx">'+(window.innerWidth<340?((days>0?days:0)+' 天'):('距期末 '+(days>0?days:0)+' 天'))+'</span></div>'
    +'<div class="dtm">📚 '+(ST.time?(window.innerWidth<384?'累计 '+fmtDurS(ST.time):'累计 '+fmtDur(ST.time)):'累计 还没开始')+'</div></div>'
    +'<h1>今天也来闯一关吧 🌿</h1></div><div class="foxcol"><button class="hm-th" id="hmTh" title="在第一版（经典）和 2D 版之间切换">切换</button>'+'<div class="fox" id="hmAv" title="点我换头像">'+avatarHtml()+'</div></div></div>';
@@ -2914,8 +2928,8 @@ function viewHome(){
    +'<span class="hm-chip'+(c2?' on':'')+'">'+(c2?'✓':'②')+' 复习错题</span>'
    +'<span class="hm-chip'+(c3?' on':'')+'">'+(c3?'✓':'③')+' 挑战 1 关</span></div>'
    +'<button class="hm-main" id="hmGo"><span>'+(res?'继续上次 · 第 '+(res.qi+1)+' 题':'开始今日第一关')+'</span><i>→</i></button>'
-   +'<div class="hm-qcard"><div class="qc1"><svg viewBox="0 0 24 24"><path d="M4.6 3.9h6.1c1 0 1.9.8 1.9 1.9v13.3c0-1-.9-1.9-1.9-1.9H4.6c-.6 0-1-.4-1-1V4.9c0-.6.4-1 1-1Z" fill="#FFF3C4" stroke="#F6E3A6" stroke-width="1.1" stroke-linejoin="round"/><path d="M19.4 3.9h-6.1c-1 0-1.9.8-1.9 1.9v13.3c0-1 .9-1.9 1.9-1.9h6.1c.6 0 1-.4 1-1V4.9c0-.6-.4-1-1-1Z" fill="#FFE9A8" stroke="#F6E3A6" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 5.8v13.3" stroke="#F0D37E" stroke-width="1.1" stroke-linecap="round"/></svg></div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
-   +'<span>'+(q?q.s:'')+' · 今日一句</span></div></div>'
+   +'<div class="hm-qcard" id="hmQuote" role="button" title="点一下换一句"><div class="qc1"><svg viewBox="0 0 24 24"><path d="M4.6 3.9h6.1c1 0 1.9.8 1.9 1.9v13.3c0-1-.9-1.9-1.9-1.9H4.6c-.6 0-1-.4-1-1V4.9c0-.6.4-1 1-1Z" fill="#FFF3C4" stroke="#F6E3A6" stroke-width="1.1" stroke-linejoin="round"/><path d="M19.4 3.9h-6.1c-1 0-1.9.8-1.9 1.9v13.3c0-1 .9-1.9 1.9-1.9h6.1c.6 0 1-.4 1-1V4.9c0-.6-.4-1-1-1Z" fill="#FFE9A8" stroke="#F6E3A6" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 5.8v13.3" stroke="#F0D37E" stroke-width="1.1" stroke-linecap="round"/></svg></div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
+   +'<span>'+(q?q.s:'')+' · 今日一句 ↻</span></div></div>'
    +'</div>';
 
   /* 五科小卡（白卡 + 浅色图标块 + 新角标） */
@@ -3276,6 +3290,17 @@ function bindQuiz(){
 }
 
 /* 一小关做完给一句：分档鼓励 + 一句训导/古句 */
+/* 今日一句：每 2 小时自动换一次（一天 12 句），点卡片可再往下一句 */
+function qSlotNow(){return Math.floor(Date.now()/(2*36e5))}
+function quoteNow(){
+  var shortQ=QUOTES.filter(function(o){return (o.t||'').length<=20});
+  var pool=shortQ.length?shortQ:QUOTES;
+  var slot=qSlotNow();
+  var off=(ST.qSlot===slot)?(ST.qOff||0):0;
+  var i=(slot*7+Math.floor(slot/12)*3+off)%pool.length;
+  if(i<0)i+=pool.length;
+  return {q:pool[i],off:off,slot:slot}
+}
 var QUOTES=[
  {t:'不积跬步，无以至千里；不积小流，无以成江海。',s:'《荀子·劝学》'},
  {t:'锲而舍之，朽木不折；锲而不舍，金石可镂。',s:'《荀子·劝学》'},
@@ -3300,7 +3325,23 @@ var QUOTES=[
  {t:'学如逆水行舟，不进则退。',s:'《增广贤文》'},
  {t:'志之所趋，无远弗届。',s:'《汉书》'},
  {t:'读书百遍，其义自见。',s:'《三国志》'},
- {t:'知不足者好学，耻下问者自满。',s:'林逋《省心录》'}
+ {t:'知不足者好学，耻下问者自满。',s:'林逋《省心录》'},
+ {t:'学而时习之，不亦说乎。',s:'《论语》'},
+ {t:'敏而好学，不耻下问。',s:'《论语》'},
+ {t:'三人行，必有我师焉。',s:'《论语》'},
+ {t:'博观而约取，厚积而薄发。',s:'苏轼《稼说送张琥》'},
+ {t:'问渠那得清如许，为有源头活水来。',s:'朱熹《观书有感》'},
+ {t:'不畏浮云遮望眼，自缘身在最高层。',s:'王安石《登飞来峰》'},
+ {t:'会当凌绝顶，一览众山小。',s:'杜甫《望岳》'},
+ {t:'长风破浪会有时，直挂云帆济沧海。',s:'李白《行路难》'},
+ {t:'千磨万击还坚劲，任尔东西南北风。',s:'郑燮《竹石》'},
+ {t:'山重水复疑无路，柳暗花明又一村。',s:'陆游《游山西村》'},
+ {t:'海内存知己，天涯若比邻。',s:'王勃《送杜少府之任蜀州》'},
+ {t:'有志者事竟成。',s:'《后汉书》'},
+ {t:'精诚所至，金石为开。',s:'《后汉书》'},
+ {t:'不经一番寒彻骨，怎得梅花扑鼻香。',s:'黄檗禅师'},
+ {t:'书山有路勤为径，学海无涯苦作舟。',s:'古谚'},
+ {t:'积土成山，风雨兴焉；积水成渊，蛟龙生焉。',s:'《荀子·劝学》'}
 ];
 var _lastQuote=-1;
 function pickEncourage(st,mode){
@@ -4204,6 +4245,15 @@ function bindUnits(){
     var e2=document.getElementById(id);
     if(e2)e2.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)}
   });
+  var qc=document.getElementById('hmQuote');
+  if(qc)qc.onclick=function(){
+    var slot=qSlotNow();
+    if(ST.qSlot!==slot){ST.qSlot=slot;ST.qOff=0}
+    ST.qOff=(ST.qOff||0)+1;if(ST.qOff>60)ST.qOff=0;
+    save();
+    var y=window.scrollY;render();window.scrollTo(0,y);
+    toast('换了一句');
+  };
   var ag=document.getElementById('hmAchGo');
   if(ag)ag.onclick=function(){S.view='report';render();window.scrollTo(0,0)};
   /* 刷新看新题：带时间戳绕过缓存，本地存档（进度/错题/星）不丢 */
