@@ -2031,6 +2031,8 @@ function viewWrong(){
 
 /* ============ “我想练…”备注 + 需求单（第二十九节 29.3 / 31.2①） ============ */
 var FB_URL=window.GK_FB||'/api/feedback';
+/* 没有云函数时的收口：填到飞书表单（孩子自己点提交，免登录，国内直连） */
+var FB_FORM='https://bcnk50huuzfw.feishu.cn/share/base/shrcnOPOUmNLrBQgUr2bnELZCFg';
 var WISH_CHIPS=['地理 · 气候类型判读','英语 · 时态','错题里的同类题','我想要更难的','综合卷再来一套'];
 
 function wishText(){return (ST.wish[0]&&ST.wish[0].text)||''}
@@ -2042,7 +2044,7 @@ function wishSet(txt){
 function wishBlock(){
   var diffs=['太简单','刚好','有点难'];
   var h='<div class="wish"><div class="wt">我想练…</div>'
-   +'<div class="wd">写完点「提交反馈给豆包」就发出去了，不用登录、不用家长转发。网络不通时会自动换成复制，内容不会丢。</div>'
+   +'<div class="wd">写完点「提交反馈给豆包」：会自动复制你写的反馈并打开一张表单，粘进去点提交就成了。不用登录、不用家长转发。</div>'
    +'<input id="wishIn" placeholder="例：地理的气候类型判读，再来 5 题" autocomplete="off">'
    +'<div class="wc">'+WISH_CHIPS.map(function(t){return '<b data-wish="'+t+'">'+t+'</b>'}).join('')+'</div>'
    +'<div class="wd2"><i>这批题难度：</i>'+diffs.map(function(t){return '<b data-diff="'+t+'"'+(ST.diff===t?' class="on"':'')+'>'+t+'</b>'}).join('')+'</div>'
@@ -2054,7 +2056,8 @@ function wishBlock(){
 function fbStatusLine(){
   if(!ST.sentAt)return '还没提交过 · 提交后豆包会按反馈出下一批题';
   var d=new Date(ST.sentAt);
-  return '上次提交：<b>'+(d.getMonth()+1)+'-'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</b> · 出题后会出现在「加练」里';
+  var t=(d.getMonth()+1)+'-'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  return '上次提交：<b>'+t+'</b> · 出题后会出现在「加练」里';
 }
 /* 反馈体：错题 + 错因 + 我想练 + 难度，全部取自本地，不含姓名/学校 */
 function feedbackPayload(){
@@ -2157,8 +2160,25 @@ function copyDossier(msg){
     navigator.clipboard.writeText(txt).then(function(){toast(msg||'已复制')}).catch(function(){fallbackCopy(txt,msg)});
   }else fallbackCopy(txt,msg);
 }
+/* 表单模式：复制 + 打开表单（先开窗避免被拦，再复制） */
+function fbViaForm(){
+  var payload=feedbackPayload();
+  if(!payload.wrong.length&&!payload.wish){toast('还没写想练什么，也没错题');return}
+  var txt=wishDossier();
+  var w=null;
+  try{w=window.open(FB_FORM,'_blank')}catch(e){}
+  var after=function(okCopy){
+    ST.sentAt=Date.now();save();
+    var st=document.getElementById('fbSt');if(st)st.innerHTML=fbStatusLine();
+    toast(okCopy?'已复制 · 粘到表单里点提交':'表单已打开，手动复制一下再粘');
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){after(true)}).catch(function(){fallbackCopy(txt);after(true)});
+  }else{fallbackCopy(txt);after(true)}
+}
 /* 提交反馈：同域 POST；没有后端 / 网络不通时自动降级为复制，本地内容不丢 */
 function sendFeedback(){
+  if(FB_FORM){fbViaForm();return}
   var btn=document.getElementById('fbSend');
   if(btn){btn.disabled=true;btn.textContent='提交中…'}
   var done=function(okFlag,msg){
