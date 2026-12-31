@@ -297,10 +297,12 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 /* 豆包托管外壳右下角有平台角标「豆包 AI 生成」，这里给底栏留出让位，避免压住「导图」 */
 html.wm #tab{padding-right:126px;padding-left:28px}
 @media (max-width:360px){html.wm #tab{padding-right:112px;padding-left:16px}}
+@media (max-width:340px){.hm-top h1{font-size:16px;letter-spacing:-.6px}.hm-top .dt{font-size:10.5px}.hm-top .dtm{font-size:10.5px}.hm-top .fox{width:40px;height:40px;flex:0 0 40px}}
 #tab b{flex:1;text-align:center;font-size:10.5px;font-weight:500;color:#a0a0a5;
   display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 #tab b.on{color:#1c1c1e;font-weight:600}
-#tab .i{font-size:19px;line-height:1;filter:grayscale(1) opacity(.45)}
+#tab .i{font-size:0;line-height:0;filter:grayscale(1) opacity(.45)}
+#tab .i svg{width:21px;height:21px;display:block;margin:0 auto}
 #tab b.on .i{filter:none}
 
 .note{background:#fff9ed;border:1px solid #f2e4c4;border-radius:13px;padding:13px 15px;
@@ -413,6 +415,7 @@ html[data-theme="anime"] #avClose{background:linear-gradient(160deg,#5aa9f2,#4a7
 .hm-sub{text-align:center;cursor:pointer;position:relative}
 .hm-sub .ic{height:56px;border-radius:19px;display:flex;align-items:center;justify-content:center;
   font-size:27px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hm-sub .ic svg{width:25px;height:25px;display:block;margin:0 auto}
 .hm-sub .nn{font-size:12.5px;font-weight:600;margin-top:6px}
 .hm-sub .bd{position:absolute;top:-5px;right:0;font-size:10px;padding:1px 6px;border-radius:9px;
   background:#e8674a;color:#fff;line-height:1.6;white-space:nowrap}
@@ -456,6 +459,7 @@ html[data-theme="anime"] #avClose{background:linear-gradient(160deg,#5aa9f2,#4a7
 .hm-qcard{margin:9px 0 2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
   border-radius:14px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start}
 .hm-qcard .qc1{font-size:14px;line-height:1.35;opacity:.95;flex:0 0 auto}
+.hm-qcard .qc1 svg{width:20px;height:20px;display:block}
 .hm-qcard .qc2{flex:1;min-width:0}
 .hm-qcard .qc2 b{display:block;font-size:12.5px;line-height:1.55;font-weight:600;color:#fff}
 .hm-qcard .qc2 span{display:block;margin-top:3px;font-size:10.5px;color:rgba(255,255,255,.66)}
@@ -487,6 +491,7 @@ html[data-theme="anime"] #avClose{background:linear-gradient(160deg,#5aa9f2,#4a7
 .sb-hd{display:flex;align-items:center;gap:13px}
 .sb-ic{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:rgba(255,255,255,.18);
   border:2px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:28px}
+.sb-ic svg{width:34px;height:34px;display:block}
 .sb-hd h1{margin:0;font-size:24px;letter-spacing:-.4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .sb-lv{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.20);
   border:1px solid rgba(255,255,255,.45);letter-spacing:0}
@@ -2225,7 +2230,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.30';
+var QB_VER='2026-12-31.31';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2351,6 +2356,9 @@ function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()
 function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));if(sec<60)return '不到 1 分钟';
   var m=Math.round(sec/60);if(m<60)return m+' 分钟';var h=Math.floor(m/60),r=m%60;
   return r?(h+' 小时 '+r+' 分'):(h+' 小时')}
+function fmtDurS(sec){sec=Math.max(0,Math.round(sec||0));if(sec<60)return '不到 1 分';
+  var m=Math.round(sec/60);if(m<60)return m+'分';var h=Math.floor(m/60),r=m%60;
+  return r?(h+'h'+r+'m'):(h+'h')}
 function todaySec(){var t=ST.timeDay||{};return (t.d===dayKey())?(t.s||0):0}
 function addStudy(sec){
   sec=Math.round(sec||0);if(sec<=0)return;
@@ -2734,8 +2742,8 @@ function viewHome(){
   var shortQ=QUOTES.filter(function(o){return (o.t||'').length<=20});
   var pool=shortQ.length?shortQ:QUOTES;
   var q=pool[Math.floor((now.getMonth()*31+now.getDate())%pool.length)];
-  var h='<div class="hm-top"><div class="who"><div class="dtrow"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · <span class="dtx">距期末 '+(days>0?days:0)+' 天</span></div>'
-   +'<div class="dtm">📚 累计 '+(ST.time?fmtDur(ST.time):'还没开始')+'</div></div>'
+  var h='<div class="hm-top"><div class="who"><div class="dtrow"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · <span class="dtx">'+(window.innerWidth<340?((days>0?days:0)+' 天'):('距期末 '+(days>0?days:0)+' 天'))+'</span></div>'
+   +'<div class="dtm">📚 '+(ST.time?(window.innerWidth<384?'累计 '+fmtDurS(ST.time):'累计 '+fmtDur(ST.time)):'累计 还没开始')+'</div></div>'
    +'<h1>今天也来闯一关吧 🌿</h1></div><div class="foxcol"><button class="hm-th" id="hmTh" title="在第一版（经典）和 2D 版之间切换">切换</button>'+'<div class="fox" id="hmAv" title="点我换头像">'+avatarHtml()+'</div></div></div>';
 
   /* 今日任务大卡：推荐胶囊 + 今日一句卡（第五十三节 53.1） */
