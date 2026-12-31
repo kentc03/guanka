@@ -2230,7 +2230,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.31';
+var QB_VER='2026-12-31.32';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2266,7 +2266,8 @@ function load(){
           day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
           dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1),
           time:d.time||0,timeDay:d.timeDay||{d:'',s:0},defV:d.defV||'',gen:d.gen||''
-          ,avatar:d.avatar||'fox'};
+          ,avatar:d.avatar||'fox'
+          ,mnOpen:d.mnOpen||{},mnSeen:d.mnSeen||{}};
   /* 存档代 GEN：一次性把学习记录清零（进度/星级/错题/统计/累计时长/愿望/提交日志），
      主题与自测、设备等偏好保留，之后照常累积 */
   if(r.gen!==GEN){
@@ -2278,6 +2279,8 @@ function load(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
+if(!ST.mnOpen)ST.mnOpen={};
+if(!ST.mnSeen)ST.mnSeen={};
 if(_genWiped)save();   /* 清零后立刻落盘，避免下次打开按旧存档再清一遍 */
 /* 默认风格改为第一版（经典）：只在本次口径变更时迁移一次，之后手动切换照旧记住 */
 if(ST.defV!=='.23'){ST.theme='classic';ST.defV='.23';save()}
@@ -3588,10 +3591,22 @@ function viewChecklist(){
 }
 
 /* ============ 第2版知识导图（结构化） ============ */
+/* 展开状态按科目分开记并存进存档：切科目、刷新页面都还记得 */
+function mnOf(sub){
+  if(!ST.mnOpen)ST.mnOpen={};
+  if(!ST.mnOpen[sub])ST.mnOpen[sub]={};
+  return ST.mnOpen[sub]
+}
+function mnFirst(sub){
+  if(!ST.mnSeen)ST.mnSeen={};
+  if(ST.mnSeen[sub])return;
+  var d=MIND[sub];
+  if(d&&d.u.length){mnOf(sub)[d.u[0].id]=1;ST.mnSeen[sub]=1;try{save()}catch(e){}}
+}
 function viewMind(){
   var d=MIND[S.mmSub]||MIND.geo;
-  if(!S.mnOpen)S.mnOpen={};
-  if(!Object.keys(S.mnOpen).length)S.mnOpen[d.u[0].id]=1;
+  S.mnOpen=mnOf(S.mmSub);
+  mnFirst(S.mmSub);
   var h='<div class="hd"><h1>知识导图</h1><p>2024 版教材目录 · 点单元卡展开，标「待核」的条目按课本再确认</p></div>';
   h+='<div class="seg">'+SUB.map(function(s){
     return '<b class="'+(S.mmSub===s.id?'on':'')+'" data-mm="'+s.id+'">'+s.n+'</b>'
@@ -3640,8 +3655,7 @@ function kw(t){
 }
 function mindDefault(){
   var d=MIND[S.mmSub];if(!d)return;
-  if(!S.mnOpen)S.mnOpen={};
-  S.mnOpen[d.u[0].id]=1;
+  mnOf(S.mmSub)[d.u[0].id]=1;
 }
 
 /* ============ 导图数据（每块标依据；含「待核」的请按课本再确认） ============ */
@@ -3960,30 +3974,43 @@ function bindChk(){
 function bindMM(){
   document.querySelectorAll('[data-mm]').forEach(function(e){
     e.onclick=function(){
-      S.mmSub=e.dataset.mm;S.mnOpen={};
-      var d=MIND[S.mmSub];if(d&&d.u.length)S.mnOpen[d.u[0].id]=1;
+      S.mmSub=e.dataset.mm;S.mnOpen=mnOf(S.mmSub);mnFirst(S.mmSub);
       render();window.scrollTo(0,0)
     }
   });
   document.querySelectorAll('[data-mtgl]').forEach(function(e){
     e.onclick=function(){
-      var k=e.dataset.mtgl;
+      var k=e.dataset.mtgl,o=mnOf(S.mmSub),d=MIND[S.mmSub],i;
       if(k==='all'){
-        var d=MIND[S.mmSub];S.mnOpen={};
-        if(d)d.u.forEach(function(u){S.mnOpen[u.id]=1});
-      }else if(k==='none'){
-        S.mnOpen={};
-      }else if(k==='self'){
-        S.mnSelf=S.mnSelf?0:1;ST.mnSelf=S.mnSelf;try{save()}catch(e){}
+        if(d){for(i=0;i<d.u.length;i++)o[d.u[i].id]=1}
+        if(!ST.mnSeen)ST.mnSeen={};ST.mnSeen[S.mmSub||'']=1;try{save()}catch(e){}
+        render();
+        toast('已展开 '+(d?d.u.length:0)+' 块');
+        var top=document.querySelector('.mn-top');
+        if(top)top.scrollIntoView({block:'start'});
+        return
       }
-      render();
-      if(k==='self'&&S.mnSelf)toast('关键词已隐藏，想不起来就点一下空白处');
+      if(k==='none'){
+        for(i in o)delete o[i];
+        if(!ST.mnSeen)ST.mnSeen={};ST.mnSeen[S.mmSub||'']=1;try{save()}catch(e){}
+        render();
+        toast('已全部收起');
+        var t2=document.querySelector('.mn-top');
+        if(t2)t2.scrollIntoView({block:'start'});
+        return
+      }
+      if(k==='self'){
+        S.mnSelf=S.mnSelf?0:1;ST.mnSelf=S.mnSelf;try{save()}catch(e){}
+        render();
+        if(S.mnSelf)toast('关键词已隐藏，想不起来就点一下空白处');
+      }
     }
   });
   document.querySelectorAll('[data-mh]').forEach(function(e){
     e.onclick=function(){
-      var id=e.dataset.mh;
-      if(S.mnOpen[id])delete S.mnOpen[id];else S.mnOpen[id]=1;
+      var id=e.dataset.mh,o=mnOf(S.mmSub);
+      if(o[id])delete o[id];else o[id]=1;
+      if(!S.mnSeen)S.mnSeen={};if(!ST.mnSeen)ST.mnSeen={};ST.mnSeen[S.mmSub||'']=1;try{save()}catch(e){}
       render();
     }
   });
