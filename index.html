@@ -2146,7 +2146,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.16';
+var QB_VER='2026-12-31.17';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2180,7 +2180,7 @@ function load(){
   }
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
           day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
-          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||''}
+          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1)}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
@@ -2245,7 +2245,7 @@ try{
     })();
   }
 }catch(e){}
-var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo',mnOpen:{},mnSelf:0,preOpen:null,perm:null,permQ:null};
+var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo',mnOpen:{},mnSelf:(ST.mnSelf===0?0:1),preOpen:null,perm:null,permQ:null};
 
 /* 每天的作答量（22.3 学习状态页用）：day['2026-12-31']={n:作答数,r:答对数,new:新做题数,rev:复习题数} */
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -3786,7 +3786,7 @@ function bindMM(){
       }else if(k==='none'){
         S.mnOpen={};
       }else if(k==='self'){
-        S.mnSelf=S.mnSelf?0:1;
+        S.mnSelf=S.mnSelf?0:1;ST.mnSelf=S.mnSelf;try{save()}catch(e){}
       }
       render();
       if(k==='self'&&S.mnSelf)toast('关键词已隐藏，想不起来就点一下空白处');
