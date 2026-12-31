@@ -287,6 +287,9 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 #tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #eae9e5;
   display:flex;padding:8px 0 calc(6px + env(safe-area-inset-bottom));z-index:50}
+/* 豆包托管外壳右下角有平台角标「豆包 AI 生成」，这里给底栏留出让位，避免压住「导图」 */
+html.wm #tab{padding-right:126px;padding-left:28px}
+@media (max-width:360px){html.wm #tab{padding-right:112px;padding-left:16px}}
 #tab b{flex:1;text-align:center;font-size:10.5px;font-weight:500;color:#a0a0a5;
   display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 #tab b.on{color:#1c1c1e;font-weight:600}
@@ -3150,6 +3153,8 @@ function fallbackCopy(txt,msg){
   document.body.removeChild(ta);
 }
 
+/* 平台角标让位：仅豆包/飞书托管域名生效，本地与 GitHub Pages 不受影响 */
+try{if(/(^|\.)(doubao\.link|feishu\.link)$/.test(location.hostname))document.documentElement.classList.add('wm')}catch(e){}
 render();
 </script>
 </body>
