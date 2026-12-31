@@ -322,6 +322,10 @@ html.wm #tab{padding-right:126px;padding-left:28px}
 .hm-top .dt{font-size:12.5px;color:#a0a0a5;letter-spacing:.3px}
 .hm-top h1{margin:4px 0 0;font-size:26px;line-height:1.25;letter-spacing:-.6px}
 .hm-top h1 em{font-style:normal}
+.hm-top .dtm{font-size:12px;color:#9b9484;margin-top:5px;letter-spacing:.2px}
+.hm-top .denc{font-size:12.5px;color:#7f7a6d;margin-top:5px;line-height:1.5;padding-right:6px}
+html[data-theme="anime"] .hm-top .dtm{color:#7a86a0}
+html[data-theme="anime"] .hm-top .denc{color:#5f6c86}
 .hm-top .fox{width:50px;height:50px;flex:0 0 50px;border-radius:16px;background:#fff;
   box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;font-size:28px}
 .hm-hero{margin:10px 0 13px;border-radius:24px;padding:15px 16px 10px;color:#fff;position:relative;overflow:hidden;
@@ -2169,7 +2173,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.19';
+var QB_VER='2026-12-31.20';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2203,7 +2207,8 @@ function load(){
   }
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
           day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
-          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1)}
+          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1),
+          time:d.time||0,timeDay:d.timeDay||{d:'',s:0}}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
@@ -2270,8 +2275,40 @@ try{
 }catch(e){}
 var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo',mnOpen:{},mnSelf:(ST.mnSelf===0?0:1),preOpen:null,perm:null,permQ:null};
 
+/* 活跃时间戳：做题页静置超 3 分钟不再累计时长 */
+document.addEventListener('click',function(){S.actAt=Date.now()},{capture:true});
+
 /* 每天的作答量（22.3 学习状态页用）：day['2026-12-31']={n:作答数,r:答对数,new:新做题数,rev:复习题数} */
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+
+/* ===== 累计学习时间（.20）：只在做题页计，静置 3 分钟自动暂停 ===== */
+function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));if(sec<60)return '不到 1 分钟';
+  var m=Math.round(sec/60);if(m<60)return m+' 分钟';var h=Math.floor(m/60),r=m%60;
+  return r?(h+' 小时 '+r+' 分'):(h+' 小时')}
+function todaySec(){var t=ST.timeDay||{};return (t.d===dayKey())?(t.s||0):0}
+function addStudy(sec){
+  sec=Math.round(sec||0);if(sec<=0)return;
+  var k=dayKey(),t=ST.timeDay||{d:k,s:0};
+  if(t.d!==k)t={d:k,s:0};
+  t.s=(t.s||0)+sec;ST.timeDay=t;ST.time=(ST.time||0)+sec;save();
+}
+setInterval(function(){
+  if(document.hidden||S.view!=='quiz')return;
+  if(S.actAt&&(Date.now()-S.actAt)>180000)return;
+  addStudy(20);
+},20000);
+
+function encourageLine(all,today){
+  var d=new Date(),i=d.getFullYear()*372+d.getMonth()*31+d.getDate();
+  var A=['今天时长够了，剩下留给自己 ☕','这一关很扎实，去歇会儿吧 🍃','今天的量到了，明天接着打 🎯'];
+  var B=['已经开头了，再做 2 题就顺了 🔥','手感热起来了，接着来 💪','有动静了，保持这个劲儿 ✨'];
+  var C=['累计 '+fmtDur(all)+'，你手里有底 📈','攒下的时长，都会变成题感 🧭'];
+  var D=['还没开始也没关系，5 题 2 分钟 🌱','先动 1 关，明天少一分慌 ✨','从最想做的科目开始 🚀'];
+  if(today>=600)return A[i%A.length];
+  if(today>0)return B[i%B.length];
+  if(all>=10800)return C[i%C.length];
+  return D[i%D.length]
+}
 function dayAdd(isNew,ok){
   var k=dayKey(),x=ST.day[k]||{n:0,r:0,new:0,rev:0};
   x.n++;if(ok)x.r++;if(isNew)x.new++;else x.rev++;
@@ -2586,7 +2623,9 @@ function viewHome(){
   var pool=shortQ.length?shortQ:QUOTES;
   var q=pool[Math.floor((now.getMonth()*31+now.getDate())%pool.length)];
   var h='<div class="hm-top"><div class="who"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+wk+' · <span class="dtx">距离期末 '+(days>0?days:0)+' 天</span></div>'
-   +'<h1>今天也来闯一关吧 🌿</h1></div><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div></div>';
+   +'<div class="dtm">📚 累计学习 '+(ST.time?fmtDur(ST.time):'还没开始')+(todaySec()>=60?(' · 今天 '+fmtDur(todaySec())):'')+'</div>'
+   +'<h1>今天也来闯一关吧 🌿</h1>'
+   +'<div class="denc">'+encourageLine(ST.time||0,todaySec())+'</div></div><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div></div>';
 
   /* 今日任务大卡：推荐胶囊 + 今日一句卡（第五十三节 53.1） */
   var c1=(x.fin||0)>0,c2=(x.rev||0)>0,c3=(x.chal||0)>0;
