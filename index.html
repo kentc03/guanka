@@ -187,6 +187,17 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 
 /* 错因自选（答错后出现，只记一次，不扣星） */
 .causes{margin-top:10px;border-top:1px dashed #e6e5e1;padding-top:10px}
+.wish{background:#fffdf7;border:1px solid #efe6d2;border-radius:14px;padding:12px 12px 10px;margin:0 0 14px}
+.wish .wt{font-size:14px;font-weight:700;color:#3c3a34;margin-bottom:2px}
+.wish .wd{font-size:12px;color:#8a8a8f;margin-bottom:8px;line-height:1.5}
+.wish input{width:100%;box-sizing:border-box;border:1px solid #e2ddd0;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:#2f2e2b}
+.wish input:focus{outline:none;border-color:#c9a24a}
+.wish .wc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.wish .wc b{font-weight:500;font-size:12px;padding:5px 10px;border-radius:99px;background:#f4efe2;color:#7a6a3f;cursor:pointer}
+.wish .wc b:active{background:#e9dfc6}
+.wish .wb{margin-top:9px;display:flex;gap:8px;align-items:center}
+.wish .wb button{flex:0 0 auto;border:none;border-radius:10px;padding:9px 14px;font-size:13px;background:#3b3a36;color:#fff}
+.wish .wb span{font-size:12px;color:#9a9a9f}
 .causes .cl{font-size:12px;color:#8a8a8f;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips b{font-weight:400;font-size:12.5px;padding:7px 11px;border-radius:999px;background:#f4f3f0;
@@ -1497,7 +1508,7 @@ function load(){
        day:{},stat:{n:0,r:0}}
   }
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
-          day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{}}
+          day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[]}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
@@ -1605,6 +1616,7 @@ function render(){
   tabbar();
   if(['home','subject','unit'].indexOf(S.view)>=0)bindUnits();
   if(S.view==='quiz')bindQuiz();
+  if(S.view==='wrong')bindWish();
   if(S.view==='checklist')bindChk();
   if(S.view==='mindmap')bindMM();
 }
@@ -1978,10 +1990,12 @@ function wrongListSorted(){
 function viewWrong(){
   var arr=wrongListSorted();
   var h='<div class="hd"><h1>错题本</h1><p>连续答对两次才移除 · 按“需重讲 → 待复习 → 已对1次”排好</p></div>';
+  h+=wishBlock();
   if(!arr.length)return h+'<div class="note" style="background:#f2faf3;border-color:#c6e7cc;color:#2b6b3a">还没有错题。做几关就会在这里出现。</div>';
   var nHard=arr.filter(function(o){return o.st.k==='hard'}).length;
   var nWait=arr.filter(function(o){return o.st.k==='wait'}).length;
   var nAl=arr.filter(function(o){return o.st.k==='almost'}).length;
+  h+=dayLine();
   h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">需重讲 <b style="color:#b3261e">'+nHard+'</b> · 待复习 <b style="color:#b57500">'+nWait+'</b> · 已对1次 <b style="color:#2b6b3a">'+nAl+'</b>　错两次以上的先讲一遍再重做。</div>';
   h+='<div class="btnrow" style="margin:0 0 10px"><button class="b1" id="redoWrong">重做这 '+arr.length+' 道错题</button></div>';
   h+='<div class="btnrow" style="margin:0 0 16px"><button class="b2" id="copy">一键复制全部错题</button></div>';
@@ -2005,6 +2019,95 @@ function viewWrong(){
     });
   });
   return h;
+}
+
+/* ============ “我想练…”备注 + 需求单（第二十九节 29.3 / 31.2①） ============ */
+var WISH_CHIPS=['地理 · 气候类型判读','英语 · 时态','错题里的同类题','我想要更难的','综合卷再来一套'];
+
+function wishText(){return (ST.wish[0]&&ST.wish[0].text)||''}
+function wishSet(txt){
+  txt=(txt||'').replace(/\s+$/,'');
+  ST.wish=[{text:txt,ts:Date.now()}].concat((ST.wish||[]).filter(function(x){return x.text!==txt})).slice(0,3);
+  save();
+}
+function wishBlock(){
+  var h='<div class="wish"><div class="wt">我想练…</div>'
+   +'<div class="wd">写在 pad 上就行，家长会看到，不用登录。写不写都能用，写了家长下一次出题就知道你想练哪块。</div>'
+   +'<input id="wishIn" placeholder="例：地理的气候类型判读，再来 5 题" autocomplete="off">'
+   +'<div class="wc">'+WISH_CHIPS.map(function(t){return '<b data-wish="'+t+'">'+t+'</b>'}).join('')+'</div>'
+   +'<div class="wb"><button id="wishCopy">复制给家长</button><span id="wishTip">'+(wishText()?'已记下，随时可改':'还没写，先写一句也行')+'</span></div></div>';
+  return h
+}
+/* 家长一眼看今天：今天新错几题 · 昨天复习几题 */
+function dayLine(){
+  var t=ST.day[dayKey()]||{n:0,r:0,new:0,rev:0};
+  var y=ST.day[dayKey(new Date(Date.now()-86400000))]||{n:0,r:0,new:0,rev:0};
+  var wn=Math.max(0,(t.n||0)-(t.r||0));
+  return '<div class="note" style="background:#fbfaf6;border-color:#ece7da;color:#6b6456;margin:0 0 12px">今天答错 <b>'+wn+'</b> 题 · 今天做了 <b>'+(t.n||0)+'</b> 题 · 昨天复习 <b>'+(y.rev||0)+'</b> 题</div>'
+}
+/* 错题明细文本（一键复制与需求单共用） */
+function wrongLines(){
+  var lines=[];
+  Object.keys(ST.wrong).forEach(function(k){
+    var info=QMAP[k];if(!info)return;
+    var u=unitOf(info.u);if(!u)return;
+    var q=info.q,w=ST.wrong[k];
+    lines.push('【'+subOf(u.s).n+'·'+u.t+'】错'+(w.n||0)+'次'+(w.cause?'·'+causeName(w.cause):''));
+    lines.push(q.s.replace(/<[^>]+>/g,''));
+    lines.push('我的答案：'+(w.my||'（未记）'));
+    lines.push('正确答案：'+q.o[q.a]);
+    lines.push('');
+  });
+  return lines
+}
+function causeSummary(){
+  var m={},tot=0;
+  Object.keys(ST.wrong).forEach(function(k){
+    var w=ST.wrong[k];if(!w.cause)return;
+    m[w.cause]=(m[w.cause]||0)+(w.causes&&w.causes[w.cause]||1);tot++;
+  });
+  var arr=Object.keys(m).map(function(k){return causeName(k)+'×'+m[k]});
+  return arr.length?arr.join('、'):'（还没选过错因）'
+}
+function wishDossier(){
+  var arr=wrongListSorted(),subs={};
+  arr.forEach(function(o){subs[subOf(o.u.s).n]=1});
+  var subj=Object.keys(subs).join('、')||'未指定';
+  var d=new Date(),ds=(d.getMonth()+1)+'-'+d.getDate();
+  var lines=['【闯关需求单】','想练：'+(wishText()||'（未写，麻烦按错题判断）'),'错题涉及：'+subj,
+    '错因：'+causeSummary(),'日期：'+ds,'错题：'+arr.length+' 道（明细见下）',''];
+  return lines.concat(wrongLines()).join('\n')
+}
+function bindWish(){
+  var inp=document.getElementById('wishIn');
+  if(inp){
+    inp.value=wishText();
+    inp.oninput=function(){
+      var v=inp.value;
+      ST.wish=[{text:v,ts:Date.now()}].concat((ST.wish||[]).slice(1)).slice(0,3);
+      save();
+      var tip=document.getElementById('wishTip');
+      if(tip)tip.textContent=v?'已记下，随时可改':'还没写，先写一句也行';
+    };
+    inp.onblur=function(){wishSet(inp.value)};
+  }
+  document.querySelectorAll('[data-wish]').forEach(function(b){
+    b.onclick=function(){
+      var v=b.dataset.wish,cur=inp?inp.value:'';
+      if(cur.indexOf(v)>=0)return;
+      var nv=(cur?cur.replace(/\s+$/,'')+'，':'')+v;
+      if(inp){inp.value=nv;inp.focus()}
+      wishSet(nv);
+      toast('已加上：'+v);
+    };
+  });
+  var c=document.getElementById('wishCopy');
+  if(c)c.onclick=function(){
+    var txt=wishDossier();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('需求单已复制，发给家长就行')}).catch(function(){fallbackCopy(txt)});
+    }else fallbackCopy(txt);
+  };
 }
 
 /* ============ 学习状态页 / 家长报告（22.3 最小版） ============ */
@@ -2304,19 +2407,7 @@ document.addEventListener('click',function(ev){
     }else fallbackCopy(txt);
   }
   if(t.id==='copy'){
-    var lines=[];
-    Object.keys(ST.wrong).forEach(function(k){
-      var info=QMAP[k];if(!info)return;
-      var u=unitOf(info.u);if(!u)return;
-      var q=info.q;
-      var w=ST.wrong[k];
-      lines.push('【'+subOf(u.s).n+'·'+u.t+'】错'+(w.n||0)+'次'+(w.cause?'·'+(causeName(w.cause)):''));
-      lines.push(q.s.replace(/<[^>]+>/g,''));
-      lines.push('我的答案：'+(ST.wrong[k].my||'（未记）'));
-      lines.push('正确答案：'+q.o[q.a]);
-      lines.push('');
-    });
-    var txt=lines.join('\n');
+    var txt=wrongLines().join('\n');
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){toast('已复制 '+Object.keys(ST.wrong).length+' 道错题')})
       .catch(function(){fallbackCopy(txt)});
