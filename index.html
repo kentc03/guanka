@@ -1642,7 +1642,7 @@ Object.keys(Q).forEach(function(uid){
                cause(最近错因), causes(各错因次数), my(上次所选选项文本)} */
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
-var QB_VER='2026-12-31.2';
+var QB_VER='2026-12-31.3';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -1688,6 +1688,37 @@ function dayAdd(isNew,ok){
   var k=dayKey(),x=ST.day[k]||{n:0,r:0,new:0,rev:0};
   x.n++;if(ok)x.r++;if(isNew)x.new++;else x.rev++;
   ST.day[k]=x;
+}
+/* 挑“值得读”的英文：正确答案是纯英文就用它；否则取题干里最长的一段英文；都没有就不出按钮 */
+function speakTarget(q){
+  if(!q)return '';
+  var a=(q.o[q.a]||'').replace(/<[^>]+>/g,''),stem=(q.s||'').replace(/<[^>]+>/g,'');
+  var cn=function(x){return (x.match(/[\u4e00-\u9fa5]/g)||[]).length};
+  if(/[A-Za-z]{3,}/.test(a)&&cn(a)===0)return a.trim();
+  var grab=function(x){
+    var c=(x.match(/[A-Za-z][A-Za-z'’\- ]{2,}/g)||[]).map(function(y){return y.trim()})
+      .filter(function(y){return y.length>=3&&/[A-Za-z]{3,}/.test(y)});
+    c.sort(function(m,n){return n.length-m.length});
+    return c[0]||'';
+  };
+  var junk=/^(ing|ed|s|es|the|a|an)$/i;
+  var t=grab(stem);
+  if(t&&!junk.test(t))return t;
+  var u2=cn(a)?grab(a):'';
+  return junk.test(u2)?'':u2;
+}
+function speakEN(q){
+  if(!q||!window.speechSynthesis){toast('这台设备不支持朗读');return}
+  var txt=speakTarget(q);
+  if(!txt){toast('这题没有可读的英文');return}
+  try{
+    speechSynthesis.cancel();
+    var u2=new SpeechSynthesisUtterance(txt);
+    u2.lang='en-US';u2.rate=.9;u2.pitch=1;
+    var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /en[-_]US|en[-_]GB|Samantha|Daniel/i.test(x.lang+x.name)})[0];
+    if(v)u2.voice=v;
+    speechSynthesis.speak(u2);
+  }catch(e){toast('朗读失败')}
 }
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
   clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1900)}
@@ -2029,7 +2060,7 @@ function viewUnit(){
   h+='</div>';
   var wl=[];
   (qsOf(u.id,'base').concat(qsOf(u.id,'adv'))).forEach(function(q){if(ST.wrong[q.id])wl.push(q)});
-  h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">本单元错题 <b style="color:#d93025">'+wl.length+'</b> 道'+(wl.length?' · 连续答对两次才移除':' · 全对')+'</div>';
+  h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">本单元错题 <b style="color:#d93025">'+wl.length+'</b> 道'+(wl.length?' · 按 1/3/7 天复习，三次移出':' · 全对')+'</div>';
   h+='<div class="btnrow"><button class="b2" id="goWrong">看错题本</button></div>';
   return h;
 }
@@ -2126,28 +2157,36 @@ function bindQuiz(){
       dayAdd(!w,ok);                                  /* 没进过错题本＝第一次做，算"新做" */
       var cleared=0,stillLeft=0;
       if(!ok){
-        w=w||{n:0,streak:0,firstOk:0,cause:'',causes:{},my:''};
-        w.n++;w.streak=0;w.my=q.o[real];w.lastAt=Date.now();
+        w=w||{n:0,streak:0,reps:0,ivl:0,due:0,firstOk:0,cause:'',causes:{},my:''};
+        w.n++;w.streak=0;w.reps=0;w.ivl=0;w.my=q.o[real];w.lastAt=Date.now();
+        w.due=Date.now();                      /* 刚错的题当天就能复习 */
         ST.wrong[q.id]=w;
       }else if(w){
         w.streak=(w.streak||0)+1;w.lastAt=Date.now();
         if(!w.firstOk)w.firstOk=Date.now();
-        if(w.streak>=2){delete ST.wrong[q.id];cleared=1}
+        /* SM-2 简化版：第 1 次对→隔 1 天，之后按 ×2.5 递增（1/3/7/18…），答对 3 次即掌握 */
+        w.reps=(w.reps||0)+1;
+        w.ivl=(w.reps<=1)?1:Math.max(1,Math.round((w.ivl||1)*2.5));
+        w.due=Date.now()+w.ivl*864e5;
+        if(w.reps>=3){delete ST.wrong[q.id];cleared=1}
         else{ST.wrong[q.id]=w;stillLeft=1}
       }
       save();
-      var fb='<div class="exp"><b>正确答案：'+'ABCD'[correctPos]+'. '+q.o[q.a]+'</b><br>'+q.e;
+      var _uid=(QMAP[q.id]||{}).u||'',_isEng=/^eng|^zjdiag_eng/.test(_uid),_say=_isEng?speakTarget(q):'';
+      var fb='<div class="exp"><b>正确答案：'+'ABCD'[correctPos]+'. '+q.o[q.a]+'</b>'
+        +(_say?'<b id="sayBtn" data-qid="'+q.id+'" style="display:inline-block;margin-left:8px;padding:4px 10px;background:#eef2fb;border:1px solid #c9d6ef;border-radius:99px;font-size:12.5px;color:#3c5aa8;cursor:pointer">🔊 读一遍</b>':'')
+        +'<br>'+q.e;
       if(q.w)fb+='<div class="why"><b>为什么容易错：</b>'+q.w+'</div>';
       if(!ok){
-        fb+='<div class="why">✗ 这题已进错题本，连续答对两次才消除。</div>';
+        fb+='<div class="why">✗ 这题已进错题本：明天起按 1/3/7 天回来复习，按时答对 3 次就算掌握。</div>';
         fb+='<div class="causes"><div class="cl">这题错在哪一步？点一个（只用来判断下一步怎么补）</div><div class="chips">'
           +CAUSES.map(function(c){return '<b data-cause="'+c.k+'"'+(w&&w.cause===c.k?' class="on"':'')+'>'+c.t+'</b>'}).join('')
           +'</div></div>';
         fb+='<div style="margin-top:8px"><b id="needBtn" data-qid="'+q.id+'" style="display:inline-block;padding:7px 12px;background:#fdf6e7;border:1px solid #e6cf95;border-radius:99px;font-size:13px;color:#7a5c1f">'
           +(w&&w.need?'☑ 已标：这题我还不懂':'☐ 这题我还不懂，想让豆包细讲')+'</b></div>';
       }
-      if(cleared)fb+='<div class="why">✓ 连续两次答对，这题已从错题本移除。</div>';
-      if(stillLeft)fb+='<div class="why">✓ 答对一次，这题还留在错题本——再答对一次就移除。</div>';
+      if(cleared)fb+='<div class="why">✓ 三次按时答对，这题已掌握，从错题本移出。</div>';
+      if(stillLeft)fb+='<div class="why">✓ 答对一次：'+w.ivl+' 天后（'+(function(){var d=new Date(w.due);return (d.getMonth()+1)+'-'+d.getDate()})()+'）再复习，第 '+w.reps+'/3 次。</div>';
       fb+='</div>';
       fb+='<button class="next" id="nx">'+(S.qi+1<list.length?'下一题':'看结果')+'</button>';
       document.getElementById('fb').innerHTML=fb;
@@ -2278,11 +2317,14 @@ function viewResult(){
 
 /* 错题状态三分档（22.2 口径，按"复习状态"而不是用时）：
    需重讲（错 ≥2 次且还没答对过）→ 待复习（错 1 次）→ 已对1次（待复测） */
+function eod(ts){var d=new Date(ts);d.setHours(23,59,59,999);return d.getTime()}
+function daysToDue(ms){return Math.max(1,Math.ceil((ms-Date.now())/864e5))}
 function wState(w){
-  var streak=w.streak||0;
-  if(streak>=1)return {k:'almost',t:'已对1次 · 再对1次移除',rank:3}
-  if((w.n||0)>=2)return {k:'hard',t:'需重讲',rank:1}
-  return {k:'wait',t:'待复习',rank:2}
+  var reps=w.reps||0,due=w.due||0,dueNow=(!due)||due<=eod(Date.now());
+  if(reps>=2)return {k:'almost',t:'快掌握 · 再按时对一次就移出',rank:3,dueNow:dueNow}
+  if((w.n||0)>=2&&reps===0)return {k:'hard',t:'需重讲',rank:1,dueNow:dueNow}
+  if(dueNow)return {k:'wait',t:reps?'今天该复习':'(旧记录)待复习',rank:2,dueNow:true}
+  return {k:'wait',t:daysToDue(due)+' 天后复习',rank:2,dueNow:false}
 }
 function wrongListSorted(){
   var arr=[];
@@ -2293,22 +2335,29 @@ function wrongListSorted(){
   });
   arr.sort(function(a,b){
     var na=(a.w&&a.w.need)?1:0,nb=(b.w&&b.w.need)?1:0;
-    return (nb-na)||(a.st.rank-b.st.rank)||(b.w.n-a.w.n)
+    var da=(a.w&&a.st.dueNow)?1:0,db=(b.w&&b.st.dueNow)?1:0;
+    return (nb-na)||(db-da)||(a.st.rank-b.st.rank)||(b.w.n-a.w.n)
   });
   return arr;
 }
 
 function viewWrong(){
   var arr=wrongListSorted();
-  var h='<div class="hd"><h1>错题本</h1><p>连续答对两次才移除 · 按“需重讲 → 待复习 → 已对1次”排好</p></div>';
+  var h='<div class="hd"><h1>错题本</h1><p>按「重点想问 → 今天到期 → 需重讲 → 快掌握」排好 · 答对后 1/3/7 天回来复习，三次移出</p></div>';
   h+=wishBlock();
   if(!arr.length)return h+'<div class="note" style="background:#f2faf3;border-color:#c6e7cc;color:#2b6b3a">还没有错题。做几关就会在这里出现。</div>';
   var nHard=arr.filter(function(o){return o.st.k==='hard'}).length;
   var nWait=arr.filter(function(o){return o.st.k==='wait'}).length;
   var nAl=arr.filter(function(o){return o.st.k==='almost'}).length;
   h+=dayLine();
-  h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">需重讲 <b style="color:#b3261e">'+nHard+'</b> · 待复习 <b style="color:#b57500">'+nWait+'</b> · 已对1次 <b style="color:#2b6b3a">'+nAl+'</b>　错两次以上的先讲一遍再重做。</div>';
-  h+='<div class="btnrow" style="margin:0 0 10px"><button class="b1" id="redoWrong">重做这 '+arr.length+' 道错题</button></div>';
+  var nDue=arr.filter(function(o){return o.st.dueNow}).length;
+  h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">今天到期 <b style="color:#b3261e">'+nDue+'</b> · 需重讲 <b style="color:#b3261e">'+nHard+'</b> · 待复习 <b style="color:#b57500">'+nWait+'</b> · 快掌握 <b style="color:#2b6b3a">'+nAl+'</b>　先清今天到期的，再补需重讲的。</div>';
+  if(nDue>0){
+    h+='<div class="btnrow" style="margin:0 0 10px"><button class="b1" id="redoDue">复习今天到期 '+nDue+' 道</button></div>';
+    if(nDue<arr.length)h+='<div class="btnrow" style="margin:0 0 10px"><button class="b2" id="redoAll">全部 '+arr.length+' 道都重做</button></div>';
+  }else{
+    h+='<div class="btnrow" style="margin:0 0 10px"><button class="b1" id="redoWrong">重做这 '+arr.length+' 道错题</button></div>';
+  }
   h+='<div class="btnrow" style="margin:0 0 16px"><button class="b2" id="copy">一键复制全部错题</button></div>';
   var bySub={};
   arr.forEach(function(o){
@@ -2609,6 +2658,7 @@ function viewReport(){
     h+='</div>';
   }
   h+='<div class="btnrow" style="margin-top:16px"><button class="b1" id="copyReport">一键复制学习报告</button></div>';
+  h+='<div class="btnrow" style="margin-top:8px;gap:8px"><button class="b2" id="expBk">导出备份</button><button class="b2" id="impBk">导入备份</button><input id="impF" type="file" accept=".json,application/json" style="display:none"></div>';
   h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">这份报告只看"做了多少、哪些还不会"，不看秒数——用时只在本机留个记录，不参与任何判断。</div>';
   return h;
 }
@@ -3018,6 +3068,7 @@ document.addEventListener('click',function(ev){
     t.textContent=_w.need?'☑ 已标：这题我还不懂':'☐ 这题我还不懂，想让豆包细讲';
     toast(_w.need?'已标记，反馈时置顶':'已取消标记');
   }
+  if(t.id==='sayBtn'){var _sq=quizList()[S.qi];speakEN(_sq||(QMAP[t.dataset.qid]||{}).q)}
   if(t.id==='fbGo'){
     S.view='wrong';render();window.scrollTo(0,0);
     setTimeout(function(){
@@ -3043,12 +3094,30 @@ document.addEventListener('click',function(ev){
     if(!rl.length){toast('没有错题');return}
     S.wrongList=rl;S.mode='wrong';progClear('wrong');S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)
   }
+  if(t.id==='redoDue'||t.id==='redoAll'){
+    var rl2=wrongListSorted().filter(function(o){return t.id==='redoAll'||o.st.dueNow}).map(function(o){return o.info.q});
+    if(!rl2.length){toast('今天没有到期的');return}
+    S.wrongList=rl2;S.mode='wrong';progClear('wrong');S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)
+  }
   if(t.id==='copyReport'){
     var txt=reportText();
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){toast('学习报告已复制')}).catch(function(){fallbackCopy(txt)});
     }else fallbackCopy(txt);
   }
+  if(t.id==='expBk'){
+    var nm='闯关备份_'+dayKey()+'.json';
+    try{
+      var blob=new Blob([JSON.stringify(ST)],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a)},1500);
+      toast('已导出 '+nm);
+    }catch(e){
+      fallbackCopy(JSON.stringify(ST),'这台设备不支持下载，已把备份复制到剪贴板');
+    }
+  }
+  if(t.id==='impBk'){var fi=document.getElementById('impF');if(fi)fi.click()}
   if(t.id==='copy'){
     var txt=wrongLines().join('\n');
     if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -3057,6 +3126,23 @@ document.addEventListener('click',function(ev){
     }else fallbackCopy(txt);
   }
 });
+document.addEventListener('change',function(ev){
+  var t=ev.target;
+  if(t.id!=='impF'||!t.files||!t.files[0])return;
+  var f=t.files[0],rd=new FileReader();
+  rd.onload=function(){
+    var d=null;
+    try{d=JSON.parse(String(rd.result))}catch(e){d=null}
+    if(!d||typeof d!=='object'||!(d.star||d.wrong||d.prog)){toast('这个文件不像备份');return}
+    var blank={ver:4,star:{},prog:{},q:null,chk:{},wrong:{},day:{},stat:{n:0,r:0},pre:{},wish:[],fbLog:[],dev:'',diff:'',sentAt:0};
+    ST=Object.assign(blank,d);save();
+    if(S.view!=='report'){S.view='report'}
+    render();window.scrollTo(0,0);
+    toast('已导入：'+Object.keys(ST.wrong||{}).length+' 道错题 · '+Object.keys(ST.star||{}).length+' 条星级');
+  };
+  rd.readAsText(f);
+});
+
 function fallbackCopy(txt,msg){
   var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
   document.body.appendChild(ta);ta.select();
