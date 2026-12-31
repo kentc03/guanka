@@ -326,6 +326,12 @@ html.wm #tab{padding-right:126px;padding-left:28px}
 .hm-top .denc{font-size:12.5px;color:#7f7a6d;margin-top:5px;line-height:1.5;padding-right:6px}
 html[data-theme="anime"] .hm-top .dtm{color:#7a86a0}
 html[data-theme="anime"] .hm-top .denc{color:#5f6c86}
+.hm-top .foxcol{flex:0 0 50px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hm-top .hm-th{width:50px;font-size:10px;line-height:1.25;padding:4px 0;border-radius:999px;cursor:pointer;
+  border:1px solid #e3ddcd;background:#fff;color:#8d8877;font-family:inherit;letter-spacing:.2px}
+.hm-top .hm-th:active{transform:scale(.96)}
+html[data-theme="sticker"] .hm-top .hm-th{border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+html[data-theme="anime"] .hm-top .hm-th{border:1px solid #dbe4f6;background:#fbfdff;color:#7a86a0;box-shadow:0 3px 8px rgba(63,110,190,.12)}
 .hm-top .fox{width:50px;height:50px;flex:0 0 50px;border-radius:16px;background:#fff;
   box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;font-size:28px}
 .hm-hero{margin:10px 0 13px;border-radius:24px;padding:15px 16px 10px;color:#fff;position:relative;overflow:hidden;
@@ -2173,7 +2179,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.20';
+var QB_VER='2026-12-31.21';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2215,6 +2221,9 @@ var ST=load();
 
 /* ===== 界面风格：经典 / 描边贴纸 / 2D 动漫（默认动漫，可随时切）===== */
 var THEMES=[['classic','经典'],['sticker','描边'],['anime','动漫']];
+/* 首页一键切换：经典（第一版）⇄ 动漫（现在这版）；描边版仍在学习页选 */
+function themeShort(){var n=themeNow();return n==='classic'?'↺ 2D 版':(n==='anime'?'↺ 第一版':'↺ 2D 版')}
+function themeSwap(){applyTheme(themeNow()==='anime'?'classic':'anime');render();toast(themeNow()==='classic'?'已切到第一版（经典）':'已切回 2D 版')}
 function themeNow(){var t=ST.theme||'anime';return (t==='classic'||t==='sticker'||t==='anime')?t:'anime'}
 function applyTheme(t){
   if(t){ST.theme=t;try{save()}catch(e){}}
@@ -2625,7 +2634,7 @@ function viewHome(){
   var h='<div class="hm-top"><div class="who"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+wk+' · <span class="dtx">距离期末 '+(days>0?days:0)+' 天</span></div>'
    +'<div class="dtm">📚 累计学习 '+(ST.time?fmtDur(ST.time):'还没开始')+(todaySec()>=60?(' · 今天 '+fmtDur(todaySec())):'')+'</div>'
    +'<h1>今天也来闯一关吧 🌿</h1>'
-   +'<div class="denc">'+encourageLine(ST.time||0,todaySec())+'</div></div><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div></div>';
+   +'<div class="denc">'+encourageLine(ST.time||0,todaySec())+'</div></div><div class="foxcol"><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div><button class="hm-th" id="hmTh" title="在第一版（经典）和当前 2D 版之间切换">'+themeShort()+'</button></div></div>';
 
   /* 今日任务大卡：推荐胶囊 + 今日一句卡（第五十三节 53.1） */
   var c1=(x.fin||0)>0,c2=(x.rev||0)>0,c3=(x.chal||0)>0;
@@ -3791,6 +3800,8 @@ function bindUnits(){
   /* 首页唯一主按钮：有没做完的关就继续它，否则进推荐的那一关 */
   var hg=document.getElementById('hmGo');
   if(hg)hg.onclick=goFirst;
+  var hth=document.getElementById('hmTh');
+  if(hth)hth.onclick=function(){themeSwap()};
   /* 兜底：万一有装饰层/伪元素盖在按钮上，委托到 document 也能起效（400ms 内不重复触发） */
   if(!window.__goFirstBound){
     window.__goFirstBound=1;
