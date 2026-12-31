@@ -195,9 +195,16 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 .wish .wc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .wish .wc b{font-weight:500;font-size:12px;padding:5px 10px;border-radius:99px;background:#f4efe2;color:#7a6a3f;cursor:pointer}
 .wish .wc b:active{background:#e9dfc6}
-.wish .wb{margin-top:9px;display:flex;gap:8px;align-items:center}
-.wish .wb button{flex:0 0 auto;border:none;border-radius:10px;padding:9px 14px;font-size:13px;background:#3b3a36;color:#fff}
+.wish .wd2{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.wish .wd2 i{font-style:normal;font-size:12px;color:#8a8a8f;margin-right:2px;line-height:24px}
+.wish .wd2 b{font-weight:500;font-size:12px;padding:5px 10px;border-radius:99px;background:#f2f2ee;color:#6f6f74;cursor:pointer;border:1px solid transparent}
+.wish .wd2 b.on{background:#2f5d3a;color:#fff;border-color:#2f5d3a}
+.wish .wb{margin-top:10px;display:flex;gap:8px;align-items:center}
+.wish .wb button{flex:0 0 auto;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;background:#2f5d3a;color:#fff}
+.wish .wb button.ghost{background:#fff;color:#6f6f74;border:1px solid #ded7c6;font-weight:500;font-size:12px;padding:8px 12px}
 .wish .wb span{font-size:12px;color:#9a9a9f}
+.wish .st{margin-top:8px;font-size:12px;color:#8a8a8f}
+.wish .st b{font-weight:600;color:#2f5d3a}
 .causes .cl{font-size:12px;color:#8a8a8f;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips b{font-weight:400;font-size:12.5px;padding:7px 11px;border-radius:999px;background:#f4f3f0;
@@ -1508,7 +1515,8 @@ function load(){
        day:{},stat:{n:0,r:0}}
   }
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
-          day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[]}
+          day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],
+          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
@@ -2022,6 +2030,7 @@ function viewWrong(){
 }
 
 /* ============ “我想练…”备注 + 需求单（第二十九节 29.3 / 31.2①） ============ */
+var FB_URL=window.GK_FB||'/api/feedback';
 var WISH_CHIPS=['地理 · 气候类型判读','英语 · 时态','错题里的同类题','我想要更难的','综合卷再来一套'];
 
 function wishText(){return (ST.wish[0]&&ST.wish[0].text)||''}
@@ -2031,12 +2040,41 @@ function wishSet(txt){
   save();
 }
 function wishBlock(){
+  var diffs=['太简单','刚好','有点难'];
   var h='<div class="wish"><div class="wt">我想练…</div>'
-   +'<div class="wd">写在 pad 上就行，家长会看到，不用登录。写不写都能用，写了家长下一次出题就知道你想练哪块。</div>'
+   +'<div class="wd">写完点「提交反馈给豆包」就发出去了，不用登录、不用家长转发。网络不通时会自动换成复制，内容不会丢。</div>'
    +'<input id="wishIn" placeholder="例：地理的气候类型判读，再来 5 题" autocomplete="off">'
    +'<div class="wc">'+WISH_CHIPS.map(function(t){return '<b data-wish="'+t+'">'+t+'</b>'}).join('')+'</div>'
-   +'<div class="wb"><button id="wishCopy">复制给家长</button><span id="wishTip">'+(wishText()?'已记下，随时可改':'还没写，先写一句也行')+'</span></div></div>';
+   +'<div class="wd2"><i>这批题难度：</i>'+diffs.map(function(t){return '<b data-diff="'+t+'"'+(ST.diff===t?' class="on"':'')+'>'+t+'</b>'}).join('')+'</div>'
+   +'<div class="wb"><button id="fbSend">提交反馈给豆包</button>'
+   +'<button id="wishCopy" class="ghost">复制（备用）</button><span id="wishTip">'+(wishText()?'已记下，随时可改':'还没写，先写一句也行')+'</span></div>'
+   +'<div class="st" id="fbSt">'+fbStatusLine()+'</div></div>';
   return h
+}
+function fbStatusLine(){
+  if(!ST.sentAt)return '还没提交过 · 提交后豆包会按反馈出下一批题';
+  var d=new Date(ST.sentAt);
+  return '上次提交：<b>'+(d.getMonth()+1)+'-'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</b> · 出题后会出现在「加练」里';
+}
+/* 反馈体：错题 + 错因 + 我想练 + 难度，全部取自本地，不含姓名/学校 */
+function feedbackPayload(){
+  var arr=wrongListSorted(),subs={},wrong=[];
+  arr.forEach(function(o){
+    subs[subOf(o.u.s).n]=1;
+    var q=o.info.q,w=o.w;
+    wrong.push({sub:subOf(o.u.s).n,unit:o.u.t,qid:o.info.q.id,
+      q:q.s.replace(/<[^>]+>/g,'').slice(0,300),
+      my:(w.my||'').slice(0,120),right:q.o[q.a].slice(0,120),
+      cause:causeName(w.cause)||'',n:w.n||0});
+  });
+  return {date:dayKey(),device:devId(),wish:wishText().slice(0,300),diff:ST.diff||'',
+    subs:Object.keys(subs),wrong:wrong.slice(0,12),wrongTotal:arr.length,
+    ver:(document.body.getAttribute('data-ver')||'')};
+}
+function devId(){
+  if(ST.dev)return ST.dev;
+  var s='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  ST.dev=s;save();return s
 }
 /* 家长一眼看今天：今天新错几题 · 昨天复习几题 */
 function dayLine(){
@@ -2101,13 +2139,53 @@ function bindWish(){
       toast('已加上：'+v);
     };
   });
+  document.querySelectorAll('[data-diff]').forEach(function(b){
+    b.onclick=function(){
+      var v=b.dataset.diff;
+      ST.diff=(ST.diff===v?'':v);save();
+      document.querySelectorAll('[data-diff]').forEach(function(x){x.classList.toggle('on',x.dataset.diff===ST.diff)});
+    };
+  });
   var c=document.getElementById('wishCopy');
-  if(c)c.onclick=function(){
-    var txt=wishDossier();
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){toast('需求单已复制，发给家长就行')}).catch(function(){fallbackCopy(txt)});
-    }else fallbackCopy(txt);
+  if(c)c.onclick=function(){copyDossier('需求单已复制，发给家长就行')};
+  var s2=document.getElementById('fbSend');
+  if(s2)s2.onclick=function(){sendFeedback()};
+}
+function copyDossier(msg){
+  var txt=wishDossier();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast(msg||'已复制')}).catch(function(){fallbackCopy(txt,msg)});
+  }else fallbackCopy(txt,msg);
+}
+/* 提交反馈：同域 POST；没有后端 / 网络不通时自动降级为复制，本地内容不丢 */
+function sendFeedback(){
+  var btn=document.getElementById('fbSend');
+  if(btn){btn.disabled=true;btn.textContent='提交中…'}
+  var done=function(okFlag,msg){
+    if(btn){btn.disabled=false;btn.textContent='提交反馈给豆包'}
+    var st=document.getElementById('fbSt');
+    if(okFlag){
+      ST.sentAt=Date.now();save();
+      if(st)st.innerHTML=fbStatusLine();
+      toast(msg||'已提交，出题后会出现新题');
+    }else{
+      toast(msg||'没连上服务器，已换成复制');
+      copyDossier('没连上服务器，已换成复制');
+    }
   };
+  var payload=feedbackPayload();
+  if(!payload.wrong.length&&!payload.wish){done(false,'还没写想练什么，也没错题');return}
+  var ctrl=window.AbortController?new AbortController():null;
+  var t=setTimeout(function(){if(ctrl)ctrl.abort()},8000);
+  fetch(FB_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){
+     clearTimeout(t);
+     if(!r.ok)throw new Error('http '+r.status);
+     return r.json().catch(function(){return {ok:false}});
+   })
+   .then(function(j){done(!!j.ok, j.ok?'已提交，出题后会出现新题':(j.msg||'服务器没接住，已换成复制'))})
+   .catch(function(){clearTimeout(t);done(false,'没连上服务器，已换成复制')});
 }
 
 /* ============ 学习状态页 / 家长报告（22.3 最小版） ============ */
@@ -2414,10 +2492,10 @@ document.addEventListener('click',function(ev){
     }else fallbackCopy(txt);
   }
 });
-function fallbackCopy(txt){
+function fallbackCopy(txt,msg){
   var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
   document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');toast('已复制')}catch(e){toast('复制失败，请长按选择')}
+  try{document.execCommand('copy');toast(msg||'已复制')}catch(e){toast('复制失败，请长按选择')}
   document.body.removeChild(ta);
 }
 
