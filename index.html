@@ -2323,7 +2323,7 @@ function wState(w){
   var reps=w.reps||0,due=w.due||0,dueNow=(!due)||due<=eod(Date.now());
   if(reps>=2)return {k:'almost',t:'快掌握 · 再按时对一次就移出',rank:3,dueNow:dueNow}
   if((w.n||0)>=2&&reps===0)return {k:'hard',t:'需重讲',rank:1,dueNow:dueNow}
-  if(dueNow)return {k:'wait',t:reps?'今天该复习':'(旧记录)待复习',rank:2,dueNow:true}
+  if(dueNow)return {k:'wait',t:due?'今天该复习':'待复习',rank:2,dueNow:true}
   return {k:'wait',t:daysToDue(due)+' 天后复习',rank:2,dueNow:false}
 }
 function wrongListSorted(){
