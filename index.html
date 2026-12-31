@@ -335,6 +335,7 @@ html[data-theme="anime"] .hm-top .hm-th{border:1px solid #dbe4f6;background:#fbf
 .hm-top .fox{width:44px;height:44px;flex:0 0 44px;border-radius:16px;background:#fff;
   box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;font-size:28px}
 .hm-top .fox{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-top .fox svg{width:30px;height:30px;display:block;flex:0 0 auto}
 .hm-top .fox img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .hm-top .fox .em{font-size:25px;line-height:1}
 .hm-top .fox .badge{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;
@@ -789,10 +790,15 @@ window.onerror=function(m,src,l,c,err){
 window.addEventListener('unhandledrejection',function(e){
   __showErr('页面异步出错（截图发我即可）：',String(e.reason&&e.reason.stack||e.reason));
 });
-setTimeout(function(){
+(function(){
+ var n=0;
+ var tick=function(){
+  n++;
   var a=document.getElementById('app');
   var d=document.getElementById('err');
   if(d&&d.style.display==='block')return;
+  if(a&&a.innerText.replace(/\s/g,'').length>=12)return;
+  if(n<10){setTimeout(tick,600);return}
   if(a&&a.innerText.replace(/\s/g,'').length<12){
     var raw='';
     try{raw=(localStorage.getItem('gk3')||'').slice(0,240)}catch(e){raw='读取失败：'+e.message}
@@ -802,7 +808,9 @@ setTimeout(function(){
       +'\n本地存档 gk3：'+(raw||'（空）')
       +'\n\n如果是 iPhone/iPad 且地址是 file:// 开头，请改用 http:// 地址打开。');
   }
-},1200);
+ };
+ setTimeout(tick,600);
+})();
 </script>
 <script>
 /* ============ 数据：五科教材结构（已按 2024 版目录核对） ============ */
@@ -2217,7 +2225,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.29';
+var QB_VER='2026-12-31.30';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2680,6 +2688,14 @@ function avInner(id){
   return '<span class="em">'+(it?it.em:'🦊')+'</span>';
 }
 function avatarHtml(){return avInner(avatarId())+'<i class="badge">↻</i>'}
+/* 头像图没加载出来就退回小狐狸，避免右上角出现空白方块 */
+function avGuard(){
+  var im=document.querySelector('#hmAv img');if(!im)return;
+  var bad=function(){if(ST.avatar==='fox')return;ST.avatar='fox';save();render();
+    toast('头像图没加载出来，已换回小狐狸')};
+  if(im.complete&&im.naturalWidth===0){bad();return}
+  im.onerror=bad;
+}
 function avGridHtml(){
   var cur=avatarId();
   return AVI.map(function(x){
@@ -3891,6 +3907,7 @@ function bindUnits(){
   if(hth)hth.onclick=function(){themeSwap()};
   var hav=document.getElementById('hmAv');
   if(hav)hav.onclick=function(){openAv()};
+  if(document.getElementById('hmAv')){setTimeout(avGuard,300);setTimeout(avGuard,1500)}
   /* 兜底：万一有装饰层/伪元素盖在按钮上，委托到 document 也能起效（400ms 内不重复触发） */
   if(!window.__goFirstBound){
     window.__goFirstBound=1;
