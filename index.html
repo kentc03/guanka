@@ -1645,7 +1645,7 @@ Object.keys(Q).forEach(function(uid){
                cause(最近错因), causes(各错因次数), my(上次所选选项文本)} */
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
-var QB_VER='2026-12-31.3';
+var QB_VER='2026-12-31.4';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -1683,6 +1683,54 @@ function load(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
+
+/* ===== v13：主站判定 + 进度随跳（孩子只记一个链接，进度自动跟过去） =====
+   规矩：GitHub Pages 是唯一主站；豆包那条是"门"，打开后先探主站，
+   通就带着本站进度跳过去（进度放在 #s= 里），不通就静默留在这里当本体用。
+   主站收到 #s= 只做一件事：谁的进度更靠前就用谁的，然后清掉 hash。 */
+var PRIMARY=(function(){var p='https://kentc03.github.io/guanka/';try{var q=new URLSearchParams(location.search).get('p');if(q)p=q}catch(e){}return p})();
+function b64e(o){try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return ''}}
+function b64d(t){try{var s=String(t||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function stWeight(x){if(!x)return 0;return (((x.stat||{}).n)||0)+Object.keys(x.wrong||{}).length}
+function stAdopt(x){
+  var blank={ver:4,star:{},prog:{},q:null,chk:{},wrong:{},day:{},stat:{n:0,r:0},pre:{},wish:[],fbLog:[],dev:'',diff:'',sentAt:0};
+  ST=Object.assign(blank,x);save();
+}
+var DOOR_MSG='';
+try{
+  var _isMain=(location.href.split('#')[0].indexOf(PRIMARY)===0);
+  if(_isMain){
+    if((location.hash||'').indexOf('#s=')===0){
+      var _in=b64d(location.hash.slice(3)),_wl=stWeight(ST),_wi=stWeight(_in);
+      if(_in&&_wi>0&&_wi>_wl){stAdopt(_in);DOOR_MSG='已从备用站带入进度：'+((_in.stat||{}).n||0)+' 次作答 · '+Object.keys(_in.wrong||{}).length+' 道错题'}
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    }
+  }else if((location.hash||'').indexOf('#s=')!==0){ /* 刚从门里带着进度过来，不再二次跳，避免来回 */
+    (function(){
+      var done=false,to=null,ctl=null;
+      try{ctl=('AbortController' in window)?new AbortController():null}catch(e){ctl=null}
+      to=setTimeout(function(){if(done)return;done=true;try{ctl&&ctl.abort()}catch(e){}},2200);
+      var url=PRIMARY+(PRIMARY.indexOf('?')<0?'?':'&')+'ping='+Date.now();
+      try{
+        fetch(url,{mode:'no-cors',cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(){
+          if(done)return;done=true;clearTimeout(to);
+          var pl='';
+          try{if(stWeight(ST)>0)pl=b64e(ST)}catch(e){pl=''}
+          if(pl&&pl.length>26000)pl='';
+          var qs=location.search||'';
+          var go=PRIMARY+(qs?('?'+qs.replace(/^\?/,'')): '')+(pl?'#s='+pl:'');
+          var left=true;
+          setTimeout(function(){
+            if(!left)return;
+            /* 跳不动（外壳拦了外域导航）：留在这里继续用，不打扰 */
+            left=false;
+          },3000);
+          location.replace(go);
+        }).catch(function(){done=true;clearTimeout(to)});
+      }catch(e){done=true;clearTimeout(to)}
+    })();
+  }
+}catch(e){}
 var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo',mnOpen:{},mnSelf:0,preOpen:null,perm:null,permQ:null};
 
 /* 每天的作答量（22.3 学习状态页用）：day['2026-12-31']={n:作答数,r:答对数,new:新做题数,rev:复习题数} */
@@ -2661,7 +2709,7 @@ function viewReport(){
     h+='</div>';
   }
   h+='<div class="btnrow" style="margin-top:16px"><button class="b1" id="copyReport">一键复制学习报告</button></div>';
-  h+='<div class="btnrow" style="margin-top:8px;gap:8px"><button class="b2" id="expBk">导出备份</button><button class="b2" id="impBk">导入备份</button><input id="impF" type="file" accept=".json,application/json" style="display:none"></div>';
+  h+='<div class="btnrow" style="margin-top:8px;gap:8px"><button class="b2" id="expBk">导出备份</button><button class="b2" id="impBk">导入备份</button><input id="impF" type="file" accept=".json,application/json" style="display:none"><button class="b2" id="codeBtn">存档码</button><input id="impF" type="file" accept=".json,application/json" style="display:none"></div><div id="codeBox" style="display:none;margin-top:8px"><div class="mut" style="font-size:12px;margin-bottom:6px">在另一台设备打开同一页面，粘贴这串码即可搬进度（也可以把它存到备忘录）</div><textarea id="codeTa" style="width:100%;height:84px;font-size:11px;padding:6px;border:1px solid #dcdcdc;border-radius:8px;box-sizing:border-box"></textarea><div class="btnrow" style="margin-top:6px;gap:8px"><button class="b2" id="codeCopy">复制存档码</button><button class="b2" id="codeApply">应用存档码</button></div></div>';
   h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">这份报告只看"做了多少、哪些还不会"，不看秒数——用时只在本机留个记录，不参与任何判断。</div>';
   return h;
 }
@@ -3121,6 +3169,27 @@ document.addEventListener('click',function(ev){
     }
   }
   if(t.id==='impBk'){var fi=document.getElementById('impF');if(fi)fi.click()}
+  if(t.id==='codeBtn'){
+    var cb=document.getElementById('codeBox');
+    if(cb){cb.style.display=(cb.style.display==='none'?'block':'none')}
+  }
+  if(t.id==='codeCopy'){
+    var ta0=document.getElementById('codeTa');if(!ta0)return;
+    var code=b64e(ST);
+    if(!code){toast('还没有进度，先把今天的关卡做一做');return}
+    ta0.value=code;ta0.focus();ta0.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(function(){toast('存档码已复制（'+code.length+' 字符）')}).catch(function(){fallbackCopy(code,'存档码已选中，长按复制')});
+    }else fallbackCopy(code,'存档码已选中，长按复制');
+  }
+  if(t.id==='codeApply'){
+    var ta1=document.getElementById('codeTa');if(!ta1)return;
+    var d0=b64d(ta1.value.trim());
+    if(!d0||typeof d0!=='object'||!((d0.stat&&d0.stat.n)||Object.keys(d0.wrong||{}).length)){toast('这串码认不出来，检查有没有复制全');return}
+    if(stWeight(d0)<=stWeight(ST)&&stWeight(ST)>0){toast('这串码的进度比现在少，没有覆盖');return}
+    stAdopt(d0);render();
+    toast('已应用存档码：'+((d0.stat||{}).n||0)+' 次作答 · '+Object.keys(d0.wrong||{}).length+' 道错题');
+  }
   if(t.id==='copy'){
     var txt=wrongLines().join('\n');
     if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -3156,6 +3225,7 @@ function fallbackCopy(txt,msg){
 /* 平台角标让位：仅豆包/飞书托管域名生效，本地与 GitHub Pages 不受影响 */
 try{if(/(^|\.)(doubao\.link|feishu\.link)$/.test(location.hostname))document.documentElement.classList.add('wm')}catch(e){}
 render();
+try{if(DOOR_MSG)setTimeout(function(){toast(DOOR_MSG)},400)}catch(e){}
 </script>
 </body>
 </html>
