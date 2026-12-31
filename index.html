@@ -509,62 +509,213 @@ html.wm #tab{padding-right:126px;padding-left:28px}
 .unit2 .ur{color:#c8c8cc;font-size:16px}
 .unit2:active{transform:scale(.99)}
 
-/* ===== 2D 描边风主题（.11）===== */
-:root{--ink:#20242e;--paper:#fdf6e6;--green:#2f7a58;--sun:#ffd166}
-html,body{background:var(--paper);color:var(--ink);
+/* ===== 主题层（.15）：默认 2D 动漫；描边贴纸与经典都保留，可在学习页切换 ===== */
+/* ===== 主题一：描边贴纸（.11 原样式，仅 data-theme="sticker" 生效）===== */
+html[data-theme="sticker"]{--ink:#20242e;--paper:#fdf6e6;--green:#2f7a58;--sun:#ffd166}
+html[data-theme="sticker"] html,
+html[data-theme="sticker"] body{background:var(--paper);color:var(--ink);
   background-image:radial-gradient(rgba(32,36,46,.10) 1.3px,transparent 1.3px);
   background-size:16px 16px;background-attachment:fixed}
-.hd h1,.hm-top h1{font-weight:800;letter-spacing:-.2px}
-.cd,.sub,.hm-card,.hm-qcard,.hm-ach,.hm-rescue,.tip,.sb-rec,.ck,.cu2,.un,.unit2,.note,.quote,.qbox,.res .grid2,.zj,.chk,.wish,.wq,.mat,.card,.mode2 .mc,.lv .b,.prebox{
+html[data-theme="sticker"] .hd h1,
+html[data-theme="sticker"] .hm-top h1{font-weight:800;letter-spacing:-.2px}
+html[data-theme="sticker"] .cd,
+html[data-theme="sticker"] .sub,
+html[data-theme="sticker"] .hm-card,
+html[data-theme="sticker"] .hm-qcard,
+html[data-theme="sticker"] .hm-ach,
+html[data-theme="sticker"] .hm-rescue,
+html[data-theme="sticker"] .tip,
+html[data-theme="sticker"] .sb-rec,
+html[data-theme="sticker"] .ck,
+html[data-theme="sticker"] .cu2,
+html[data-theme="sticker"] .un,
+html[data-theme="sticker"] .unit2,
+html[data-theme="sticker"] .note,
+html[data-theme="sticker"] .quote,
+html[data-theme="sticker"] .qbox,
+html[data-theme="sticker"] .res .grid2,
+html[data-theme="sticker"] .zj,
+html[data-theme="sticker"] .chk,
+html[data-theme="sticker"] .wish,
+html[data-theme="sticker"] .wq,
+html[data-theme="sticker"] .mat,
+html[data-theme="sticker"] .card,
+html[data-theme="sticker"] .mode2 .mc,
+html[data-theme="sticker"] .lv .b,
+html[data-theme="sticker"] .prebox{
   border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;
   border-radius:16px!important;background:#fffdf7}
-.note{background:#fff6d9!important;color:#6b5216!important}
-.quote{background:#f3f8ff!important;border-left:2px solid var(--ink)!important}
-.un,.unit2,.zj,.wq{margin-bottom:9px}
-.hm-hero,.sb-hero{border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);
+html[data-theme="sticker"] .note{background:#fff6d9!important;color:#6b5216!important}
+html[data-theme="sticker"] .quote{background:#f3f8ff!important;border-left:2px solid var(--ink)!important}
+html[data-theme="sticker"] .un,
+html[data-theme="sticker"] .unit2,
+html[data-theme="sticker"] .zj,
+html[data-theme="sticker"] .wq{margin-bottom:9px}
+html[data-theme="sticker"] .hm-hero,
+html[data-theme="sticker"] .sb-hero{border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);
   background-image:none!important}
-.hm-hero{background:var(--green)!important}
-.hm-hero:before,.hm-hero:after,.sb-hero:before,.sb-hero:after{display:none}
-.hm-tag,.sb-chip,.sb-lv,.chips b,.kind,.hm-chip,.sb-meta b{border:1.5px solid var(--ink)}
-.hm-tag,.sb-chip{background:rgba(255,255,255,.92)!important;color:var(--ink)!important}
-.sb-ic{background:#fff!important;border:2px solid var(--ink)!important;border-radius:16px!important}
-.sb-ic svg{width:34px;height:34px;display:block}
-.hm-sub .ic{border:2px solid var(--ink);border-radius:14px}
-.hm-sub .ic svg{width:25px;height:25px;display:block;margin:0 auto}
-.hm-top .fox{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px;background:#fff}
-.hm-top .fox svg{width:34px;height:34px;display:block}
-.b1,.rgo,.next,.mn-go{background:var(--green)!important;color:#fff!important;border:2px solid var(--ink)!important;
+html[data-theme="sticker"] .hm-hero{background:var(--green)!important}
+html[data-theme="sticker"] .hm-hero:before,
+html[data-theme="sticker"] .hm-hero:after,
+html[data-theme="sticker"] .sb-hero:before,
+html[data-theme="sticker"] .sb-hero:after{display:none}
+html[data-theme="sticker"] .hm-tag,
+html[data-theme="sticker"] .sb-chip,
+html[data-theme="sticker"] .sb-lv,
+html[data-theme="sticker"] .chips b,
+html[data-theme="sticker"] .kind,
+html[data-theme="sticker"] .hm-chip,
+html[data-theme="sticker"] .sb-meta b{border:1.5px solid var(--ink)}
+html[data-theme="sticker"] .hm-tag,
+html[data-theme="sticker"] .sb-chip{background:rgba(255,255,255,.92)!important;color:var(--ink)!important}
+html[data-theme="sticker"] .sb-ic{background:#fff!important;border:2px solid var(--ink)!important;border-radius:16px!important}
+html[data-theme="sticker"] .sb-ic svg{width:34px;height:34px;display:block}
+html[data-theme="sticker"] .hm-sub .ic{border:2px solid var(--ink);border-radius:14px}
+html[data-theme="sticker"] .hm-sub .ic svg{width:25px;height:25px;display:block;margin:0 auto}
+html[data-theme="sticker"] .hm-top .fox{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px;background:#fff}
+html[data-theme="sticker"] .hm-top .fox svg{width:34px;height:34px;display:block}
+html[data-theme="sticker"] .b1,
+html[data-theme="sticker"] .rgo,
+html[data-theme="sticker"] .next,
+html[data-theme="sticker"] .mn-go{background:var(--green)!important;color:#fff!important;border:2px solid var(--ink)!important;
   box-shadow:4px 4px 0 var(--ink)!important;border-radius:14px!important;font-weight:700}
-.b2{border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;
+html[data-theme="sticker"] .b2{border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;
   border-radius:14px!important;font-weight:700;background:#fffdf7!important;color:var(--ink)!important}
-.b1:active,.b2:active,.rgo:active,.next:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)!important}
-.opts .opt,.opt{border:2px solid var(--ink)!important;border-radius:14px!important;
+html[data-theme="sticker"] .b1:active,
+html[data-theme="sticker"] .b2:active,
+html[data-theme="sticker"] .rgo:active,
+html[data-theme="sticker"] .next:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)!important}
+html[data-theme="sticker"] .opts .opt,
+html[data-theme="sticker"] .opt{border:2px solid var(--ink)!important;border-radius:14px!important;
   background:#fffdf7!important;box-shadow:3px 3px 0 rgba(32,36,46,.85)}
-.opt.dim{box-shadow:none;opacity:.55}
-.opt.ok{border-color:var(--green)!important;background:#e9f7ee!important}
-.opt.no{border-color:#c0392b!important;background:#fdecea!important}
-.opt .k{border:1.5px solid var(--ink);border-radius:9px;background:#fff}
-.pg,.pg2,.bar,.mode2 .mc .bar{border:1.5px solid var(--ink);border-radius:999px;background:#fff!important;overflow:hidden}
-#tab{background:#fffdf7!important;border-top:2px solid var(--ink)!important;
+html[data-theme="sticker"] .opt.dim{box-shadow:none;opacity:.55}
+html[data-theme="sticker"] .opt.ok{border-color:var(--green)!important;background:#e9f7ee!important}
+html[data-theme="sticker"] .opt.no{border-color:#c0392b!important;background:#fdecea!important}
+html[data-theme="sticker"] .opt .k{border:1.5px solid var(--ink);border-radius:9px;background:#fff}
+html[data-theme="sticker"] .pg,
+html[data-theme="sticker"] .pg2,
+html[data-theme="sticker"] .bar,
+html[data-theme="sticker"] .mode2 .mc .bar{border:1.5px solid var(--ink);border-radius:999px;background:#fff!important;overflow:hidden}
+html[data-theme="sticker"] #tab{background:#fffdf7!important;border-top:2px solid var(--ink)!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#tab .i{font-size:0;line-height:0;filter:none!important}
-#tab .i svg{width:21px;height:21px;display:block;margin:0 auto}
-#tab b{color:#6c6a63}
-#tab b.on{color:var(--ink)}
-#tab b .i{opacity:.42}
-#tab b.on .i{opacity:1}
-.res h2{font-weight:800}
-.up{margin:16px 0 0;padding:14px 15px;background:#fff4cf;border:2.5px solid var(--ink);
+html[data-theme="sticker"] #tab .i{font-size:0;line-height:0;filter:none!important}
+html[data-theme="sticker"] #tab .i svg{width:21px;height:21px;display:block;margin:0 auto}
+html[data-theme="sticker"] #tab b{color:#6c6a63}
+html[data-theme="sticker"] #tab b.on{color:var(--ink)}
+html[data-theme="sticker"] #tab b .i{opacity:.42}
+html[data-theme="sticker"] #tab b.on .i{opacity:1}
+html[data-theme="sticker"] .res h2{font-weight:800}
+html[data-theme="sticker"] .up{margin:16px 0 0;padding:14px 15px;background:#fff4cf;border:2.5px solid var(--ink);
   border-radius:18px;box-shadow:5px 5px 0 var(--ink);text-align:left}
-.up b{display:block;font-size:15.5px}
-.up span{display:block;font-size:12.5px;color:#6b5a2a;margin:5px 0 11px;line-height:1.5}
-.up button{width:100%}
-.hm-qcard,.hm-qcard b,.hm-qcard span,.hm-qcard .qc1{color:var(--ink)!important}
-.hm-qcard .qc1{background:#fff3cf;border:1.5px solid var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
-.hm-qcard .qc1 svg{width:20px;height:20px;display:block}
-.hm-qcard .qc2 span{color:#7a7266!important}
-.sec{border-bottom:2px dashed rgba(32,36,46,.35);padding-bottom:6px}
-.toast{border:2px solid var(--ink);border-radius:12px;background:#20242e;color:#fff}
+html[data-theme="sticker"] .up b{display:block;font-size:15.5px}
+html[data-theme="sticker"] .up span{display:block;font-size:12.5px;color:#6b5a2a;margin:5px 0 11px;line-height:1.5}
+html[data-theme="sticker"] .up button{width:100%}
+html[data-theme="sticker"] .hm-qcard,
+html[data-theme="sticker"] .hm-qcard b,
+html[data-theme="sticker"] .hm-qcard span,
+html[data-theme="sticker"] .hm-qcard .qc1{color:var(--ink)!important}
+html[data-theme="sticker"] .hm-qcard .qc1{background:#fff3cf;border:1.5px solid var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+html[data-theme="sticker"] .hm-qcard .qc1 svg{width:20px;height:20px;display:block}
+html[data-theme="sticker"] .hm-qcard .qc2 span{color:#7a7266!important}
+html[data-theme="sticker"] .sec{border-bottom:2px dashed rgba(32,36,46,.35);padding-bottom:6px}
+html[data-theme="sticker"] .toast{border:2px solid var(--ink);border-radius:12px;background:#20242e;color:#fff}
+/* ===== 主题二：2D 动漫风（.15，默认）===== */
+html[data-theme="anime"]{--an-ink:#2b3a55;--an-blue:#3f8fe0;--an-pink:#ff8fb1;--an-sun:#ffd36e}
+html[data-theme="anime"],html[data-theme="anime"] body{
+  background:#eef7ff;color:#2b3a55;
+  background-image:
+    radial-gradient(circle at 16% 10%,rgba(255,255,255,.95) 0 46px,transparent 47px),
+    radial-gradient(circle at 78% 6%,rgba(255,255,255,.75) 0 28px,transparent 29px),
+    radial-gradient(circle at 92% 20%,rgba(255,255,255,.6) 0 18px,transparent 19px),
+    linear-gradient(180deg,#eaf6ff 0%,#e3f0ff 42%,#fff4f8 100%);
+  background-attachment:fixed;background-repeat:no-repeat}
+html[data-theme="anime"] .hd h1,html[data-theme="anime"] .hm-top h1{font-weight:800;letter-spacing:-.2px;color:#22304a}
+html[data-theme="anime"] .cd,html[data-theme="anime"] .sub,html[data-theme="anime"] .hm-card,
+html[data-theme="anime"] .hm-qcard,html[data-theme="anime"] .hm-ach,html[data-theme="anime"] .hm-rescue,
+html[data-theme="anime"] .tip,html[data-theme="anime"] .sb-rec,html[data-theme="anime"] .ck,
+html[data-theme="anime"] .cu2,html[data-theme="anime"] .un,html[data-theme="anime"] .unit2,
+html[data-theme="anime"] .note,html[data-theme="anime"] .quote,html[data-theme="anime"] .qbox,
+html[data-theme="anime"] .res .grid2,html[data-theme="anime"] .zj,html[data-theme="anime"] .chk,
+html[data-theme="anime"] .wish,html[data-theme="anime"] .wq,html[data-theme="anime"] .mat,
+html[data-theme="anime"] .card,html[data-theme="anime"] .mode2 .mc,html[data-theme="anime"] .lv .b,
+html[data-theme="anime"] .prebox{
+  border:1.5px solid rgba(63,143,224,.16)!important;box-shadow:0 8px 22px rgba(63,110,190,.13)!important;
+  border-radius:20px!important;background:#fff!important}
+html[data-theme="anime"] .note{background:#fffaf0!important;border-color:#ffe0a8!important;color:#7a5a1e!important}
+html[data-theme="anime"] .quote{background:#f4f9ff!important;border-left:4px solid #7fb6f2!important;border-radius:14px!important}
+html[data-theme="anime"] .hm-hero,html[data-theme="anime"] .sb-hero{
+  border:none!important;border-radius:26px!important;color:#fff!important;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#6fbaff 0%,#7d8cf6 55%,#ff9ec4 100%)!important;
+  box-shadow:0 14px 30px rgba(96,140,220,.32)!important}
+html[data-theme="anime"] .hm-hero:before,html[data-theme="anime"] .sb-hero:before{
+  content:'';position:absolute;inset:-30% -10% auto auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);pointer-events:none}
+html[data-theme="anime"] .hm-hero:after,html[data-theme="anime"] .sb-hero:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 2px,rgba(255,255,255,0) 2px 14px)}
+html[data-theme="anime"] .hm-tag,html[data-theme="anime"] .sb-chip,html[data-theme="anime"] .hm-chip,
+html[data-theme="anime"] .sb-lv,html[data-theme="anime"] .chips b,html[data-theme="anime"] .kind{
+  border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
+html[data-theme="anime"] .hm-tag,html[data-theme="anime"] .sb-chip{background:rgba(255,255,255,.24)!important;color:#fff!important}
+html[data-theme="anime"] .hm-chip{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="anime"] .hm-chip.on{background:#fff!important;color:#3f6fa8!important}
+html[data-theme="anime"] .sb-ic{background:#eef7ff!important;border:none!important;border-radius:18px!important}
+html[data-theme="anime"] .sb-ic svg{width:34px;height:34px;display:block}
+html[data-theme="anime"] .hm-sub .ic{border-radius:16px;background:#f2f8ff}
+html[data-theme="anime"] .hm-sub .ic svg{width:25px;height:25px;display:block;margin:0 auto}
+html[data-theme="anime"] .hm-top .fox{background:#fff;border-radius:20px;box-shadow:0 6px 16px rgba(63,110,190,.16)}
+html[data-theme="anime"] .hm-top .fox svg{width:34px;height:34px;display:block}
+html[data-theme="anime"] .b1,html[data-theme="anime"] .rgo,html[data-theme="anime"] .next,
+html[data-theme="anime"] .mn-go{
+  background:linear-gradient(160deg,#5aa9f2,#4a7fe6)!important;color:#fff!important;border:none!important;
+  border-radius:999px!important;font-weight:800;
+  box-shadow:0 10px 22px rgba(74,127,230,.34)!important}
+html[data-theme="anime"] .hm-main{background:rgba(255,255,255,.96)!important;color:#3f7fe0!important;
+  border:none!important;border-radius:999px!important;font-weight:800;
+  box-shadow:0 12px 26px rgba(30,50,110,.22)!important}
+html[data-theme="anime"] .hm-main i{background:#3f7fe0;color:#fff}
+html[data-theme="anime"] .hm-main:active{background:#eaf3ff!important}
+html[data-theme="anime"] .b2{background:#fff!important;border:1.5px solid #cfe1f7!important;
+  box-shadow:0 4px 12px rgba(80,120,190,.10)!important;border-radius:999px!important;color:#3f6fa8!important;font-weight:700}
+html[data-theme="anime"] .b1:active,html[data-theme="anime"] .b2:active,
+html[data-theme="anime"] .rgo:active,html[data-theme="anime"] .next:active,
+html[data-theme="anime"] .hm-main:active{transform:translateY(2px) scale(.985)}
+html[data-theme="anime"] .opts .opt,html[data-theme="anime"] .opt{
+  border:1.5px solid #dbe7f6!important;border-radius:18px!important;background:#fff!important;
+  box-shadow:0 4px 12px rgba(80,120,190,.10)!important}
+html[data-theme="anime"] .opt.dim{opacity:.6;box-shadow:none}
+html[data-theme="anime"] .opt.ok{border-color:#3fbf7a!important;background:#eafaf0!important}
+html[data-theme="anime"] .opt.no{border-color:#ff7f92!important;background:#fff0f2!important}
+html[data-theme="anime"] .opt .k{border:1.5px solid #dbe7f6;border-radius:12px;background:#f6fbff;color:#3f6fa8}
+html[data-theme="anime"] .pg,html[data-theme="anime"] .pg2,html[data-theme="anime"] .bar,
+html[data-theme="anime"] .mode2 .mc .bar{border:none;border-radius:999px;background:#e6f0fb!important;overflow:hidden}
+html[data-theme="anime"] #tab{background:rgba(255,255,255,.94)!important;border-top:1px solid #e2edfa!important;
+  backdrop-filter:saturate(180%) blur(8px)!important;-webkit-backdrop-filter:saturate(180%) blur(8px)!important;
+  box-shadow:0 -6px 20px rgba(90,130,190,.10)}
+html[data-theme="anime"] #tab .i{font-size:0;line-height:0;filter:none!important}
+html[data-theme="anime"] #tab .i svg{width:21px;height:21px;display:block;margin:0 auto}
+html[data-theme="anime"] #tab b{color:#9aa8bf}
+html[data-theme="anime"] #tab b.on{color:#3f7fe0}
+html[data-theme="anime"] #tab b .i{opacity:.5}
+html[data-theme="anime"] #tab b.on .i{opacity:1}
+html[data-theme="anime"] .res h2{font-weight:800;color:#22304a}
+html[data-theme="anime"] .up{margin:16px 0 0;padding:14px 16px;background:linear-gradient(160deg,#fff5d6,#ffeaf2);
+  border:1.5px solid #ffe0a8;border-radius:20px;box-shadow:0 10px 22px rgba(240,190,120,.22);text-align:left}
+html[data-theme="anime"] .up b{display:block;font-size:15.5px;color:#8a5a10}
+html[data-theme="anime"] .up span{display:block;font-size:12.5px;color:#8a6a34;margin:5px 0 11px;line-height:1.5}
+html[data-theme="anime"] .up button{width:100%}
+html[data-theme="anime"] .hm-qcard{background:#fffdf6!important;border:1.5px solid #ffe4b0!important}
+html[data-theme="anime"] .hm-qcard b{color:#2b3a55!important}
+html[data-theme="anime"] .hm-qcard .qc1{background:#fff2cc;border:none;border-radius:14px;display:flex;align-items:center;justify-content:center}
+html[data-theme="anime"] .hm-qcard .qc1 svg{width:20px;height:20px;display:block}
+html[data-theme="anime"] .hm-qcard .qc2 span{color:#8a8064!important}
+html[data-theme="anime"] .sec{border-bottom:none;padding-bottom:2px;color:#5d7396;font-weight:800}
+html[data-theme="anime"] .toast{border:none;border-radius:999px;background:rgba(43,58,85,.92);color:#fff;
+  box-shadow:0 10px 24px rgba(43,58,85,.28)}
+/* 风格切换按钮（三套主题共用） */
+[data-thm]{flex:1}
+[data-thm].on{background:linear-gradient(160deg,#5aa9f2,#4a7fe6)!important;color:#fff!important;
+  border-color:transparent!important;box-shadow:0 8px 18px rgba(74,127,230,.3)!important}
 </style>
 </head>
 <body>
@@ -1995,7 +2146,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.14';
+var QB_VER='2026-12-31.15';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2029,10 +2180,23 @@ function load(){
   }
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
           day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
-          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0}
+          dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||''}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
+
+/* ===== 界面风格：经典 / 描边贴纸 / 2D 动漫（默认动漫，可随时切）===== */
+var THEMES=[['classic','经典'],['sticker','描边'],['anime','动漫']];
+function themeNow(){var t=ST.theme||'anime';return (t==='classic'||t==='sticker'||t==='anime')?t:'anime'}
+function applyTheme(t){
+  if(t){ST.theme=t;try{save()}catch(e){}}
+  var n=themeNow();
+  if(n==='classic')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',n);
+  var bs=document.querySelectorAll('[data-thm]');
+  for(var i=0;i<bs.length;i++){if(bs[i].getAttribute('data-thm')===n)bs[i].classList.add('on');else bs[i].classList.remove('on')}
+}
+applyTheme();
 
 /* ===== v13：主站判定 + 进度随跳（孩子只记一个链接，进度自动跟过去） =====
    规矩：GitHub Pages 是唯一主站；豆包那条是"门"，打开后先探主站，
@@ -3211,6 +3375,9 @@ function viewReport(){
     h+='</div>';
   }
   h+='<div class="btnrow" style="margin-top:16px"><button class="b1" id="copyReport">一键复制学习报告</button></div>';
+  h+='<div class="sec">界面风格</div><div class="btnrow" style="margin-top:6px;gap:8px">'
+    +THEMES.map(function(t){return '<button class="b2'+(themeNow()===t[0]?' on':'')+'" data-thm="'+t[0]+'">'+t[1]+'</button>'}).join('')
+    +'</div><div class="mut" style="font-size:11.5px;margin:-2px 0 8px">经典＝第一版浅色圆角；描边＝粗黑边贴纸风；动漫＝蓝粉渐变漫画风</div>';
   h+='<div class="btnrow" style="margin-top:8px;gap:8px"><button class="b2" id="expBk">导出备份</button><button class="b2" id="impBk">导入备份</button><input id="impF" type="file" accept=".json,application/json" style="display:none"><button class="b2" id="codeBtn">存档码</button></div><div id="codeBox" style="display:none;margin-top:8px"><div class="mut" style="font-size:12px;margin-bottom:6px">在另一台设备打开同一页面，粘贴这串码即可搬进度（也可以把它存到备忘录）</div><textarea id="codeTa" style="width:100%;height:84px;font-size:11px;padding:6px;border:1px solid #dcdcdc;border-radius:8px;box-sizing:border-box"></textarea><div class="btnrow" style="margin-top:6px;gap:8px"><button class="b2" id="codeCopy">复制存档码</button><button class="b2" id="codeApply">应用存档码</button></div></div>';
   (function(){var c={},n=0;Object.keys(QMAP).forEach(function(k){var t=QMAP[k].q.t||'记忆';c[t]=(c[t]||0)+1;n++});
     var order=['记忆','辨析','材料','图表','实验','组合','审题'];
@@ -3672,6 +3839,8 @@ document.addEventListener('click',function(ev){
     openQuiz(_cu,'cust');
   }
   if(t.id==='goAdv'&&S.lastRes&&S.lastRes.u){openQuiz(S.lastRes.u.id,'adv');return}
+  if(t&&t.getAttribute&&t.getAttribute('data-thm')){applyTheme(t.getAttribute('data-thm'));render();
+    var _v=S.view;render();toast('已切到 '+t.textContent+' 风格');return}
   if(t.id==='again'){progClear(progKey());S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)}
   if(t.id==='bw'){S.view='wrong';render();window.scrollTo(0,0)}
   if(t.id==='bs'){
