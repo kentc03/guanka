@@ -241,6 +241,47 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 .mm .lv2>.nd{color:#5a5a5e;font-size:13.5px}
 .mm .leaf>.nd{color:#8a8a8e;font-size:13px}
 .mm .leaf::before{border-color:#e8e7e3}
+/* ===== 第2版知识导图 ===== */
+.mn{background:#fff;border-radius:16px;padding:14px 12px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:12px}
+.mn-top{display:flex;gap:8px;margin-bottom:12px}
+.mn-btn{flex:1;padding:10px 6px;border-radius:12px;background:#fff;border:1px solid #e3e1da;
+  font-size:13.5px;font-family:inherit;color:#1c1c1e;cursor:pointer}
+.mn-btn.on{background:#1f5e43;color:#fff;border-color:#1f5e43}
+.mn-root{text-align:center;margin:2px 0 12px}
+.mn-root span{display:inline-block;background:#1f5e43;color:#fff;font-size:15px;font-weight:700;
+  padding:9px 22px;border-radius:24px;box-shadow:0 4px 14px rgba(31,94,67,.25)}
+.mn-root em{display:block;font-style:normal;font-size:11.5px;color:#9a9a9e;margin-top:6px}
+.mn-spine{position:relative;padding-left:16px}
+.mn-spine:before{content:'';position:absolute;left:4px;top:8px;bottom:26px;width:2px;background:#e6e4dc;border-radius:2px}
+.mn-u{position:relative;background:#fff;border:1px solid #ecebe5;border-radius:14px;padding:9px 11px;
+  margin:0 0 9px 4px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.mn-u:before{content:'';position:absolute;left:-14px;top:22px;width:10px;height:2px;background:#e6e4dc}
+.mn-h{display:flex;align-items:center;gap:9px;cursor:pointer}
+.mn-no{width:34px;height:34px;border-radius:10px;color:#fff;font-weight:700;font-size:12.5px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.mn-ti{flex:1;min-width:0}
+.mn-ti b{display:block;font-size:14.5px;line-height:1.36;color:#1c1c1e}
+.mn-ti em{display:block;font-style:normal;font-size:11.5px;color:#9a9a9e;margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#eef4f1;color:#1f5e43;
+  white-space:nowrap;flex:0 0 auto}
+.mn-ck{font-style:normal;color:#b8b8bc;font-size:16px;flex:0 0 auto;transition:transform .18s}
+.mn-u.open .mn-ck{transform:rotate(90deg)}
+.mn-b{display:none;padding:8px 0 2px 43px}
+.mn-u.open .mn-b{display:block}
+.mn-sec h4{font-size:12px;color:#1f5e43;margin:10px 0 3px;letter-spacing:.3px}
+.mn-sec ul{margin:0;padding-left:15px}
+.mn-sec li{font-size:13.5px;line-height:1.62;color:#3a3a3c;margin:2px 0}
+.mn-tip{background:#fdf1ef;border-radius:10px;padding:7px 10px;margin-top:9px}
+.mn-tip h4{color:#c0392b}
+.mn-tip li{color:#8a3226}
+.mn-src{font-size:11px;color:#a8a8ac;margin-top:9px;line-height:1.5}
+.mn-go{margin-top:10px;padding:8px 15px;border-radius:20px;background:#eef4f1;color:#1f5e43;
+  border:0;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.kw{color:#1a6b48;font-weight:600;border-bottom:1px dotted #9bc7ad}
+.mn.self .kw{color:transparent;background:#e7efe9;border-bottom:1px dashed #9bb;border-radius:3px;cursor:pointer}
+.mn.self .kw.rv{color:#1a6b48;background:transparent;border-bottom:1px dotted #9bc7ad}
+
 
 /* 底部导航 */
 #tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);
@@ -1604,7 +1645,7 @@ function load(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
-var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo',preOpen:null,perm:null,permQ:null};
+var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo',mnOpen:{},mnSelf:0,preOpen:null,perm:null,permQ:null};
 
 /* 每天的作答量（22.3 学习状态页用）：day['2026-12-31']={n:作答数,r:答对数,new:新做题数,rev:复习题数} */
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -2525,111 +2566,252 @@ function viewChecklist(){
   return h;
 }
 
+/* ============ 第2版知识导图（结构化） ============ */
 function viewMind(){
-  var h='<div class="hd"><h1>本册思维导图</h1><p>按 2024 版教材目录整理 · 点上面切科目</p></div>';
+  var d=MIND[S.mmSub]||MIND.geo;
+  if(!S.mnOpen)S.mnOpen={};
+  if(!Object.keys(S.mnOpen).length)S.mnOpen[d.u[0].id]=1;
+  var h='<div class="hd"><h1>知识导图</h1><p>2024 版教材目录 · 点单元卡展开，标「待核」的条目按课本再确认</p></div>';
   h+='<div class="seg">'+SUB.map(function(s){
     return '<b class="'+(S.mmSub===s.id?'on':'')+'" data-mm="'+s.id+'">'+s.n+'</b>'
   }).join('')+'</div>';
-  h+='<div class="mm">'+MM[S.mmSub]+'</div>';
+  h+='<div class="mn'+(S.mnSelf?' self':'')+'">';
+  h+='<div class="mn-top">'
+    +'<button class="mn-btn" data-mtgl="all">全部展开</button>'
+    +'<button class="mn-btn" data-mtgl="none">全部收起</button>'
+    +'<button class="mn-btn'+(S.mnSelf?' on':'')+'" data-mtgl="self">自测模式：'+(S.mnSelf?'开':'关')+'</button>'
+    +'</div>';
+  h+='<div class="mn-root"><span>'+d.t+'</span><em>'+d.s+' · 共 '+d.u.length+' 块</em></div>';
+  h+='<div class="mn-spine">';
+  d.u.forEach(function(u,i){
+    var open=S.mnOpen[u.id];
+    h+='<div class="mn-u'+(open?' open':'')+'">';
+    h+='<div class="mn-h" data-mh="'+u.id+'">'
+      +'<span class="mn-no" style="background:'+u.c+'">'+u.no+'</span>'
+      +'<span class="mn-ti"><b>'+mnName(u)+'</b><em>'+u.line+'</em></span>'
+      +(u.tag?'<span class="mn-tag">'+u.tag+'</span>':'')
+      +'<i class="mn-ck">›</i></div>';
+    h+='<div class="mn-b">';
+    (u.secs||[]).forEach(function(sc){
+      h+='<div class="mn-sec"><h4>'+sc[0]+'</h4><ul>'+sc[1].map(function(p){
+        return '<li>'+kw(p)+'</li>'
+      }).join('')+'</ul></div>';
+    });
+    if(u.tips&&u.tips.length){
+      h+='<div class="mn-tip"><h4>易错</h4><ul>'+u.tips.map(function(p){
+        return '<li>'+kw(p)+'</li>'
+      }).join('')+'</ul></div>';
+    }
+    if(u.go)h+='<button class="mn-go" data-go="'+u.go+'">去练 '+u.no+' ›</button>';
+    if(u.cite)h+='<div class="mn-src">依据：'+u.cite+'</div>';
+    h+='</div></div>';
+  });
+  h+='</div></div>';
   return h;
 }
+/* 长标题去掉「第X单元/第X章」前缀（编号已在左侧徽章里） */
+function mnName(u){
+  return String(u.name).replace(/^第[一二三四五六七八九十]+(?:单元|章)\s*/,'');
+}
+/* [[关键词]] → 可隐藏的关键词（自测模式用） */
+function kw(t){
+  return String(t).replace(/\[\[(.+?)\]\]/g,'<i class="kw">$1</i>');
+}
+function mindDefault(){
+  var d=MIND[S.mmSub];if(!d)return;
+  if(!S.mnOpen)S.mnOpen={};
+  S.mnOpen[d.u[0].id]=1;
+}
 
-/* ============ 思维导图数据 ============ */
-var MM={
-geo:'<span class="root">中国地理（鲁教版七上）</span>'
- +'<ul>'
- +'<li class="lv1"><span class="nd">第一章 从世界看中国</span><ul>'
- +'<li class="lv2"><span class="nd">疆域：半球位置、纬度位置、海陆位置、四至点</span></li>'
- +'<li class="lv2"><span class="nd">人口：分布不均，黑河—腾冲线</span></li>'
- +'<li class="lv2"><span class="nd">民族：56 个，分布"大散居、小聚居、交错杂居"</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第二章 中国的自然环境</span><ul>'
- +'<li class="lv2"><span class="nd">地形：西高东低三级阶梯（昆祁横／大太巫雪）</span></li>'
- +'<li class="lv2"><span class="nd">气候：季风显著（海陆热力差异）、复杂多样、雨热同期</span></li>'
- +'<li class="lv2"><span class="nd">河流湖泊：长江、黄河的水文特征与治理</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第三章 中国的自然资源</span><ul>'
- +'<li class="lv2"><span class="nd">土地资源：类型齐全、耕地比重小、分布不均</span></li>'
- +'<li class="lv2"><span class="nd">水资源：时空分布不均，南水北调</span></li>'
- +'<li class="lv2"><span class="nd">矿产与海洋资源：分布与开发</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第四章 中国的经济发展</span><ul>'
- +'<li class="lv2"><span class="nd">农业：因地制宜，东耕西牧</span></li>'
- +'<li class="lv2"><span class="nd">工业：沿海、沿江、沿铁路分布</span></li>'
- +'<li class="lv2"><span class="nd">交通运输：铁路干线、方式选择</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第五章 建设美丽中国</span><ul>'
- +'<li class="lv2"><span class="nd">自然灾害与防灾减灾</span></li>'
- +'<li class="lv2"><span class="nd">环境保护与可持续发展</span></li></ul></li>'
- +'</ul>',
-bio:'<span class="root">生物学（鲁科版七上）</span>'
- +'<ul>'
- +'<li class="lv1"><span class="nd">第四单元 生物与环境</span><ul>'
- +'<li class="lv2"><span class="nd">第一章 生态系统</span><ul>'
- +'<li class="leaf"><span class="nd">生物与环境的相互作用（生态因素、适应与影响）</span></li>'
- +'<li class="leaf"><span class="nd">生态系统的结构和功能（生产者／消费者／分解者、食物链、能量流动）</span></li>'
- +'<li class="leaf"><span class="nd">生物圈是最大的生态系统</span></li></ul></li>'
- +'<li class="lv2"><span class="nd">第二章 生态安全</span><ul>'
- +'<li class="leaf"><span class="nd">生态系统的自我调节能力（有一定限度）</span></li>'
- +'<li class="leaf"><span class="nd">人类活动对生态环境的影响</span></li>'
- +'<li class="leaf"><span class="nd">保护生物圈就是保护生态安全</span></li></ul></li>'
- +'</ul></li>'
- +'<li class="lv1"><span class="nd">第五单元 植物的生活</span><ul>'
- +'<li class="lv2"><span class="nd">第一章 绿色开花植物的生命周期</span><ul>'
- +'<li class="leaf"><span class="nd">种子的萌发（自身条件＋外界条件）</span></li>'
- +'<li class="leaf"><span class="nd">植株的生长（根尖结构、芽的发育、无机盐）</span></li>'
- +'<li class="leaf"><span class="nd">开花和结果（花的结构、传粉、受精、果实形成）</span></li></ul></li>'
- +'<li class="lv2"><span class="nd">第二章 植物体内的物质与能量变化</span><ul>'
- +'<li class="leaf"><span class="nd">水的利用与散失（蒸腾作用的意义）</span></li>'
- +'<li class="leaf"><span class="nd">光合作用（叶绿体、原料、产物、条件）</span></li>'
- +'<li class="leaf"><span class="nd">呼吸作用（线粒体，有光无光都进行）</span></li>'
- +'<li class="leaf"><span class="nd">植物在生物圈中的作用（碳—氧平衡、水循环）</span></li></ul></li>'
- +'</ul></li></ul>',
-his:'<span class="root">中国近代史（人教部编第三册）</span>'
- +'<ul>'
- +'<li class="lv1"><span class="nd">列强侵略一条线</span><ul>'
- +'<li class="leaf"><span class="nd">鸦片战争（1840）→《南京条约》→开始沦为</span></li>'
- +'<li class="leaf"><span class="nd">第二次鸦片战争→《北京条约》→进一步加深</span></li>'
- +'<li class="leaf"><span class="nd">甲午中日战争（1894）→《马关条约》→大大加深、设厂＝资本输出</span></li>'
- +'<li class="leaf"><span class="nd">八国联军（1900）→《辛丑条约》→完全沦为</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">救亡探索一条线（器物→制度→思想）</span><ul>'
- +'<li class="leaf"><span class="nd">洋务运动（自强、求富）——器物</span></li>'
- +'<li class="leaf"><span class="nd">戊戌变法（1898）——制度（君主立宪）</span></li>'
- +'<li class="leaf"><span class="nd">辛亥革命（1911）——制度（民主共和）</span></li>'
- +'<li class="leaf"><span class="nd">新文化运动（1915）——思想</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">新民主主义革命</span><ul>'
- +'<li class="leaf"><span class="nd">五四运动（1919）→ 中国共产党诞生（1921）</span></li>'
- +'<li class="leaf"><span class="nd">北伐战争 → 井冈山道路 → 长征（1934—1936，遵义会议）</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">抗战与解放</span><ul>'
- +'<li class="leaf"><span class="nd">九一八（1931）→ 七七事变（1937）→ 抗战胜利（1945）</span></li>'
- +'<li class="leaf"><span class="nd">内战爆发 → 三大战役 → 南京解放（1949）</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">经济社会</span><ul>'
- +'<li class="leaf"><span class="nd">民族工业的曲折发展、社会生活变化、教育文化</span></li></ul></li></ul>',
-chn:'<span class="root">语文（统编五四制七上）</span>'
- +'<ul>'
- +'<li class="lv1"><span class="nd">第一单元 四季美景</span><ul><li class="leaf"><span class="nd">春／济南的冬天／雨的四季／古代诗歌四首</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第二单元 至爱亲情</span><ul><li class="leaf"><span class="nd">秋天的怀念／散步／散文诗二首／《世说新语》二则</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第三单元 学习生活</span><ul><li class="leaf"><span class="nd">从百草园到三味书屋／往事依依／再塑生命的人／《论语》十二章</span></li>'
- +'<li class="leaf"><span class="nd">名著：《朝花夕拾》</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第四单元 人生感悟</span><ul><li class="leaf"><span class="nd">纪念白求恩／回忆我的母亲／梅岭三章／诫子书</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第五单元 人与动物（活动·探究）</span><ul><li class="leaf"><span class="nd">猫／我的白鸽／大雁归来／狼</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">第六单元 想象之翼</span><ul><li class="leaf"><span class="nd">小圣施威降大圣／皇帝的新装／女娲造人／寓言四则</span></li>'
- +'<li class="leaf"><span class="nd">名著：《西游记》</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">必背古诗文（贯穿全册）</span><ul>'
- +'<li class="leaf"><span class="nd">观沧海／次北固山下／闻王昌龄左迁龙标遥有此寄／天净沙·秋思</span></li>'
- +'<li class="leaf"><span class="nd">峨眉山月歌／江南逢李龟年／行军九日思长安故园／夜上受降城闻笛</span></li>'
- +'<li class="leaf"><span class="nd">秋词／夜雨寄北／十一月四日风雨大作／潼关</span></li></ul></li></ul>',
-eng:'<span class="root">英语（鲁教版五四制七上）</span>'
- +'<ul>'
- +'<li class="lv1"><span class="nd">Unit 1 Here and Now（现在进行时）</span></li>'
- +'<li class="lv1"><span class="nd">Unit 2 Rain or Shine（天气·现在进行时二）</span></li>'
- +'<li class="lv1"><span class="nd">Unit 3 A Day to Remember（一般过去时一）</span></li>'
- +'<li class="lv1"><span class="nd">Unit 4 Once upon a Time（一般过去时二）</span></li>'
- +'<li class="lv1"><span class="nd">Unit 5 Happy Holiday（不定代词）</span></li>'
- +'<li class="lv1"><span class="nd">Unit 6 Home Sweet Home（can/could 表请求）</span></li>'
- +'<li class="lv1"><span class="nd">Unit 7 Avoid Danger, Keep Safe（安全与建议）</span></li>'
- +'<li class="lv1"><span class="nd">语法主线</span><ul>'
- +'<li class="leaf"><span class="nd">现在进行时 → 一般过去时（一、二）→ 不定代词 → can/could</span></li></ul></li>'
- +'<li class="lv1"><span class="nd">词汇主线（词汇拔高专项）</span><ul>'
- +'<li class="leaf"><span class="nd">语境猜词：vague／reluctant／decline／achieve</span></li>'
- +'<li class="leaf"><span class="nd">词族卡：-sist（insist／persist／resist／consist）</span></li></ul></li></ul>'
+/* ============ 导图数据（每块标依据；含「待核」的请按课本再确认） ============ */
+var MIND={
+eng:{t:'英语 · 七上',s:'鲁教版（五四制）2024 版 · 7 个 Unit',u:[
+ {no:'U1',id:'mn_eng1',name:'Here and Now',line:'现在进行时 · 描述正在发生的事',tag:'现在进行时',c:'#2f7a58',
+  secs:[['核心句型',['—[[What are you doing?]] —I am [[doing my homework]].','[[Look!]] She [[is dancing]] in the room.','They [[aren’t playing]] football now.']],
+        ['核心语法',['结构：[[be（am/is/are）+ 动词-ing]]','动词-ing 变化：一般 [[直接加-ing]]；以不发音 e 结尾 [[去 e 加-ing]]（make→making）；重读闭音节 [[双写尾字母]]（run→running，swim→swimming）','标志词：[[now]]、[[Look!]]、[[Listen!]]、[[at the moment]]']]],
+  tips:['漏掉 be 动词：I doing × → [[I am doing]] √','该双写的没双写：runing × → [[running]] √','like / know / want 这类表示状态，一般 [[不用进行时]]'],
+  cite:'课本 Unit 1 语法聚焦（页码待核）',go:''},
+ {no:'U2',id:'mn_eng2',name:'Rain or Shine',line:'天气 · 现在进行时（二）',tag:'天气',c:'#2b6cb0',
+  secs:[['核心句型',['—[[What’s the weather like?]] —It’s sunny.','—[[How’s it going?]] —Pretty good. / Not bad.','It [[is raining]] hard outside.']],
+        ['核心语法',['问天气两种：[[What’s the weather like?]] = [[How’s the weather?]]','天气词：sunny / cloudy / windy / rainy / snowy，由名词 + [[-y]] 变来','电话用语：[[This is … speaking.]] / [[Who’s that?]]']]],
+  tips:['weather 是 [[不可数名词]]：a weather × → [[the weather]] √','rain 可作名词也可作动词：It’s raining. = It’s rainy.','How’s it going? 问的是 [[近况]]，不是天气'],
+  cite:'课本 Unit 2 语法聚焦（页码待核）',go:''},
+ {no:'U3',id:'mn_eng3',name:'A Day to Remember',line:'一般过去时（一）· 讲过去的一天',tag:'一般过去时',c:'#b7791f',
+  secs:[['核心句型',['—[[Did you go]] to the farm? —Yes, I did. / No, I didn’t.','We [[went]] to a farm and [[took]] many photos.','I [[didn’t see]] him yesterday.']],
+        ['核心语法',['规则动词过去式：一般 [[+ed]]；e 结尾 [[+d]]；辅音字母 + y [[变 y 为 i 加 ed]]（study→studied）','be 动词：am / is → [[was]]，are → [[were]]','否定与疑问：[[didn’t + 动词原形]]；[[Did … + 动词原形?]]','时间状语：[[yesterday]]、[[last week]]、[[two days ago]]、[[in 2019]]']]],
+  tips:['Did 后面误用过去式：Did you went × → [[Did you go]] √','不规则动词不能加 -ed：goed × → [[went]] √','-ed 三种读音：/t/（helped）、/d/（played）、/ɪd/（wanted）'],
+  cite:'课本 Unit 3 语法聚焦（页码待核）',go:'eng3|base'},
+ {no:'U4',id:'mn_eng4',name:'Once upon a Time',line:'一般过去时（二）· 讲故事',tag:'不规则动词',c:'#9b2c2c',
+  secs:[['核心句型',['[[Once upon a time]], there [[was]] a king.','[[What happened next?]]','He [[didn’t know]] what to do.']],
+        ['核心语法',['常用不规则动词：go→[[went]]、see→[[saw]]、take→[[took]]、have→[[had]]、say→[[said]]、buy→[[bought]]、bring→[[brought]]','讲故事的时间线：[[first]] → [[then]] → [[after that]] → [[finally]]','叙事主体用 [[一般过去时]] 贯穿']]],
+  tips:['buy 与 bring 记混：buy→bought，bring→[[brought]]','本册还没学现在完成时，别写 [[have gone]]','不规则表要背到 [[看到原形就出过去式]]'],
+  cite:'课本 Unit 4 语法聚焦 + 附录不规则动词表（待核全表）',go:''},
+ {no:'U5',id:'mn_eng5',name:'Happy Holiday',line:'不定代词 · 假期经历',tag:'不定代词',c:'#6b46c1',
+  secs:[['核心句型',['Did you do [[anything special]]?','I went [[somewhere interesting]].','There’s [[nothing wrong]] with it.']],
+        ['核心语法',['不定代词：some- / any- / no- / every- + [[thing / one / body]]','形容词修饰不定代词要 [[后置]]：something interesting','肯定句多用 [[some-]]，否定句和疑问句多用 [[any-]]']]],
+  tips:['语序错：interesting anything × → [[anything interesting]] √','everyone 作主语，谓语用 [[单数]]：Everyone [[is]] here.','something 不能直接加 [[of]] 修饰'],
+  cite:'课本 Unit 5 语法聚焦（页码待核）',go:''},
+ {no:'U6',id:'mn_eng6',name:'Home Sweet Home',line:'can / could 表请求与许可',tag:'can/could',c:'#2c7a7b',
+  secs:[['核心句型',['[[Could you please]] clean your room? —Sure. / Sorry, I can’t.','[[Can I]] use your phone? —Of course.','You [[can’t]] smoke here.']],
+        ['核心语法',['can / could 后一律接 [[动词原形]]','[[could]] 比 can [[更委婉]]，不表示过去','请求句型：[[Could you please + 原形?]]，答语 Sure / Of course / Sorry, I can’t']]],
+  tips:['could 后加 to：could to help × → [[could help]] √','答语用 Yes, I could × → [[Sure / Of course]] √','can’t 表 [[不允许]]，不是“不能做到”'],
+  cite:'课本 Unit 6 语法聚焦（页码待核）',go:''},
+ {no:'U7',id:'mn_eng7',name:'Avoid Danger, Keep Safe',line:'安全与建议 · 祈使句',tag:'祈使句/建议',c:'#276749',
+  secs:[['核心句型',['[[Don’t run]] in the hallway.','You [[should wear]] a helmet.','[[Let’s]] cross the road carefully.']],
+        ['核心语法',['祈使句肯定：[[动词原形开头]]；否定：[[Don’t + 原形]]','should + [[原形]] 给建议；must 表 [[必须]]','Let’s + [[原形]]，含说话人自己']]],
+  tips:['Don’t 后面加了过去式：Don’t ran × → [[Don’t run]] √','should 后加 to：should to wear × → [[should wear]] √','祈使句别再补主语：You don’t run × → [[Don’t run]] √'],
+  cite:'课本 Unit 7 语法聚焦（页码待核）',go:''},
+ {no:'语',id:'mn_engG',name:'语法主线',line:'时态 · 情态动词 · 不定代词',tag:'总览',c:'#4a5568',
+  secs:[['一条线看下来',['[[现在进行时]]（U1–U2）：be + doing，正在发生','[[一般过去时]]（U3–U4）：did / was / were，已经发生','[[不定代词]]（U5）：something / anything / nothing + 形容词后置','[[can / could]]（U6）：请求与许可，后接原形','[[祈使句与 should]]（U7）：提醒与建议']],
+        ['时态判断三步',['先看 [[时间标志词]]（now / yesterday / last week）','再看 [[动词形式]] 是否与时间匹配','最后检查 [[be 动词或助动词]] 有没有丢']]],
+  tips:['同一句里 [[时态要一致]]，别一半现在一半过去','否定和疑问都靠 [[助动词]]，实义动词回到原形'],
+  cite:'按 Unit 1–7 语法聚焦归纳（综合，逐条可在对应 Unit 复核）',go:''},
+ {no:'词',id:'mn_engW',name:'词汇主线',line:'语境猜词 · 词族 · 高频搭配',tag:'词汇',c:'#805ad5',
+  secs:[['语境猜词',['看 [[前后句]] 和 [[转折词]]（but / however）判断褒贬','看词性与 [[构词]]：-ful / -less / -ist / un-','猜不出就 [[跳过]]，先抓主干']],
+        ['-sist 词族（拔高）',['[[assist]] 帮助 / [[insist]] 坚持 / [[persist]] 持续 / [[resist]] 抵抗 / [[consist]] 组成']],
+        ['高频搭配',['[[take photos]] 拍照、[[have a good time]] 玩得开心','[[go on a trip]] 去旅行、[[look after]] 照顾']]],
+  tips:['别把 [[形近词]] 当同义词：insist ≠ assist','词汇题先判断 [[词性]] 再选，不要凭感觉'],
+  cite:'课本各 Unit 词汇表 + 附录（逐词待核）',go:'eng8|base'}
+]},
+geo:{t:'地理 · 七上',s:'鲁教版（五四制）2024 版 · 5 章（中国地理）',u:[
+ {no:'1',id:'mn_geo1',name:'第一章 从世界看中国',line:'疆域 · 人口 · 民族',tag:'位置与人口',c:'#2f7a58',
+  secs:[['疆域',['半球位置：[[东半球、北半球]]','纬度位置：大部分在 [[中纬度]]，[[北温带]]，南部少部分热带','海陆位置：[[亚欧大陆东部、太平洋西岸]]，海陆兼备','四至点：[[漠河以北]]、[[曾母暗沙]]、[[帕米尔高原]]、[[黑龙江与乌苏里江主航道中心线]]','陆地面积 [[960 万平方千米]]，陆上邻国 [[14 个]]，隔海相望 [[6 个]]']],
+        ['人口',['分布不均：[[东多西少]]，以 [[黑河—腾冲线]] 为界','人口政策：[[三孩生育政策]] 及配套支持措施']],
+        ['民族',['[[56]] 个民族，汉族约占 [[91%]]','分布：[[大散居、小聚居、交错杂居]]','实行 [[民族区域自治]] 制度']]],
+  tips:['四至点别记混：最北 [[漠河]]、最南 [[曾母暗沙]]','人口地理界线是 [[黑河—腾冲线]]，不是秦岭—淮河'],
+  cite:'课本第一章（节次：第一节 疆域、第二节 人口、第三节 民族；页码待核）',go:''},
+ {no:'2',id:'mn_geo2',name:'第二章 中国的自然环境',line:'地形 · 气候 · 河流湖泊',tag:'自然环境',c:'#2b6cb0',
+  secs:[['地形地势',['地势 [[西高东低]]，呈 [[三级阶梯]] 分布','一、二级阶梯分界：[[昆仑山脉—祁连山脉—横断山脉]]','二、三级阶梯分界：[[大兴安岭—太行山脉—巫山—雪峰山]]','地形 [[复杂多样]]，山区面积广大']],
+        ['气候',['[[季风气候显著]]：海陆热力差异形成季风','[[复杂多样]]，[[雨热同期]]','季风区与非季风区分界：[[大兴安岭—阴山—贺兰山—巴颜喀拉山—冈底斯山]]','秦岭—淮河一线：[[1 月 0℃ 等温线]]、[[800 毫米年等降水量线]]']],
+        ['河流湖泊',['长江 [[6300 多千米]]，我国第一长河；黄河 [[5464 千米]]','外流区/内流区界线大致沿 [[400 毫米年等降水量线]]','长江治理重点 [[防洪]]；黄河治理关键 [[治沙（中游水土保持）]]']]],
+  tips:['阶梯分界常考：一二级 [[昆祁横]]，二三级 [[大太巫雪]]','秦岭—淮河不是 400 毫米线，[[400 毫米线]] 大致沿大兴安岭—张家口—兰州—拉萨—喜马拉雅山东段','黄河“地上河”成因是 [[泥沙淤积]]，不是水量大'],
+  cite:'课本第二章（第一节 地形和地势、第二节 气候、第三节 河流；页码待核）',go:'geo2|base'},
+ {no:'3',id:'mn_geo3',name:'第三章 中国的自然资源',line:'土地 · 水资源 · 矿产海洋',tag:'自然资源',c:'#b7791f',
+  secs:[['基本特征',['[[总量丰富，人均不足]]','[[地区分布不均]]']],
+        ['土地资源',['类型 [[齐全]]，[[耕地比重小]]','分布：耕地集中在 [[东部季风区]]，草地多在 [[西部内陆]]，林地集中在 [[东北、西南]]','基本国策：[[十分珍惜、合理利用土地和切实保护耕地]]']],
+        ['水资源',['时空分布不均：[[南多北少、东多西少]]；[[夏秋多、冬春少]]','解决：[[跨流域调水]]（南水北调）、[[兴建水库]]','[[节约用水]] 优先']]],
+  tips:['耕地比重小 ≠ 耕地总量少，别混','南水北调解决的是 [[空间分布不均]]，水库解决 [[时间分布不均]]'],
+  cite:'课本第三章（第一节 自然资源的基本特征、第二节 土地资源、第三节 水资源；页码待核）',go:''},
+ {no:'4',id:'mn_geo4',name:'第四章 中国的经济发展',line:'农业 · 工业 · 交通运输',tag:'经济发展',c:'#6b46c1',
+  secs:[['农业',['[[因地制宜]] 发展农业','东西差异大致以 [[400 毫米年等降水量线]] 为界：[[东耕西牧]]','影响农业的自然条件：[[气候、地形、土壤、水源]]']],
+        ['工业',['分布：[[沿海、沿江、沿铁路线]]','四大工业基地：[[辽中南]]（重工业）、[[京津唐]]、[[沪宁杭]]（最大综合性）、[[珠江三角洲]]（外向型）']],
+        ['交通',['铁路干线：[[京广、京沪、京哈、陇海—兰新、沪昆]] 等','运输方式选择：[[贵重急需量小]] 走航空，[[大宗笨重远距离]] 走水运或铁路']]],
+  tips:['沪宁杭是 [[最大综合性]] 工业基地，辽中南是 [[重工业]] 基地','“东耕西牧”的分界是 [[400 毫米]] 线，不是秦岭—淮河'],
+  cite:'课本第四章（第一节 农业、第二节 工业、第三节 交通运输；页码待核）',go:''},
+ {no:'5',id:'mn_geo5',name:'第五章 建设美丽中国',line:'自然灾害与防灾减灾 · 环境保护与发展',tag:'人地协调',c:'#276749',
+  secs:[['自然灾害与防灾减灾',['气象灾害：[[洪涝、干旱、台风、寒潮]]','地质灾害：[[地震、滑坡、泥石流]]','防灾措施：[[监测预警、工程防御、逃生演练]]']],
+        ['环境保护与发展',['坚持 [[绿色发展]]、[[绿水青山就是金山银山]]','措施：[[节能减排、治理污染、保护生态]]']]],
+  tips:['章名与节名按教材：第二节是 [[环境保护与发展]]（旧稿写的“可持续发展”已改）','我国自然灾害特点是 [[种类多、分布广、发生频繁]]'],
+  cite:'课本第五章（第一节 自然灾害与防灾减灾、第二节 环境保护与发展；节名已按 2024 目录核对）',go:''}
+]},
+his:{t:'历史 · 八上',s:'统编版（五四学制）中国历史第三册 · 8 单元',u:[
+ {no:'1',id:'mn_his1',name:'第一单元 中国开始沦为半殖民地半封建社会',line:'鸦片战争 · 第二次鸦片战争 · 太平天国',tag:'1840–1864',c:'#9b2c2c',
+  secs:[['鸦片战争',['[[1840—1842]]，[[林则徐虎门销烟]]（1839）为直接起因','[[《南京条约》]]（1842）：割 [[香港岛]]、赔款 [[2100 万银元]]、五口通商、[[协定关税]]','影响：中国 [[开始沦为]] 半殖民地半封建社会']],
+        ['第二次鸦片战争',['[[1856—1860]]，[[英法联军]] 火烧 [[圆明园]]','[[《天津条约》《北京条约》]]：增开商埠、割 [[九龙司]]','影响：半殖民地化程度 [[进一步加深]]']],
+        ['太平天国运动',['[[1851]] 金田起义，[[洪秀全]]','纲领：[[《天朝田亩制度》]]；后期 [[《资政新篇》]]','[[1864]] 天京陷落失败']]],
+  tips:['条约顺序与程度递进是必考：[[开始沦为]] → [[进一步加深]] → [[大大加深]] → [[完全沦为]]','“根本原因”与“直接原因”要分清：鸦片战争根本原因是 [[英国要打开中国市场]]'],
+  cite:'课本第一单元（第 1 课 鸦片战争、第 2 课 第二次鸦片战争、第 3 课 太平天国运动）',go:''},
+ {no:'2',id:'mn_his2',name:'第二单元 近代化的早期探索与民族危机的加剧',line:'洋务运动 · 甲午 · 戊戌 · 辛丑',tag:'1860s–1901',c:'#b7791f',
+  secs:[['洋务运动',['19 世纪 [[60—90 年代]]，“[[自强]]”“[[求富]]”','代表：[[曾国藩、李鸿章、左宗棠、张之洞]]','性质：[[地主阶级]] 的自救运动，[[没有使中国富强]]']],
+        ['甲午中日战争',['[[1894—1895]]，[[黄海海战]]（邓世昌）','[[《马关条约》]]：割 [[台湾全岛及所有附属岛屿、澎湖列岛]]、赔 [[2 亿两]]、开 [[沙市、重庆、苏州、杭州]]','影响：[[大大加深]] 半殖民地化程度']],
+        ['戊戌变法',['[[1898]]，[[康有为、梁启超]] 变法，[[百日维新]]','结果：[[戊戌六君子]] 被杀，变法失败','作用：[[思想启蒙]]']],
+        ['八国联军侵华',['[[1900—1901]]，[[《辛丑条约》]]：赔 [[4.5 亿两]]、[[划定使馆界]]、禁止中国人民反帝','影响：中国 [[完全沦为]] 半殖民地半封建社会']]],
+  tips:['《马关条约》赔款 [[2 亿两]]，《辛丑条约》[[4.5 亿两]]，别混','洋务运动学的是 [[技术]]，戊戌变法动的是 [[制度]]'],
+  cite:'课本第二单元（第 4—7 课）',go:'his2|base'},
+ {no:'3',id:'mn_his3',name:'第三单元 资产阶级民主革命与中华民国的建立',line:'辛亥革命 · 中华民国 · 袁世凯',tag:'1911–1916',c:'#2b6cb0',
+  secs:[['革命准备',['[[孙中山]] 创立 [[兴中会]]（1894）、[[同盟会]]（1905）','指导思想：[[三民主义]]（民族、民权、民生）']],
+        ['辛亥革命',['[[1911 年 10 月 10 日]] [[武昌起义]]','[[1912 年 1 月 1 日]] 中华民国临时政府在 [[南京]] 成立，孙中山任 [[临时大总统]]','[[《中华民国临时约法》]]：中国第一部 [[资产阶级共和国宪法性质]] 文件']],
+        ['结果与影响',['[[袁世凯]] 窃取革命果实，[[1915]] 复辟帝制','意义：推翻 [[清朝统治]]，结束 [[两千多年君主专制制度]]，[[民主共和]] 观念深入人心']]],
+  tips:['辛亥革命 [[没有改变]] 中国半殖民地半封建社会性质','“结束君主专制”≠“结束封建制度”'],
+  cite:'课本第三单元（第 8—10 课）',go:''},
+ {no:'4',id:'mn_his4',name:'第四单元 新民主主义革命的开始',line:'新文化运动 · 五四 · 中共成立',tag:'1915–1921',c:'#6b46c1',
+  secs:[['新文化运动',['[[1915]] 陈独秀创办 [[《青年杂志》]]','口号：[[民主]] 与 [[科学]]','作用：[[思想解放]]']],
+        ['五四运动',['[[1919 年 5 月 4 日]]，起因 [[巴黎和会]] 中国外交失败','口号：[[外争主权，内除国贼]]','意义：[[新民主主义革命]] 的开端']],
+        ['中国共产党诞生',['[[1921 年 7 月]] [[上海]]，后转 [[嘉兴南湖]]','意义：中国革命面貌 [[焕然一新]]']]],
+  tips:['五四运动是新民主主义革命的 [[开端]]，不是旧民主主义','新文化运动“提倡新道德”针对的是 [[旧礼教]]'],
+  cite:'课本第四单元（第 12—14 课）',go:''},
+ {no:'5',id:'mn_his5',name:'第五单元 从国共合作到国共对立',line:'北伐 · 南昌起义 · 长征',tag:'1924–1936',c:'#2c7a7b',
+  secs:[['国共合作与北伐',['[[1924]] 国民党一大，[[国共合作]] 建立','[[1926]] [[北伐战争]]，主战场 [[湖南、湖北]]']],
+        ['武装起义与根据地',['[[1927.8.1]] [[南昌起义]]，打响武装反抗第一枪','[[1927.9]] [[秋收起义]]，后上 [[井冈山]]','[[1928]] [[井冈山会师]]，创建 [[中国工农红军第四军]]']],
+        ['红军长征',['[[1934.10]] 出发，[[遵义会议]]（1935.1）确立 [[毛泽东]] 的领导地位','[[1936.10]] [[甘肃会宁]] 会师，长征胜利结束']]],
+  tips:['南昌起义是 [[武装反抗国民党反动统治的第一枪]]','遵义会议是 [[生死攸关的转折点]]'],
+  cite:'课本第五单元（第 15—17 课）',go:''},
+ {no:'6',id:'mn_his6',name:'第六单元 中华民族的抗日战争',line:'九一八 · 七七 · 抗战胜利',tag:'1931–1945',c:'#9b2c2c',
+  secs:[['局部抗战',['[[1931.9.18]] [[九一八事变]]，中国局部抗战开始','[[西安事变]]（1936）和平解决，[[抗日民族统一战线]] 初步形成']],
+        ['全面抗战',['[[1937.7.7]] [[七七事变]]（卢沟桥事变），全面抗战爆发','[[南京大屠杀]]（1937.12，30 万以上）','战役：[[平型关大捷]]、[[台儿庄战役]]、[[百团大战]]']],
+        ['抗战胜利',['[[1945.8.15]] 日本宣布 [[无条件投降]]，[[9.3]] 抗战胜利纪念日','意义：近代以来 [[第一次取得完全胜利]] 的民族解放战争']]],
+  tips:['十四年抗战起点是 [[1931]] 九一八，不是 1937','抗战胜利的根本原因是 [[全民族团结抗战]]'],
+  cite:'课本第六单元（第 18—22 课）',go:''},
+ {no:'7',id:'mn_his7',name:'第七单元 人民解放战争',line:'重庆谈判 · 内战 · 三大战役',tag:'1945–1949',c:'#276749',
+  secs:[['争取和平',['[[1945]] [[重庆谈判]]，签署 [[《双十协定》]]']],
+        ['内战爆发与转折',['[[1946.6]] 国民党进攻 [[中原解放区]]，内战全面爆发','[[1947]] [[刘邓大军挺进大别山]]，转入 [[战略进攻]]']],
+        ['战略决战',['[[三大战役]]：[[辽沈]]、[[淮海]]、[[平津]]（1948.9—1949.1）','[[1949.4.23]] [[渡江战役]]，[[南京]] 解放']]],
+  tips:['三大战役顺序：[[辽沈 → 淮海 → 平津]]','挺进大别山是 [[战略进攻]] 的开始，不是决战'],
+  cite:'课本第七单元（第 23—24 课）',go:''},
+ {no:'8',id:'mn_his8',name:'第八单元 近代经济与社会生活',line:'民族工业 · 教育文化',tag:'1895–1949',c:'#4a5568',
+  secs:[['民族工业',['[[张謇]] 创办 [[大生纱厂]]，[[实业救国]]','[[一战期间]] 出现 [[短暂春天]]','特点：[[轻工业为主、地区分布不均、资金技术薄弱]]']],
+        ['教育文化',['[[京师大学堂]]（1898）→ 北京大学','[[商务印书馆]]（1897）、[[《申报》]]（1872）']]],
+  tips:['民族工业“短暂春天”出现在 [[一战期间]]','《申报》是 [[报纸]]，不是杂志'],
+  cite:'课本第八单元（第 25—26 课）',go:''}
+]},
+bio:{t:'生物 · 七上',s:'鲁科版（五四制）2024 版 · 第四、五单元',tag:'',u:[
+ {no:'4',id:'mn_bio4',name:'第四单元 生物与环境',line:'生态因素 · 生态系统 · 生物圈',tag:'生态',c:'#276749',
+  secs:[['生物与环境的关系',['非生物因素：[[光、温度、水、空气]]','生物因素：[[捕食、竞争、合作、寄生]]','生物 [[适应]] 环境，也 [[影响]] 环境']],
+        ['生态系统',['成分：[[生产者]]（绿色植物）、[[消费者]]（动物）、[[分解者]]（细菌真菌）、[[非生物部分]]','[[食物链]] 从生产者开始，箭头指向 [[捕食者]]','[[自动调节能力有限]]，超过限度就失衡']],
+        ['生物圈',['范围：[[大气圈的底部、水圈的大部、岩石圈的表面]]','是 [[最大的生态系统]]']]],
+  tips:['食物链一定从 [[生产者]] 开始，不含分解者','自动调节能力 ≠ 无限，[[外来干扰过强]] 会破坏'],
+  cite:'课本第四单元（章节课次待核）',go:'bio4|base'},
+ {no:'5',id:'mn_bio5',name:'第五单元 植物的生活',line:'种子萌发 · 植株生长 · 开花结果',tag:'植物',c:'#2f7a58',
+  secs:[['种子的萌发',['外界条件：[[适宜的温度、一定的水分、充足的空气]]','自身条件：[[胚是完整的、活的]]，且 [[度过休眠期]]','过程：[[胚根]] 先突破种皮 → 根；[[胚芽]] → 茎和叶']],
+        ['植株的生长',['根尖四区：[[根冠、分生区、伸长区、熟区（成熟区）]]，吸水主要靠 [[成熟区]]','芽 → [[枝条]]：[[分生组织]] 不断分裂分化','需要 [[水、无机盐]]：[[氮]] 促枝叶、[[磷]] 促花果、[[钾]] 促茎秆']],
+        ['开花和结果',['花的主要结构：[[雄蕊]] 和 [[雌蕊]]','传粉 → [[受精]] → [[子房]] 发育成 [[果实]]，[[胚珠]] 发育成 [[种子]]']]],
+  tips:['种子萌发 [[不需要光照]]，别把光当必要条件','[[子房→果实]]、[[胚珠→种子]] 是必考对应','无机盐[[不能替代]] 有机物，植物靠光合作用造有机物'],
+  cite:'课本第五单元第一章（第一节 种子的萌发、第二节 植株的生长、第三节 开花和结果；节名已核对）',go:''},
+ {no:'5+',id:'mn_bioP',name:'三大生理作用（待核）',line:'光合 · 呼吸 · 蒸腾',tag:'待核',c:'#b7791f',
+  secs:[['光合作用',['原料 [[二氧化碳和水]]，产物 [[有机物和氧]]，条件 [[光]]，场所 [[叶绿体]]']],
+        ['呼吸作用',['原料 [[有机物和氧]]，产物 [[二氧化碳和水]]，场所 [[线粒体]]，[[昼夜都进行]]']],
+        ['蒸腾作用',['主要靠 [[气孔]]，[[降低叶温]]、[[促进水分和无机盐运输]]']]],
+  tips:['本册是否含这章需按孩子课本目录确认（标 [[待核]]）','光合 [[储能量]]，呼吸 [[放能量]]'],
+  cite:'待核：请对照课本第五单元后续章节确认是否在本册',go:''}
+]},
+chn:{t:'语文 · 七上',s:'统编版（2024）· 6 个单元',tag:'',u:[
+ {no:'1',id:'mn_chn1',name:'第一单元 四季美景',line:'春 · 济南的冬天 · 古代诗歌四首',tag:'写景',c:'#b7791f',
+  secs:[['课文与写法',['朱自清 [[《春》]]：[[比喻]]、[[排比]]，多感官描写','老舍 [[《济南的冬天》]]：[[温晴]] 的特点，[[对比]] 突出','刘湛秋 [[《雨的四季》]]：四季雨的不同情态']],
+        ['古诗文',['[[《观沧海》]] 曹操、[[《闻王昌龄左迁龙标遥有此寄》]] 李白','[[《次北固山下》]] 王湾、[[《天净沙·秋思》]] 马致远']],
+        ['字词与常识',['易错字：[[酝酿]]、[[卖弄]]、[[嘹亮]]、[[抖擞]]','比喻三要素：[[本体、喻体、比喻词]]']]],
+  tips:['《天净沙·秋思》是 [[元曲]]，不是宋词','古诗默写别写错字：[[潮平两岸阔]]、[[海日生残夜]]'],
+  cite:'课本第一单元（篇目已核对目录；字词表待核）',go:''},
+ {no:'2',id:'mn_chn2',name:'第二单元 至爱亲情',line:'秋天的怀念 · 散步 · 世说新语',tag:'亲情',c:'#9b2c2c',
+  secs:[['课文与写法',['史铁生 [[《秋天的怀念》]]：[[细节描写]] 写母爱','莫怀戚 [[《散步》]]：[[以小见大]]，[[对称句]]','《世说新语》两则：[[《咏雪》]]、[[《陈太丘与友期行》]]']],
+        ['文言积累',['[[俄而]] 不久、[[欣然]] 高兴的样子、[[委而去之]] 舍弃','[[尊君]]、[[家君]] 的敬称与谦称']],
+        ['名著与积累',['《朝花夕拾》：[[鲁迅]] 回忆性散文集，含 [[《从百草园到三味书屋》]]']]],
+  tips:['《世说新语》是 [[笔记小说]]，作者 [[刘义庆]]','“尊君”指 [[对方父亲]]，“家君”指 [[自己父亲]]'],
+  cite:'课本第二单元（篇目已核对目录）',go:''},
+ {no:'3',id:'mn_chn3',name:'第三单元 学习生活',line:'从百草园到三味书屋 · 论语十二章',tag:'成长',c:'#2b6cb0',
+  secs:[['课文与写法',['鲁迅 [[《从百草园到三味书屋》]]：[[对比]] 写百草园与三味书屋','[[《论语》十二章]]：[[语录体]]，孔子及其弟子言行']],
+        ['文言重点',['[[学而时习之]]、[[温故而知新]]、[[三人行必有我师]]','[[知之者不如好之者]]，好之者不如乐之者','通假与活用：[[说]] 通“悦”、[[乐]] 意动']],
+        ['字词',['易错字：[[菜畦]]、[[皂荚树]]、[[宿儒]]、[[人声鼎沸]]']]],
+  tips:['《论语》是 [[记录孔子言行]] 的书，不是孔子亲笔','“[[乐]]”在这里是 [[以…为乐]]'],
+  cite:'课本第三单元（篇目已核对目录；默写句待按课本核）',go:'chn3|base'},
+ {no:'4',id:'mn_chn4',name:'第四单元 人生感悟',line:'纪念白求恩 · 回忆我的母亲 · 梅岭三章 · 诫子书',tag:'品格',c:'#6b46c1',
+  secs:[['课文与写法',['毛泽东 [[《纪念白求恩》]]：[[夹叙夹议]]，[[对比]]','朱德 [[《回忆我的母亲》]]：[[以事写人]]','陈毅 [[《梅岭三章》]]（带 * 自读）：[[绝句]] 三首，[[革命乐观主义]]','诸葛亮 [[《诫子书》]]：[[静以修身，俭以养德]]']],
+        ['文言重点',['[[夫君子之行]]、[[非淡泊无以明志]]、[[非宁静无以致远]]','[[淫慢则不能励精]]、[[险躁则不能治性]]']],
+        ['字词',['易错字：[[殉职]]、[[拈轻怕重]]、[[麻木不仁]]、[[见异思迁]]']]],
+  tips:['《诫子书》是 [[家书/书信体]] 议论性文言','“[[险躁]]”的“险”是 [[轻薄]] 的意思，不是危险'],
+  cite:'课本第四单元（13 纪念白求恩、14 回忆我的母亲、15* 梅岭三章、16 诫子书；篇目已核对）',go:''},
+ {no:'5',id:'mn_chn5',name:'第五单元 人与动物（活动·探究）',line:'猫 · 我的白鸽 · 狼',tag:'待核',c:'#2c7a7b',
+  secs:[['课文与写法',['郑振铎 [[《猫》]]：三次养猫，[[对比]] 与 [[自责]]','[[《狼》]] 蒲松龄（《聊斋志异》）：[[寓意]] 讽刺','活动·探究单元：[[观察—记录—写作]]']],
+        ['文言重点（《狼》）',['[[缀行甚远]]、[[眈眈相向]]、[[意暇甚]]、[[禽兽之变诈几何哉]]']]],
+  tips:['本单元篇目以孩子课本为准（标 [[待核]]）','《狼》的“[[止增笑耳]]”是 [[讽刺]] 收束'],
+  cite:'待核：第五单元为活动·探究单元，篇目请对照课本目录',go:''},
+ {no:'6',id:'mn_chn6',name:'第六单元 想象之翼',line:'皇帝的新装 · 天上的街市 · 寓言四则',tag:'待核',c:'#276749',
+  secs:[['课文与写法',['安徒生 [[《皇帝的新装》]]：[[夸张]] 与 [[讽刺]]','郭沫若 [[《天上的街市》]]：[[联想与想象]]','寓言四则：[[《赫耳墨斯和雕像者》]]、[[《蚊子和狮子》]] 等']],
+        ['名著',['《西游记》：[[吴承恩]]，[[孙悟空]] 形象、[[取经]] 情节主线']]],
+  tips:['童话与寓言区别：寓言 [[短小含讽喻]]，童话 [[情节完整]]','名著题要记 [[人物+情节+性格]] 三件套'],
+  cite:'待核：第六单元篇目与名著要求请对照课本',go:''}
+]}
 };
+
 
 /* ============ 绑定 ============ */
 function bindUnits(){
@@ -2720,7 +2902,39 @@ function bindChk(){
 }
 function bindMM(){
   document.querySelectorAll('[data-mm]').forEach(function(e){
-    e.onclick=function(){S.mmSub=e.dataset.mm;render();window.scrollTo(0,0)}
+    e.onclick=function(){
+      S.mmSub=e.dataset.mm;S.mnOpen={};
+      var d=MIND[S.mmSub];if(d&&d.u.length)S.mnOpen[d.u[0].id]=1;
+      render();window.scrollTo(0,0)
+    }
+  });
+  document.querySelectorAll('[data-mtgl]').forEach(function(e){
+    e.onclick=function(){
+      var k=e.dataset.mtgl;
+      if(k==='all'){
+        var d=MIND[S.mmSub];S.mnOpen={};
+        if(d)d.u.forEach(function(u){S.mnOpen[u.id]=1});
+      }else if(k==='none'){
+        S.mnOpen={};
+      }else if(k==='self'){
+        S.mnSelf=S.mnSelf?0:1;
+      }
+      render();
+      if(k==='self'&&S.mnSelf)toast('关键词已隐藏，想不起来就点一下空白处');
+    }
+  });
+  document.querySelectorAll('[data-mh]').forEach(function(e){
+    e.onclick=function(){
+      var id=e.dataset.mh;
+      if(S.mnOpen[id])delete S.mnOpen[id];else S.mnOpen[id]=1;
+      render();
+    }
+  });
+  document.querySelectorAll('[data-go]').forEach(function(e){
+    e.onclick=function(){
+      var p=e.dataset.go.split('|');
+      openQuiz(p[0],p[1]||'base');
+    }
   });
 }
 
