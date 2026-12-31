@@ -1995,7 +1995,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.12';
+var QB_VER='2026-12-31.13';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2477,7 +2477,7 @@ function viewSubject(){
   var zjs=UNITS.filter(function(u){return u.s===s.id&&u.zj});
   var tss=UNITS.filter(function(u){return u.s===s.id&&u.ts});
   if(zjs.length||tss.length){
-    h+='<div class="sb-sec"><b>检测与挑战</b><span>选做</span></div><div class="chk3">';
+    h+='<div class="sb-sec"><b>检测与挑战</b><span>3 项</span></div><div class="chk3">';
     zjs.forEach(function(u){
       var isDiag=(u.t||'').indexOf('诊断')>=0,n=qsOf(u.id,'adv').length;
       h+='<div class="ck" data-zj="'+u.id+'">'+(isDiag?'<span class="cb">建议先做</span>':'')
@@ -2495,7 +2495,7 @@ function viewSubject(){
   /* 名著专项 ·《西游记》（8 关 40 题，语文专属） */
   var mzs=UNITS.filter(function(u){return u.s===s.id&&u.mz});
   if(mzs.length){
-    h+='<div class="sb-sec"><b>名著专项 ·《西游记》</b><span>选做 · '+mzs.length+' 关 · '+(mzs.length*5)+' 题</span></div><div class="chk3">';
+    h+='<div class="sb-sec"><b>名著专项 ·《西游记》</b><span>'+mzs.length+' 关 · '+(mzs.length*5)+' 题</span></div><div class="chk3">';
     mzs.forEach(function(u){
       var n=qsOf(u.id,'adv').length;
       h+='<div class="ck" data-xz="'+u.id+'"><div class="ci" style="background:#8a4b2a">著</div>'
@@ -2507,7 +2507,7 @@ function viewSubject(){
   /* 专项 · 新题型（5 题 1 关） */
   var xzs=UNITS.filter(function(u){return u.s===s.id&&u.xz&&!u.mz});
   if(xzs.length){
-    h+='<div class="sb-sec"><b>专项 · 新题型</b><span>选做 · 各 1 关</span></div><div class="chk3">';
+    h+='<div class="sb-sec"><b>专项 · 新题型</b><span>各 1 关</span></div><div class="chk3">';
     xzs.forEach(function(u){
       var n=qsOf(u.id,'adv').length;
       h+='<div class="ck" data-xz="'+u.id+'"><div class="ci" style="background:#0f766e">专</div>'
