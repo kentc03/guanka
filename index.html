@@ -1995,7 +1995,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.13';
+var QB_VER='2026-12-31.14';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2317,26 +2317,56 @@ function resumeInfo(){
   var u=unitOf(uid);if(!u||!qsOf(uid,mode).length)return null;
   return {uid:uid,mode:mode,u:u,qi:best.p.qi||0,n:qsOf(uid,mode).length}
 }
-/* 推荐一关：先做还没拿过星的科，按 地理→生物→历史→语文→英语 */
+/* 关卡位置文案：数字章 → 第N章；生物那种 4-1 → 第4单元第1章 */
+function unitWhere(u){
+  var n=u.num||'';
+  if(n.indexOf('-')>0){var a=n.split('-');return '第'+a[0]+'单元第'+a[1]+'章'}
+  return '第'+n+'章'
+}
+/* 最近在做的科（按最后一次作答时间） */
+function lastSubId(){
+  var best=null;
+  Object.keys(ST.prog||{}).forEach(function(k){
+    if(k==='wrong')return;
+    var p=ST.prog[k];if(!p||!p.ans||!p.ans.length)return;
+    if(best&&(p.ts||0)<=best.ts)return;
+    var i=k.lastIndexOf('-'),u=unitOf(k.slice(0,i));
+    if(u)best={ts:p.ts||0,sid:u.s}
+  });
+  return best?best.sid:null
+}
+/* 推荐一关：顺着最近在做的科往下推，科内挑第一个还没拿星的关；该科全拿星才换科 */
 function recInfo(){
-  var order=['geo','bio','his','chn','eng'],pick=null;
+  var order=['geo','bio','his','chn','eng'],pick=null,ls=lastSubId();
+  if(ls){var i=order.indexOf(ls);if(i>0){order.splice(i,1);order.unshift(ls)}}
   order.forEach(function(sid){
     if(pick)return;
-    var list=UNITS.filter(function(u){return u.s===sid&&u.ready&&!u.zj&&!u.ts&&!u.xz});
+    var list=UNITS.filter(function(u){return u.s===sid&&u.ready&&!u.zj&&!u.ts&&!u.xz&&!u.cu});
     if(!list.length)return;
-    var fresh=list.filter(function(u){return !starOf(u.id,'base')})[0];
-    pick={uid:(fresh||list[0]).id,mode:'base',u:fresh||list[0]}
+    list.forEach(function(u){
+      if(pick)return;
+      if(starOf(u.id,'base')+starOf(u.id,'adv')>0)return;
+      var p=ST.prog[u.id+'-base']||{},n=qsOf(u.id,'base').length;
+      pick={uid:u.id,mode:'base',u:u,qi:p.qi||0,n:n,done:(p.ans||[]).length}
+    });
   });
   return pick
+}
+/* 首页该做什么：没做完的关优先"接着做"，否则按完成度推荐下一关 */
+function nextInfo(){
+  var r=resumeInfo();
+  if(r){
+    var p=ST.prog[r.uid+'-'+r.mode]||{},done=(p.ans||[]).length;
+    if(done>0&&done<r.n){r.cont=1;r.done=done;return r}
+  }
+  return recInfo()
 }
 /* 首页主按钮动作：优先继续没做完的关，否则进推荐关 */
 function goFirst(){
   if(Date.now()-(goFirst._t||0)<400)return;
   goFirst._t=Date.now();
-  var r=resumeInfo();
-  if(r){openQuiz(r.uid,r.mode);return}
-  var rec=recInfo();
-  if(rec)openQuiz(rec.uid,rec.mode);
+  var n=nextInfo();
+  if(n)openQuiz(n.uid,n.mode);
   else toast('题库还没就绪')
 }
 /* 统一入口：从首页直接进做题页，不绕科目页 */
@@ -2363,7 +2393,7 @@ function subBadge(sid){
 function viewHome(){
   var now=new Date(),days=daysLeft(),x=todayX();
   var wn=wrongListSorted().length;
-  var res=resumeInfo(),rec=recInfo();
+  var res=resumeInfo(),rec=nextInfo();
   var wk=['周一','周二','周三','周四','周五','周六','周日'][now.getDay()===0?6:now.getDay()-1];
   var shortQ=QUOTES.filter(function(o){return (o.t||'').length<=20});
   var pool=shortQ.length?shortQ:QUOTES;
@@ -2382,7 +2412,7 @@ function viewHome(){
    +'<span class="hm-chip'+(c2?' on':'')+'">'+(c2?'✓':'②')+' 复习错题</span>'
    +'<span class="hm-chip'+(c3?' on':'')+'">'+(c3?'✓':'③')+' 挑战 1 关</span></div>'
    +'<button class="hm-main" id="hmGo"><span>'+(res?'继续上次 · 第 '+(res.qi+1)+' 题':'开始今日第一关')+'</span><i>→</i></button>'
-   +'<div class="hm-rec"><span>⏱ 约 2 分钟 · 推荐：'+(rec?(subOf(rec.u.s).n+' · 第'+(rec.u.num||'')+'章'):'先选一科')+'</span></div>'
+   +'<div class="hm-rec"><span>⏱ 约 2 分钟 · '+(rec?(rec.cont?'接着上次：':'推荐：')+subOf(rec.u.s).n+' · '+unitWhere(rec.u)+(rec.cont?' '+(rec.done||0)+'/'+rec.n:''):'先选一科')+'</span></div>'
    +'<div class="hm-qcard"><div class="qc1"><svg viewBox="0 0 24 24"><path d="M3.2 5.6c0-.8.7-1.4 1.5-1.4H11v14.6H4.9c-.5 0-1 .3-1.2.8l-.5-.7V5.6Z" fill="#FFE0A3" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><path d="M20.8 5.6c0-.8-.7-1.4-1.5-1.4H13v14.6h6.1c.5 0 1 .3 1.2.8l.5-.7V5.6Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
    +'<span>'+(q?q.s:'')+' · 今日一句</span></div></div>'
    +'</div>';
