@@ -461,8 +461,8 @@ var UNITS=[
  {id:'chn2',s:'chn',t:'第二单元 至爱亲情',d:'秋天的怀念 · 散步 · 世说新语',num:'2'},
  {id:'chn3',s:'chn',t:'第三单元 学习生活',d:'百草园到三味书屋 · 论语十二章',num:'3',ready:1},
  {id:'chn4',s:'chn',t:'第四单元 人生感悟',d:'纪念白求恩 · 诫子书',num:'4'},
- {id:'chn5',s:'chn',t:'第五单元 人与动物（活动·探究）',d:'猫 · 我的白鸽 · 狼',num:'5'},
- {id:'chn6',s:'chn',t:'第六单元 想象之翼',d:'西游记 · 皇帝的新装 · 寓言四则',num:'6'},
+ {id:'chn5',s:'chn',t:'第五单元 人与动物（活动·探究）',d:'猫 · 我的白鸽 · 大雁归来 · 狼',num:'5'},
+ {id:'chn6',s:'chn',t:'第六单元 想象之翼',d:'小圣施威降大圣 · 皇帝的新装 · 女娲造人 · 寓言四则',num:'6'},
 
  {id:'eng1',s:'eng',t:'Unit 1 Here and Now',d:'现在进行时',num:'1'},
  {id:'eng2',s:'eng',t:'Unit 2 Rain or Shine',d:'天气 · 现在进行时（二）',num:'2'},
@@ -1587,8 +1587,43 @@ var TRAP={
  e3a3:{q:'这题要你选的是什么？',o:['现在完成时：曾经去过某地','一般过去时：上个月去了长城','将来计划去长城'],a:0,
    why:'审题提醒：ever 和 twice 是现在完成时的信号，问的是“经历”。'}
 };
+/* ============ 第 0 波：诊断卷（每科 8 题，覆盖全本各章） ============ */
+Q.zjdiag_geo={adv:[{"id": "dgeo1", "s": "我国领土的最东端位于", "o": ["漠河以北的黑龙江主航道中心线", "黑龙江与乌苏里江主航道汇合处", "新疆帕米尔高原的雪山之巅", "海南岛最南端的曾母暗沙"], "a": 1, "k": 2, "src": "综合·跨章", "e": "最东端在黑龙江与乌苏里江主航道中心线汇合处（约东经 135 度），是最早看到日出的地方；最北端在漠河以北主航道中心线。"}, {"id": "dgeo2", "s": "我国人口分布的地理界线是", "o": ["秦岭—淮河一线", "大兴安岭—太行山一线", "昆仑山—祁连山一线", "黑河—腾冲一线"], "a": 3, "k": 2, "src": "综合·跨章", "e": "黑河—腾冲一线以东南人口稠密、以西北人口稀疏；秦岭—淮河是南北方与一月零度等温线的界线。"}, {"id": "dgeo3", "s": "我国地势第二、三级阶梯的分界线是", "o": ["大兴安岭—太行山—巫山—雪峰山", "昆仑山—祁连山—横断山", "天山—阴山—燕山山脉", "秦岭—淮河一线南北"], "a": 0, "k": 2, "src": "综合·跨章", "e": "第一、二级阶梯分界是昆仑山—祁连山—横断山；第二、三级阶梯分界是大兴安岭—太行山—巫山—雪峰山，即“大太巫雪”。"}, {"id": "dgeo4", "s": "我国冬季气温分布的主要特点是", "o": ["南北普遍温暖，温差很小", "东西温差大，沿海比内陆冷", "南北温差大，越往北气温越低", "全国气温一致，无明显差异"], "a": 2, "k": 2, "src": "综合·跨章", "e": "冬季太阳直射南半球，北方白昼短、受冬季风影响强，南北温差大；夏季则全国普遍高温，南北温差小。"}, {"id": "dgeo5", "s": "长江被称为“黄金水道”，主要原因是", "o": ["年径流量最大，水能资源最丰富", "干支流通航里程长，航运价值高", "含沙量最大，冲积平原广阔", "结冰期最长，冰上运输便利"], "a": 1, "k": 3, "src": "综合·跨章", "e": "长江水量大、无结冰期、干支流通航里程长，航运价值居全国首位；水能丰富是“水能宝库”的说法，不是“黄金水道”的根据。"}, {"id": "dgeo6", "s": "我国水资源空间分布的特点是", "o": ["北多南少，西多东少", "全国均匀分布，差异很小", "山区多平原少，沿海少内陆多", "南多北少，东多西少"], "a": 3, "k": 2, "src": "综合·跨章", "e": "受夏季风影响，水资源从东南沿海向西北内陆递减，形成南多北少、东多西少，因此有南水北调。"}, {"id": "dgeo7", "s": "我国四大工业基地中，以重工业为主的是", "o": ["辽中南工业基地", "珠江三角洲工业基地", "长江三角洲工业基地", "京津唐综合性基地"], "a": 0, "k": 3, "src": "综合·跨章", "e": "辽中南以钢铁、机械、石化等重工业为主；珠三角、长三角以轻工业和出口加工为主；京津唐是综合性工业基地。"}, {"id": "dgeo8", "s": "我国华北地区春季常出现的气象灾害是", "o": ["台风和特大暴雨", "寒潮和霜冻为主", "干旱和沙尘暴", "洪涝和泥石流"], "a": 2, "k": 2, "src": "综合·跨章", "e": "华北春季气温回升快、降水少、多大风，易发生春旱和沙尘暴；台风影响东南沿海，洪涝集中在夏季。"}]};
+UNITS.push({id:'zjdiag_geo',s:'geo',t:'诊断卷 · 全本 8 题',d:'第一—五章各 1–2 题',num:'诊',ready:1,zj:1});
+Q.zjdiag_bio={adv:[{"id": "dbio1", "s": "生态系统中，分解者的主要作用是", "o": ["制造有机物并储存能量", "把有机物分解成无机物", "直接吸收太阳能转化为化学能", "把无机物合成为有机物"], "a": 1, "k": 2, "src": "综合·跨章", "e": "分解者（细菌、真菌）把动植物遗体中的有机物分解为无机物，归还土壤供生产者利用；制造有机物的是生产者。"}, {"id": "dbio2", "s": "生态系统中能量流动的特点是", "o": ["循环流动，逐级递增", "双向流动，总量保持不变", "随机流动，没有规律可循", "单向流动，逐级递减"], "a": 3, "k": 2, "src": "综合·跨章", "e": "能量沿食物链单向流动、逐级递减，传递效率约 10%—20%；物质可以循环，能量不能循环，这是两者的关键区别。", "w": "把“物质循环”套到“能量流动”上，是最典型的错因。"}, {"id": "dbio3", "s": "生态系统的自我调节能力有一定限度，这说明", "o": ["生态系统的稳定性需要人类保护", "人类活动对生态系统没有影响", "生态系统可以无限自我修复", "生物种类越少，系统越稳定"], "a": 0, "k": 3, "src": "综合·跨章", "e": "调节能力有限，超过限度就失去平衡；生物种类越多、营养结构越复杂，调节能力越强，所以保护生物多样性很重要。"}, {"id": "dbio4", "s": "种子萌发时，最先突破种皮的结构是", "o": ["胚芽", "胚轴", "胚根", "子叶"], "a": 2, "k": 2, "src": "综合·跨章", "e": "萌发时胚根先突破种皮发育成根，再是胚轴伸长、胚芽发育成茎和叶；“先长根后长芽”是种子萌发的顺序。"}, {"id": "dbio5", "s": "植物进行光合作用的场所是", "o": ["线粒体", "叶绿体", "液泡", "细胞核"], "a": 1, "k": 1, "src": "综合·跨章", "e": "叶绿体含叶绿素，把光能转变成化学能储存在有机物中；线粒体是呼吸作用的场所，两者常被对调。"}, {"id": "dbio6", "s": "植物呼吸作用释放的能量主要来自", "o": ["水分的吸收与运输", "无机盐的吸收", "光照的直接转化", "有机物的分解"], "a": 3, "k": 3, "src": "综合·跨章", "e": "呼吸作用在线粒体中分解有机物（主要是有机物中的化学能），释放能量供生命活动；光合作用才是储存能量。"}, {"id": "dbio7", "s": "移栽植物时剪去部分枝叶，主要是为了", "o": ["降低蒸腾作用，减少水分散失", "减少光合作用，降低养分消耗", "促进呼吸作用，加快生长速度", "减小体积，便于运输搬运"], "a": 0, "k": 2, "src": "综合·跨章", "e": "移栽时根系受损、吸水能力下降，剪去部分枝叶可降低蒸腾作用，减少水分散失，提高成活率。"}, {"id": "dbio8", "s": "绿色开花植物形成果实和种子，必须经过的过程是", "o": ["开花和凋谢", "发芽和生根", "传粉和受精", "光合和呼吸"], "a": 2, "k": 1, "src": "综合·跨章", "e": "花开放后要经过传粉（花粉落到柱头）和受精（精子与卵细胞结合），子房才能发育成果实、胚珠发育成种子。"}]};
+UNITS.push({id:'zjdiag_bio',s:'bio',t:'诊断卷 · 全本 8 题',d:'第四单元 · 第五单元两章各 1–2 题',num:'诊',ready:1,zj:1});
+Q.zjdiag_his={adv:[{"id": "dhis1", "s": "中国近代史的开端是", "o": ["1856 年第二次鸦片战争", "1840 年鸦片战争", "1894 年甲午中日战争", "1911 年辛亥革命"], "a": 1, "k": 1, "src": "综合·跨章", "e": "1840 年鸦片战争使中国开始沦为半殖民地半封建社会，是中国近代史的开端；1911 年辛亥革命是近代民主革命的高潮。"}, {"id": "dhis2", "s": "《马关条约》中割让给日本的是", "o": ["香港岛及九龙司地方一区", "广州湾和胶州湾租借地", "辽东半岛和山东半岛全境", "台湾全岛及所有附属岛屿、澎湖列岛"], "a": 3, "k": 2, "src": "综合·跨章", "e": "1895 年《马关条约》割台湾全岛及所有附属岛屿、澎湖列岛，赔款两亿两，开放沙市、重庆、苏州、杭州为商埠。"}, {"id": "dhis3", "s": "洋务运动的口号是", "o": ["自强、求富", "民主、科学", "扶清灭洋", "变法维新"], "a": 0, "k": 1, "src": "综合·跨章", "e": "洋务派前期以“自强”为口号办军事工业，后期以“求富”为口号办民用工业；“民主与科学”是新文化运动的口号。"}, {"id": "dhis4", "s": "戊戌变法的主要领导人是", "o": ["孙中山、黄兴", "陈独秀、李大钊", "康有为、梁启超", "曾国藩、李鸿章"], "a": 2, "k": 2, "src": "综合·跨章", "e": "戊戌变法由康有为、梁启超等维新派推动，1898 年百日维新失败；孙中山领导辛亥革命，陈独秀、李大钊领导新文化运动。"}, {"id": "dhis5", "s": "辛亥革命的历史功绩是", "o": ["完成了反帝反封建的任务", "推翻清朝统治，结束君主专制制度", "建立了社会主义制度", "实现了国家的完全独立"], "a": 1, "k": 3, "src": "综合·跨章", "e": "辛亥革命推翻清王朝、结束两千多年的君主专制制度，但未改变半殖民地半封建社会的性质，反帝反封建任务并未完成。"}, {"id": "dhis6", "s": "新文化运动的两大口号是", "o": ["自强与求富", "变法与维新", "三民主义与共和", "民主与科学"], "a": 3, "k": 2, "src": "综合·跨章", "e": "新文化运动以《新青年》为主要阵地，高举“民主”与“科学”两面大旗，反对旧道德旧文化。"}, {"id": "dhis7", "s": "中国共产党成立（中共一大召开）是在", "o": ["1921 年", "1919 年", "1924 年", "1927 年"], "a": 0, "k": 2, "src": "综合·跨章", "e": "1921 年 7 月中共一大在上海召开，标志中国共产党诞生；1919 年是五四运动，1927 年是南昌起义。"}, {"id": "dhis8", "s": "中国全民族抗战开始的标志是", "o": ["1931 年九一八事变", "1936 年西安事变", "1937 年七七事变", "1938 年台儿庄战役"], "a": 2, "k": 2, "src": "综合·跨章", "e": "1931 年九一八事变是局部抗战的开始；1937 年七七事变后全民族抗战开始；台儿庄战役是抗战中的一次大捷。"}]};
+UNITS.push({id:'zjdiag_his',s:'his',t:'诊断卷 · 全本 8 题',d:'第一—八单元各 1 题',num:'诊',ready:1,zj:1});
+Q.zjdiag_chn={adv:[{"id": "dchn1", "s": "《散步》的作者是", "o": ["史铁生", "莫怀戚", "朱自清", "老舍"], "a": 1, "k": 1, "src": "综合·跨章", "e": "《散步》是莫怀戚的散文，写一家三代散步时的分歧与体谅，表现亲情与责任；《秋天的怀念》是史铁生。"}, {"id": "dchn2", "s": "《陈太丘与友期行》出自", "o": ["《论语》", "《搜神记》", "《阅微草堂笔记》", "《世说新语》"], "a": 3, "k": 2, "src": "综合·跨章", "e": "《陈太丘与友期行》选自南朝宋刘义庆的《世说新语》，属“方正”篇，写元方驳斥友人无信无礼。"}, {"id": "dchn3", "s": "“温故而知新”出自", "o": ["《论语》十二章", "《诫子书》", "《世说新语》", "《吕氏春秋》"], "a": 0, "k": 1, "src": "综合·跨章", "e": "“温故而知新，可以为师矣”出自《论语》十二章，讲复习旧知识能有新体会；《诫子书》是诸葛亮写给儿子的家书。"}, {"id": "dchn4", "s": "《纪念白求恩》的作者是", "o": ["鲁迅", "朱自清", "毛泽东", "老舍"], "a": 2, "k": 1, "src": "综合·跨章", "e": "《纪念白求恩》是毛泽东写的纪念文章，赞扬白求恩的国际主义精神和毫不利己专门利人的品格。"}, {"id": "dchn5", "s": "《猫》的作者是", "o": ["老舍", "郑振铎", "鲁迅", "沈从文"], "a": 1, "k": 1, "src": "综合·跨章", "e": "《猫》是郑振铎的散文，写三次养猫的经历，表达对弱者的同情与自省；老舍写的是《猫》同名不同篇需按教材版本区分。", "w": "同名篇目要认作者：本册《猫》是郑振铎，不是老舍。"}, {"id": "dchn6", "s": "《皇帝的新装》的作者是", "o": ["格林兄弟", "伊索", "普希金", "安徒生"], "a": 3, "k": 1, "src": "综合·跨章", "e": "《皇帝的新装》是丹麦作家安徒生的童话，借骗局讽刺昏庸虚伪；《寓言四则》多取自《伊索寓言》。"}, {"id": "dchn7", "s": "《天净沙·秋思》中“天净沙”是", "o": ["曲牌名", "诗歌题目", "作者的号", "词牌名"], "a": 0, "k": 2, "src": "综合·跨章", "e": "“天净沙”是曲牌名，“秋思”才是题目；元曲的牌名规定格律，题目点明内容，二者不能混。"}, {"id": "dchn8", "s": "《朝花夕拾》是鲁迅的一部", "o": ["短篇小说集", "杂文集", "回忆性散文集", "诗歌集"], "a": 2, "k": 2, "src": "综合·跨章", "e": "《朝花夕拾》是鲁迅的回忆性散文集，含《从百草园到三味书屋》《阿长与山海经》等十篇；《呐喊》《彷徨》才是小说集。"}]};
+UNITS.push({id:'zjdiag_chn',s:'chn',t:'诊断卷 · 全本 8 题',d:'第一—六单元 + 名著各 1 题',num:'诊',ready:1,zj:1});
+Q.zjdiag_eng={adv:[{"id": "deng1", "s": "—What are you doing now? —I ___ a book.", "o": ["read", "am reading", "reads", "readed"], "a": 1, "k": 1, "src": "综合·跨章", "e": "问句是现在进行时，答句用 be＋-ing；主语 I 用 am reading。"}, {"id": "deng2", "s": "It ___ hard now, so we stay at home.", "o": ["rains", "rained", "rain", "is raining"], "a": 3, "k": 2, "src": "综合·跨章", "e": "now 是现在进行时的标志，主语 it 用 is raining；rains 是一般现在时，表示经常性动作。"}, {"id": "deng3", "s": "—What did you do last Sunday? —I ___ to the museum.", "o": ["went", "go", "goes", "going"], "a": 0, "k": 1, "src": "综合·跨章", "e": "last Sunday 是过去时间标志，答句用一般过去时 went；问句的 did 已经提示了时态。"}, {"id": "deng4", "s": "Once upon a time, there ___ a king.", "o": ["is", "are", "was", "were"], "a": 2, "k": 2, "src": "综合·跨章", "e": "讲故事常用一般过去时，a king 是单数，用 was；were 用于复数主语，is/are 是现在时。"}, {"id": "deng5", "s": "I have ___ to tell you.", "o": ["important something", "something important", "anything important", "important anything"], "a": 1, "k": 3, "src": "综合·跨章", "e": "不定代词 something、anything 被形容词修饰时形容词后置：something important；肯定句用 something 不用 anything。"}, {"id": "deng6", "s": "—Could you help me? —___.", "o": ["Yes, I could not", "No, I can help", "You're welcome to", "Sure, I'd love to"], "a": 3, "k": 1, "src": "综合·跨章", "e": "Could you…? 是礼貌请求，肯定回答用 Sure / Of course / I'd love to；不能用 could 直接作答，也不用 You're welcome（那是回应感谢）。"}, {"id": "deng7", "s": "You mustn't swim in the river. It's dangerous. 句中 mustn't 表示", "o": ["禁止，不允许", "不必，没有必要", "应该，建议", "可能，推测"], "a": 0, "k": 2, "src": "综合·跨章", "e": "mustn't 表示“禁止、不允许”；“不必”是 needn't / don't have to，两者含义差别很大。"}, {"id": "deng8", "s": "The word “brave” means", "o": ["安静的", "聪明的", "勇敢的", "耐心的"], "a": 2, "k": 1, "src": "综合·跨章", "e": "brave 意为“勇敢的”，如 a brave boy；安静的 quiet、聪明的 clever、耐心的 patient，靠语境记词最稳。"}]};
+UNITS.push({id:'zjdiag_eng',s:'eng',t:'诊断卷 · 全本 8 题',d:'Unit 1–7 各 1 题 + 词汇',num:'诊',ready:1,zj:1});
+
+/* ============ 第 1 波：每科补 1 个单元（基础 5 + 拔高 5） ============ */
+Q.geo1={base:[{"id": "g1b1", "s": "我国领土的最北端位于", "o": ["黑龙江与乌苏里江主航道汇合处", "漠河以北的黑龙江主航道中心线", "新疆帕米尔高原的雪山之巅", "海南岛最南端的曾母暗沙"], "a": 1, "k": 1, "src": "自编·教材改编", "e": "最北端在漠河以北的黑龙江主航道中心线（约北纬 53 度）；最东端才是黑龙江与乌苏里江主航道中心线汇合处，最南端是曾母暗沙，最西端在帕米尔高原。", "w": "四个端点常被张冠李戴：记“北漠河、东乌苏、南曾母、西帕米尔”，每处的参照物不同，别只记省名。"}, {"id": "g1b2", "s": "我国陆地领土面积约为", "o": ["360 万平方千米", "560 万平方千米", "1260 万平方千米", "960 万平方千米"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "我国陆地面积约 960 万平方千米，仅次于俄罗斯和加拿大，居世界第三；管辖的海域面积约 300 万平方千米。"}, {"id": "g1b3", "s": "我国省级行政区域单位共有", "o": ["34 个", "23 个", "31 个", "36 个"], "a": 0, "k": 1, "src": "自编·教材改编", "e": "34 个省级行政区域单位＝23 个省、5 个自治区、4 个直辖市、2 个特别行政区。23 个省只是其中一类，不是总数。"}, {"id": "g1b4", "s": "我国人口分布的地理分界线是", "o": ["秦岭—淮河一线", "黑河—腾冲一线", "大兴安岭—太行山一线", "昆仑山—祁连山一线"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "黑河（黑龙江）—腾冲（云南）一线以东南人口稠密，以西北人口稀疏。秦岭—淮河是南北方分界线，不是人口界线。"}, {"id": "g1b5", "s": "我国民族分布的特点是", "o": ["各民族均匀分布在全国各地", "少数民族只分布在西南地区", "汉族只分布在东部平原地区", "大杂居、小聚居、交错杂居"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "汉族遍布全国，少数民族主要分布在西南、西北和东北；分布格局是“大杂居、小聚居、交错杂居”，不是均匀分布。", "w": "“均匀分布”是最常见的错项：我国人口和民族分布都不均匀，说“均匀”一定错。"}],adv:[{"id": "g1a1", "s": "我国南北跨纬度广，带来的直接影响是", "o": ["东西时间差异大，东部先看到日出", "沿海降水多，内陆降水少", "山地垂直差异显著，形成立体气候", "南北热量差异明显，利于农业多种经营"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "南北跨近 50 个纬度，南北热量差异大，使我国能种植从热带到温带的多类作物；东西时间差异是跨经度造成的，降水差异是海陆位置造成的。"}, {"id": "g1a2", "s": "乌苏里江已是旭日东升，帕米尔高原还是繁星满天，原因是", "o": ["南北跨纬度大，产生热量差异", "东西跨经度大，产生时间差异", "地势西高东低，产生气温差异", "海陆位置不同，产生降水差异"], "a": 1, "k": 3, "src": "自编·教材改编", "e": "我国东西跨经度约 62 度，时差 4 个多小时，东边先见日出。这是地球自转造成的经度时差，与热量、地势无关。"}, {"id": "g1a3", "s": "下列国家中与我国隔海相望的是", "o": ["蒙古", "哈萨克斯坦", "马来西亚", "尼泊尔"], "a": 2, "k": 2, "src": "自编·教材改编", "e": "与我国隔海相望的有韩国、日本、菲律宾、马来西亚、文莱、印度尼西亚等；蒙古、哈萨克斯坦、尼泊尔都是陆上邻国，没有海界。"}, {"id": "g1a4", "s": "下列省级行政区与其行政中心对应正确的是", "o": ["河南—太原", "贵州—昆明", "江西—南京", "安徽—合肥"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "安徽的行政中心是合肥；河南是郑州不是太原，贵州是贵阳不是昆明，江西是南昌不是南京。这类题靠“省名—简称—中心”三连记。"}, {"id": "g1a5", "s": "我国当前人口政策的取向是", "o": ["严格控制人口增长，降低出生率", "优化生育政策，促进长期均衡发展", "鼓励人口向东部大城市集中", "取消户籍管理，人口自由迁移"], "a": 1, "k": 3, "src": "自编·教材改编", "e": "面对人口老龄化与出生率下降，现行政策是优化生育（三孩及配套支持），促进人口长期均衡发展，不再是单纯控制数量。"}]};
+Q.bio3={base:[{"id": "b3b1", "s": "种子萌发所需的外界条件不包括", "o": ["适宜的温度", "充足的光照", "一定的水分", "充足的空气"], "a": 1, "k": 1, "src": "自编·教材改编", "e": "种子萌发需要适宜的温度、一定的水分和充足的空气，光照不是必需条件——所以埋在土里的种子也能发芽。", "w": "很多同学把“植物生长需要光”套到“种子萌发”上，这是最常见的一处混淆。"}, {"id": "b3b2", "s": "根尖结构中，细胞分裂最旺盛的部位是", "o": ["根冠", "伸长区", "成熟区", "分生区"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "分生区细胞小、核大、分裂旺盛，是根长长的“生力军”；根冠起保护作用，伸长区靠细胞伸长，成熟区负责吸收。"}, {"id": "b3b3", "s": "根尖吸收水分和无机盐的主要部位是", "o": ["成熟区（根毛区）", "根冠（保护作用）", "分生区（分裂作用）", "伸长区（伸长作用）"], "a": 0, "k": 2, "src": "自编·教材改编", "e": "成熟区生有大量根毛，吸收面积大，是吸收水分和无机盐的主要部位；分生区管“分裂增多”，伸长区管“伸长变长”。"}, {"id": "b3b4", "s": "绿色开花植物受精后，胚珠发育成", "o": ["果实", "种子", "果皮", "胚乳"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "子房发育成果实，子房壁发育成果皮，胚珠发育成种子，受精卵发育成胚。“子房→果实、胚珠→种子”要成对记。"}, {"id": "b3b5", "s": "玉米的花粉主要依靠什么传播", "o": ["昆虫", "流水", "鸟类", "风力"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "玉米、小麦等是风媒花，花粉轻而多，靠风传播；桃花、油菜花等是虫媒花，靠昆虫传粉，花冠鲜艳、有香气和花蜜。"}],adv:[{"id": "b3a1", "s": "菜豆种子萌发时，为胚提供营养的结构是", "o": ["胚乳", "胚轴", "种皮", "子叶"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "菜豆是双子叶植物，种子无胚乳，营养储存在两片子叶里；玉米是单子叶植物，营养储存在胚乳里。判断先看“有无胚乳”。"}, {"id": "b3a2", "s": "探究“种子萌发需要水分”时，正确的实验设计是", "o": ["温度和水分都不同，便于比较", "其余条件相同，只有水分不同", "一组有光一组无光，看是否萌发", "把种子煮熟后再加水，观察变化"], "a": 1, "k": 3, "src": "自编·教材改编", "e": "对照实验必须只改变一个变量：探究水分就只让水分不同，温度、空气、光照都要相同。变量多于一个，结论就说不清是谁起的作用。"}, {"id": "b3a3", "s": "玉米果穗上常出现缺粒，主要原因是", "o": ["水分过多，导致根系腐烂", "光照过强，灼伤花蕊", "传粉不足，可人工辅助授粉", "土壤缺氮，植株过于矮小"], "a": 2, "k": 2, "src": "自编·教材改编", "e": "缺粒、瘪粒多因开花时阴雨或风力不足导致传粉不足，补救办法是人工辅助授粉；这是“开花—传粉—受精—结果”链条断在传粉环节。"}, {"id": "b3a4", "s": "根尖四区与其功能，对应正确的是", "o": ["根冠——细胞不断分裂", "分生区——细胞迅速伸长", "伸长区——保护根尖顶端", "成熟区——吸收水分和无机盐"], "a": 3, "k": 3, "src": "自编·教材改编", "e": "正确对应是：根冠保护、分生区分裂、伸长区伸长、成熟区吸收。把“分裂”和“伸长”记混，就会出现“分生区伸长”这种错配。"}, {"id": "b3a5", "s": "100 粒种子有 85 粒萌发，这批种子的发芽率是", "o": ["15%", "85%", "75%", "95%"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "发芽率＝萌发种子数÷供试种子数×100%＝85÷100＝85%。发芽率反映种子活力，与“没发芽的原因”是两件事。"}]};
+Q.his1={base:[{"id": "h1b1", "s": "1839 年领导虎门销烟的是", "o": ["关天培", "林则徐", "邓世昌", "李鸿章"], "a": 1, "k": 1, "src": "自编·教材改编", "e": "1839 年 6 月，林则徐在广东虎门海滩当众销毁鸦片，这是中国人民禁烟斗争的重大胜利；关天培在鸦片战争中牺牲于虎门炮台，邓世昌牺牲于黄海海战。"}, {"id": "h1b2", "s": "《南京条约》中被割让给英国的是", "o": ["九龙司地方一区", "台湾岛", "澎湖列岛", "香港岛"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "1842 年《南京条约》割香港岛；九龙司是 1860 年《北京条约》割的；台湾岛及澎湖列岛是 1895 年《马关条约》割给日本的。", "w": "三个条约的“割地”最容易串：南京条约=香港岛，北京条约=九龙司，马关条约=台湾及澎湖。"}, {"id": "h1b3", "s": "火烧圆明园的侵略者是", "o": ["英法联军", "八国联军", "日本军队", "俄国军队"], "a": 0, "k": 1, "src": "自编·教材改编", "e": "1860 年第二次鸦片战争中，英法联军攻入北京，抢掠并烧毁圆明园；八国联军侵华发生在 1900 年，两者不在同一场战争。"}, {"id": "h1b4", "s": "第二次鸦片战争前后，侵占中国领土最多的国家是", "o": ["英国", "俄国", "法国", "美国"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "俄国通过《瑷珲条约》等一系列不平等条约，共割占中国东北和西北 150 多万平方千米领土，是侵占最多的国家。"}, {"id": "h1b5", "s": "太平天国运动定都天京是在", "o": ["1851 年", "1856 年", "1864 年", "1853 年"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "1851 年金田起义（开始），1853 年攻占南京并改名天京定为都城（建政），1864 年天京陷落（失败）。三个年份对应三个阶段。"}],adv:[{"id": "h1a1", "s": "英国发动鸦片战争的根本原因是", "o": ["林则徐虎门销烟，损害英商利益", "清政府拒绝与其建立外交关系", "中国军队在珠江口首先开火", "打开中国市场，倾销商品"], "a": 3, "k": 3, "src": "自编·教材改编", "e": "根本原因是英国完成工业革命后需要市场和原料，禁烟只是借口（直接原因）。分清“根本原因”和“导火线”，是这类题的关键。"}, {"id": "h1a2", "s": "《南京条约》中破坏中国关税自主权的条款是", "o": ["开放广州等五处通商口岸", "英商货物税款由双方商定", "割香港岛给英国长期居住", "赔款两千一百万银元整"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "“协定关税”使中国不能自行决定关税税率，关税自主权被破坏；五口通商破坏的是贸易主权，割地破坏的是领土主权。"}, {"id": "h1a3", "s": "第二次鸦片战争被视为鸦片战争的继续，主要因为", "o": ["交战双方完全相同，都是中英两国", "战后签订的条约内容完全一致", "目的相同，都为打开中国市场", "两次战争发生在同一片海域"], "a": 2, "k": 3, "src": "自编·教材改编", "e": "“继续”指侵略目的和性质相同：都是为打开中国市场、扩大侵略权益；但侵略国扩大到英法联军，条约内容也不同（《天津条约》《北京条约》）。"}, {"id": "h1a4", "s": "太平天国颁布的《天朝田亩制度》反映的是", "o": ["资产阶级发展工商业的要求", "地主阶级维护土地私有的主张", "洋务派学习西方技术的主张", "农民要求平分土地的愿望"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "《天朝田亩制度》主张按人口平均分配土地，是农民阶级要求废除封建土地所有制的强烈愿望，但带有空想色彩，未能实施。"}, {"id": "h1a5", "s": "《北京条约》的签订使中国", "o": ["开始沦为半殖民地半封建社会", "半殖民地化程度进一步加深", "完全沦为半殖民地半封建社会", "摆脱了列强的侵略与控制"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "四个阶段的“程度”要连着记：鸦片战争后“开始沦为”，第二次鸦片战争后“进一步加深”，甲午战争后“大大加深”，八国联军侵华后“完全沦为”。"}]};
+Q.chn1={base:[{"id": "c1b1", "s": "《春》的作者是", "o": ["老舍", "朱自清", "刘湛秋", "冰心"], "a": 1, "k": 1, "src": "自编·教材改编", "e": "《春》是朱自清的写景散文，以“盼春—绘春—赞春”结构；《济南的冬天》是老舍，《雨的四季》是刘湛秋。"}, {"id": "c1b2", "s": "《济南的冬天》中概括济南冬天特点的词语是", "o": ["寒冷", "干燥", "多风", "温晴"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "老舍用“温晴”总写济南冬天的特点，再分写山、水，突出“温情”之感；全文的“响晴”“温晴”是理解情感基调的钥匙。"}, {"id": "c1b3", "s": "《雨的四季》的作者是", "o": ["刘湛秋", "朱自清", "老舍", "史铁生"], "a": 0, "k": 1, "src": "自编·教材改编", "e": "《雨的四季》是刘湛秋的散文，按春夏秋冬写雨的不同情致；史铁生写的是《秋天的怀念》。"}, {"id": "c1b4", "s": "《天净沙·秋思》的作者是", "o": ["王湾", "马致远", "曹操", "李白"], "a": 1, "k": 1, "src": "自编·教材改编", "e": "四首古代诗歌的作者要一一对应：《观沧海》曹操、《闻王昌龄左迁龙标遥有此寄》李白、《次北固山下》王湾、《天净沙·秋思》马致远。"}, {"id": "c1b5", "s": "“酝酿”一词中“酿”的读音是", "o": ["liàng", "niáng", "ràng", "niàng"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "“酝酿”读 yùn niàng，本指造酒，课文中形容各种气息在空气里像发酵似的越来越浓。读音类题要连词带义一起记。"}],adv:[{"id": "c1a1", "s": "《春》中“像牛毛，像花针，像细丝”运用的修辞是", "o": ["拟人和夸张", "对偶和反复", "设问和借代", "比喻和排比"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "三个“像……”构成排比，同时把春雨比作牛毛、花针、细丝，是比喻；写出春雨细密、闪亮、绵长的特点。"}, {"id": "c1a2", "s": "“小桥流水人家”在《天净沙·秋思》中的作用是", "o": ["描绘江南春天的明丽风光", "以乐景衬哀情，更显漂泊之悲", "表现作者对隐居生活的向往", "说明旅途中的生活十分富足"], "a": 1, "k": 3, "src": "自编·教材改编", "e": "温馨的“小桥流水人家”与“枯藤老树昏鸦”形成反差，用他人的温暖反衬游子的孤独漂泊，是典型的反衬（以乐景写哀）。"}, {"id": "c1a3", "s": "“海日生残夜，江春入旧年”蕴含的哲理是", "o": ["时光流逝，人生易老", "海上的日出比陆上更壮观", "新事物孕育于旧事物之中", "旅途遥远，归期难以确定"], "a": 2, "k": 3, "src": "自编·教材改编", "e": "残夜未尽而海日已生，旧年未过而江春已到，写出时序交替、新事物孕育于旧事物之中的哲理，也是这两句被称道的原因。"}, {"id": "c1a4", "s": "《观沧海》中“日月之行，若出其中”运用的手法是", "o": ["实写眼前所见的海上景色", "对比，突出诗人的渺小", "设问，引起读者思考", "想象（虚写），表现大海的壮阔"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "日月星辰仿佛从海中升起，是诗人由眼前实景生发的想象（虚写），以想象的壮阔境界表现博大胸襟。"}, {"id": "c1a5", "s": "下列句子中运用拟人手法的是", "o": ["春天像刚落地的娃娃", "小草偷偷地从土里钻出来", "济南的冬天是没有风声的", "最妙的是下点小雪呀"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "“偷偷地”“钻”把小草写得像人一样有动作和情态，是拟人；“春天像刚落地的娃娃”是比喻（明喻），其余两句是叙述。"}]};
+Q.eng1={base:[{"id": "e1b1", "s": "现在进行时的结构是", "o": ["do/does + 动词原形", "be + 动词-ing", "have + 过去分词", "be + 动词过去式"], "a": 1, "k": 1, "src": "自编·教材改编", "e": "现在进行时＝be 动词（am/is/are）＋现在分词（-ing），表示此刻正在进行。做错多是漏掉 be 或把 -ing 写成原形。"}, {"id": "e1b2", "s": "make 的现在分词是", "o": ["makeing", "makking", "makes", "making"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "以不发音的 e 结尾的动词，去 e 加 -ing：make→making，write→writing，take→taking。"}, {"id": "e1b3", "s": "—What are you doing? —I ___ my homework.", "o": ["am doing", "do", "does", "did"], "a": 0, "k": 1, "src": "自编·教材改编", "e": "问句用现在进行时，答句也必须用 be＋-ing；主语是 I，be 用 am。这类题先看问句时态，再定答句形式。"}, {"id": "e1b4", "s": "下列时间状语常与现在进行时连用的是", "o": ["yesterday morning", "at the moment", "last Sunday", "two days ago"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "现在进行时的标志词有 now、Look!、Listen!、at the moment 等；yesterday、last Sunday、two days ago 都是一般过去时的标志。"}, {"id": "e1b5", "s": "She is dancing. 的否定形式是", "o": ["She doesn't dancing.", "She not is dancing.", "She isn't dance.", "She isn't dancing."], "a": 3, "k": 1, "src": "自编·教材改编", "e": "现在进行时的否定在 be 后加 not：is not＝isn't，后面的动词仍要用 -ing。误用 doesn't 是把一般现在时的否定套进来了。"}],adv:[{"id": "e1a1", "s": "—What is your mother doing? —She ___ in the kitchen.", "o": ["cooks", "cooked", "cook", "is cooking"], "a": 3, "k": 2, "src": "自编·教材改编", "e": "问句是现在进行时（is doing），答句主语 she 用 is＋cooking；cooks 是一般现在时，cooked 是过去时。"}, {"id": "e1a2", "s": "—Are they playing football? —Yes, ___.", "o": ["they do", "they are", "they did", "they is"], "a": 1, "k": 2, "src": "自编·教材改编", "e": "以 be 动词开头的一般疑问句，用 be 动词作答：Are they…? —Yes, they are. / No, they aren't. 不能用 do/did 回答。"}, {"id": "e1a3", "s": "下列动词一般不用现在进行时的是", "o": ["run", "swim", "know", "write"], "a": 2, "k": 3, "src": "自编·教材改编", "e": "know、like、want、understand 等表示状态或心理的动词，一般不用进行时；run、swim、write 都是动作动词，可用于进行时。"}, {"id": "e1a4", "s": "Look! The children ___ happily in the park.", "o": ["play", "played", "will play", "are playing"], "a": 3, "k": 1, "src": "自编·教材改编", "e": "句首 Look! 是现在进行时的标志，主语 children 是复数，用 are playing；若句中有 every day，则要用一般现在时 play。"}, {"id": "e1a5", "s": "The bus is coming. 这句话中现在进行时表示", "o": ["过去经常发生的动作", "按计划即将发生的动作", "现在一直不变的习惯", "将来永远持续的状态"], "a": 1, "k": 3, "src": "自编·教材改编", "e": "come、go、leave、arrive 等动词的进行时可以表示按计划马上就要发生的动作（车要来了），不表示“正在开”。"}]};
+(function(){for(var i=0;i<UNITS.length;i++){if(UNITS[i].id==='geo1'){UNITS[i].ready=1;UNITS[i].t='第一章 从世界看中国';UNITS[i].d='疆域 · 人口 · 民族'}}})();
+(function(){for(var i=0;i<UNITS.length;i++){if(UNITS[i].id==='bio3'){UNITS[i].ready=1;UNITS[i].t='第五单元 第一章 绿色开花植物的生命周期';UNITS[i].d='种子萌发 · 植株生长 · 开花结果'}}})();
+(function(){for(var i=0;i<UNITS.length;i++){if(UNITS[i].id==='his1'){UNITS[i].ready=1;UNITS[i].t='第一单元 中国开始沦为半殖民地半封建社会';UNITS[i].d='鸦片战争 · 第二次鸦片战争 · 太平天国'}}})();
+(function(){for(var i=0;i<UNITS.length;i++){if(UNITS[i].id==='chn1'){UNITS[i].ready=1;UNITS[i].t='第一单元 四季美景';UNITS[i].d='春 · 济南的冬天 · 雨的四季 · 古代诗歌四首'}}})();
+(function(){for(var i=0;i<UNITS.length;i++){if(UNITS[i].id==='eng1'){UNITS[i].ready=1;UNITS[i].t='Unit 1 Here and Now';UNITS[i].d='现在进行时 · 此刻正在发生'}}})();
+
+/* ============ 加练（custom）容器：按反馈生成，不混入单元、不计星级 ============ */
+Q.cust_geo={cust:[]};
+UNITS.push({id:'cust_geo',s:'geo',t:'加练 · 错题变式',d:'按你的反馈生成 · 不计星级',num:'加',ready:1,cu:1});
+Q.cust_bio={cust:[]};
+UNITS.push({id:'cust_bio',s:'bio',t:'加练 · 错题变式',d:'按你的反馈生成 · 不计星级',num:'加',ready:1,cu:1});
+Q.cust_his={cust:[]};
+UNITS.push({id:'cust_his',s:'his',t:'加练 · 错题变式',d:'按你的反馈生成 · 不计星级',num:'加',ready:1,cu:1});
+Q.cust_chn={cust:[]};
+UNITS.push({id:'cust_chn',s:'chn',t:'加练 · 错题变式',d:'按你的反馈生成 · 不计星级',num:'加',ready:1,cu:1});
+Q.cust_eng={cust:[]};
+UNITS.push({id:'cust_eng',s:'eng',t:'加练 · 错题变式',d:'按你的反馈生成 · 不计星级',num:'加',ready:1,cu:1});
 Object.keys(Q).forEach(function(uid){
-  ['base','adv'].forEach(function(m){
+  ['base','adv','cust'].forEach(function(m){
     (Q[uid][m]||[]).forEach(function(q){if(TRAP[q.id])q.trap=TRAP[q.id]})
   })
 });
@@ -1596,7 +1631,7 @@ Object.keys(Q).forEach(function(uid){
 /* 题目 → 单元 反查表 */
 var QMAP={};
 Object.keys(Q).forEach(function(uid){
-  ['base','adv'].forEach(function(m){
+  ['base','adv','cust'].forEach(function(m){
     (Q[uid][m]||[]).forEach(function(q){QMAP[q.id]={u:uid,m:m,q:q}})
   })
 });
@@ -1607,7 +1642,7 @@ Object.keys(Q).forEach(function(uid){
                cause(最近错因), causes(各错因次数), my(上次所选选项文本)} */
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
-var QB_VER='2026-12-31.1';
+var QB_VER='2026-12-31.2';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -1640,7 +1675,7 @@ function load(){
        day:{},stat:{n:0,r:0}}
   }
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
-          day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],
+          day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
           dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
@@ -1678,7 +1713,7 @@ function progClear(k){if(ST.prog[k]){delete ST.prog[k];save()}}
 /* 基础 / 拔高 入口：把这一科所有已填题的关按单元顺序串成一条队，一关一关往下走 */
 function lvQueue(subId,mode){
   return UNITS.filter(function(u){
-    return u.s===subId&&u.ready&&!u.zj&&!u.ts&&qsOf(u.id,mode).length>0
+    return u.s===subId&&u.ready&&!u.zj&&!u.ts&&!u.cu&&qsOf(u.id,mode).length>0
   }).map(function(u){return u.id});
 }
 function queueStart(subId,mode){
@@ -1718,13 +1753,13 @@ function wrongCountOf(subId){
   }return n
 }
 function unitDone(subId){
-  var list=UNITS.filter(function(u){return u.s===subId&&u.ready&&!u.zj&&!u.ts}),a=0;
+  var list=UNITS.filter(function(u){return u.s===subId&&u.ready&&!u.zj&&!u.ts&&!u.cu}),a=0;
   list.forEach(function(u){if(starOf(u.id,'base')>0||starOf(u.id,'adv')>0)a++});return {a:a,b:list.length}
 }
 /* 这一科累计拿到多少星 / 总共能拿多少星（只算已经填了题的关） */
 function subStars(subId){
   var got=0,max=0;
-  UNITS.filter(function(u){return u.s===subId&&u.ready&&!u.ts}).forEach(function(u){
+  UNITS.filter(function(u){return u.s===subId&&u.ready&&!u.ts&&!u.cu}).forEach(function(u){
     ['base','adv'].forEach(function(m){
       var n=qsOf(u.id,m).length;if(!n)return;
       max+=3;got+=(ST.star[u.id+'-'+m]||0);
@@ -1916,7 +1951,7 @@ function viewSubject(){
   var h='<div class="qtop"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span>'
     +'<span class="ct">'+s.n+'</span></div>';
   var _ss=subStars(s.id);
-  h+='<div class="hd" style="padding-top:4px"><h1 style="font-size:22px">'+s.n+'</h1><p>'+s.v+' · 全本 '+UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts}).length+' 个单元 · <b style="color:#9a7326">★ '+_ss.got+'/'+_ss.max+'</b></p></div>';
+  h+='<div class="hd" style="padding-top:4px"><h1 style="font-size:22px">'+s.n+'</h1><p>'+s.v+' · 全本 '+UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts&&!u.cu}).length+' 个单元 · <b style="color:#9a7326">★ '+_ss.got+'/'+_ss.max+'</b></p></div>';
   h+='<div class="card">';
   /* 三个入口：基础 / 拔高 / 综合 */
   ['base','adv'].forEach(function(mode){
@@ -1937,7 +1972,7 @@ function viewSubject(){
   UNITS.filter(function(u){return u.s===s.id&&u.zj}).forEach(function(u){
     var st=starOf(u.id,'adv'),p=ST.prog[u.id+'-adv'];
     var cont=(p&&p.ans&&p.ans.length)?' · <b style="color:#9a7326">继续 '+p.ans.length+'/'+qsOf(u.id,'adv').length+'</b>':'';
-    h+='<div class="zj" data-zj="'+u.id+'"><div class="zi">综</div>'
+    h+='<div class="zj" data-zj="'+u.id+'"><div class="zi">'+(u.t&&u.t.indexOf('诊断')>=0?'诊':'综')+'</div>'
       +'<div class="zt"><b>'+u.t+'</b><span>'+u.d+cont+'</span></div>'
       +'<div class="zs">'+(st?stars(st):'☆☆☆')+'</div></div>';
   });
@@ -1948,10 +1983,16 @@ function viewSubject(){
       +'<div class="tt"><b>'+u.t+'</b><span>'+u.d+cont+' · 先问“这题要你选什么”再给选项</span></div>'
       +'<div class="tr">›</div></div>';
   });
+  UNITS.filter(function(u){return u.s===s.id&&u.cu}).forEach(function(u){
+    var n=qsOf(u.id,'cust').length;
+    h+='<div class="zj"'+(n?'':' style="opacity:.82"')+' data-cu="'+u.id+'"><div class="zi" style="background:#8a6d3b">加</div>'
+      +'<div class="zt"><b>'+u.t+'</b><span>'+(n?('按你的反馈生成 · '+n+' 题 · 不计入星级'):'还没生成：把「复制反馈给豆包」的内容发给豆包，下一版就出在这里')+'</span></div>'
+      +'<div class="zs" style="font-size:12px;color:#8a8a8e">'+(n?'去练 ›':'待生成')+'</div></div>';
+  });
   h+='</div>';
   h+='<div class="sec">按单元单独刷</div>';
   h+='<div class="card">';
-  UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts}).forEach(function(u){
+  UNITS.filter(function(u){return u.s===s.id&&!u.zj&&!u.ts&&!u.cu}).forEach(function(u){
     var b=starOf(u.id,'base'),a=starOf(u.id,'adv');
     var st='';
     if(u.ready){st='基础'+stars(b)+' 拔高'+stars(a)}
@@ -2018,7 +2059,7 @@ function viewQuiz(){
   var perm=optPerm(q);
   var u=(S.mode==='wrong')?null:unitOf(S.unit),s=u?subOf(u.s):null;
   var pct=Math.round(S.qi/list.length*100);
-  var tag=(S.mode==='wrong')?'错题重做':((u&&u.zj)?'整册综合卷':(s.n+' · '+(S.mode==='base'?'基础关':'拔高关')));
+  var tag=(S.mode==='wrong')?'错题重做':((u&&u.zj)?(u.cu?'加练关':(u.t&&u.t.indexOf('诊断')>=0?'诊断卷':'整册综合卷')):(s.n+' · '+(S.mode==='base'?'基础关':(S.mode==='cust'?'加练关':'拔高关'))));
   var h='<div class="qtop"><span class="bk" data-back="1">‹ 退出（存进度）</span>'
     +'<div class="pg2"><i style="width:'+pct+'%"></i></div>'
     +'<span class="ct">'+S.qi+'/'+list.length+'</span></div>';
@@ -2102,6 +2143,8 @@ function bindQuiz(){
         fb+='<div class="causes"><div class="cl">这题错在哪一步？点一个（只用来判断下一步怎么补）</div><div class="chips">'
           +CAUSES.map(function(c){return '<b data-cause="'+c.k+'"'+(w&&w.cause===c.k?' class="on"':'')+'>'+c.t+'</b>'}).join('')
           +'</div></div>';
+        fb+='<div style="margin-top:8px"><b id="needBtn" data-qid="'+q.id+'" style="display:inline-block;padding:7px 12px;background:#fdf6e7;border:1px solid #e6cf95;border-radius:99px;font-size:13px;color:#7a5c1f">'
+          +(w&&w.need?'☑ 已标：这题我还不懂':'☐ 这题我还不懂，想让豆包细讲')+'</b></div>';
       }
       if(cleared)fb+='<div class="why">✓ 连续两次答对，这题已从错题本移除。</div>';
       if(stillLeft)fb+='<div class="why">✓ 答对一次，这题还留在错题本——再答对一次就移除。</div>';
@@ -2188,10 +2231,10 @@ function finish(u,list){
   var total=list.length;
   /* 星级只看对错，不看用时（22.2：秒数不作判定） */
   var st=right===total?3:(total-right<=1?2:(right>=Math.ceil(total/2)?1:0));
-  if(u){var key=u.id+'-'+S.mode;if((ST.star[key]||0)<st)ST.star[key]=st;save()}
+  if(u&&!u.cu){var key=u.id+'-'+S.mode;if((ST.star[key]||0)<st)ST.star[key]=st;save()}
   /* 首页今日任务与成就（第二十八节 28.4）：只在本关真正结算时记一次 */
   ST.ach=ST.ach||{};
-  dayFin(S.mode!=='wrong'&&(S.mode==='adv'||(u&&u.zj)));
+  dayFin(S.mode!=='wrong'&&(S.mode==='adv'||S.mode==='cust'||(u&&u.zj)));
   ST.ach.first=1;
   if(st===3)ST.ach.perfect=1;
   var _wn=wrongListSorted().length;
@@ -2211,7 +2254,7 @@ function finish(u,list){
 
 function viewResult(){
   var r=S.lastRes;
-  var title=(r.mode==='wrong')?'错题重做':(r.u.zj?r.u.t:(r.u.t+' · '+(r.mode==='base'?'基础关':'拔高关')));
+  var title=(r.mode==='wrong')?'错题重做':(r.u.cu?'加练 · 错题变式':(r.u.zj?r.u.t:(r.u.t+' · '+(r.mode==='base'?'基础关':'拔高关'))));
   var h='<div class="res"><div class="st'+(r.st?'':' gray')+'">'+(r.st?stars(r.st):'☆☆☆')+'</div>';
   h+='<h2>'+(r.st===3?'全对，满星':r.st===2?'只差一点':r.st===1?'过半，还要再过一遍':'错得比较多，别急')+'</h2>';
   h+='<p>'+title+'</p>';
@@ -2226,6 +2269,7 @@ function viewResult(){
   }
   if(r.enc)h+='<div class="quote"><b>'+r.enc.word+'</b><span>「'+r.enc.q.t+'」<i>'+r.enc.q.s+'</i></span></div>';
   if(r.q&&r.q.pos<r.q.list.length)h+='<div class="btnrow"><button class="b1" id="nextUnit">继续下一关</button></div>';
+  if(r.wrongN>0)h+='<div class="btnrow"><button class="b2" id="fbGo">反馈本关错题（'+r.wrongN+' 道，写给豆包）</button></div>';
   h+='<div class="btnrow"><button class="b1" id="again">再做一遍</button><button class="b2" id="bw">看错题本</button></div>';
   h+='<div class="btnrow"><button class="b2" id="bs">'+(r.mode==='wrong'?'回错题本':(r.u&&r.u.zj?'回科目页':'回单元列表'))+'</button></div>';
   h+='</div>';
@@ -2247,7 +2291,10 @@ function wrongListSorted(){
     var u=unitOf(info.u);if(!u)return;
     arr.push({k:k,info:info,u:u,w:ST.wrong[k],st:wState(ST.wrong[k])});
   });
-  arr.sort(function(a,b){return a.st.rank-b.st.rank||b.w.n-a.w.n});
+  arr.sort(function(a,b){
+    var na=(a.w&&a.w.need)?1:0,nb=(b.w&&b.w.need)?1:0;
+    return (nb-na)||(a.st.rank-b.st.rank)||(b.w.n-a.w.n)
+  });
   return arr;
 }
 
@@ -2275,6 +2322,7 @@ function viewWrong(){
       var w=o.w,q=o.info.q;
       var myTxt=w.my||'（未记）';
       h+='<div class="wq"><div class="m"><i>'+o.u.t+'</i><span class="kind '+o.st.k+'">'+o.st.t+'</span><i>错 '+w.n+' 次</i>'
+        +(w.need?'<b style="color:#b3261e;font-size:11px;margin-left:2px">· 重点想问</b>':'')
         +(w.cause?'<i>上次错因：'+causeName(w.cause)+'</i>':'')+'</div>';
       h+='<div class="s2">'+q.s+'</div>';
       h+='<div class="row"><span class="lb">你选的</span><span class="va bad">'+myTxt+'</span></div>';
@@ -2312,10 +2360,22 @@ function wishBlock(){
   return h
 }
 function fbStatusLine(){
-  if(!ST.sentAt)return '还没复制过 · 复制后粘给豆包，会按反馈出下一批题';
+  var log=ST.fbLog||[];
+  var hist='';
+  if(log.length){
+    hist='<div style="margin-top:5px;font-size:11px;color:#8a8a8e">最近反馈：'
+      +log.map(function(x){var d3=new Date(x.ts);return (d3.getMonth()+1)+'-'+d3.getDate()+' '+('0'+d3.getHours()).slice(-2)+':'+('0'+d3.getMinutes()).slice(-2)+'（'+(x.n||0)+' 题）'}).join(' · ')
+      +'</div>';
+  }
+  if(!ST.sentAt)return '还没复制过 · 复制后粘给豆包，会按反馈出下一批题'+hist;
   var d=new Date(ST.sentAt);
   var t=(d.getMonth()+1)+'-'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-  return '上次复制：<b>'+t+'</b> · 出题后豆包会放进「加练」里';
+  return '上次复制：<b>'+t+'</b> · 出题后豆包会放进「加练」里'+hist;
+}
+/* 反馈历史：留最近 3 次（时间 + 条数），避免家长重复发同一批 */
+function fbLogAdd(n){
+  ST.fbLog=[{ts:Date.now(),n:n||0}].concat(ST.fbLog||[]).slice(0,3);
+  save()
 }
 /* 反馈体：错题 + 错因 + 我想练 + 难度，全部取自本地，不含姓名/学校 */
 function feedbackPayload(){
@@ -2345,13 +2405,13 @@ function dayLine(){
   return '<div class="note" style="background:#fbfaf6;border-color:#ece7da;color:#6b6456;margin:0 0 12px">今天答错 <b>'+wn+'</b> 题 · 今天做了 <b>'+(t.n||0)+'</b> 题 · 昨天复习 <b>'+(y.rev||0)+'</b> 题</div>'
 }
 /* 错题明细文本（一键复制与需求单共用） */
-function wrongLines(){
+function wrongLines(cap){
   var lines=[];
-  Object.keys(ST.wrong).forEach(function(k){
-    var info=QMAP[k];if(!info)return;
-    var u=unitOf(info.u);if(!u)return;
-    var q=info.q,w=ST.wrong[k];
-    lines.push('【'+subOf(u.s).n+'·'+u.t+'】错'+(w.n||0)+'次'+(w.cause?'·'+causeName(w.cause):''));
+  var arr=wrongListSorted();
+  if(cap&&arr.length>cap)arr=arr.slice(0,cap);
+  arr.forEach(function(o){
+    var k=o.k,info=o.info,u=o.u,q=info.q,w=o.w;
+    lines.push('【'+subOf(u.s).n+'·'+u.t+'】'+(w.need?'【重点想问】':'')+'错'+(w.n||0)+'次'+(w.cause?'·'+causeName(w.cause):''));
     lines.push(q.s.replace(/<[^>]+>/g,''));
     lines.push('我的答案：'+(w.my||'（未记）'));
     lines.push('正确答案：'+q.o[q.a]);
@@ -2373,9 +2433,11 @@ function wishDossier(){
   arr.forEach(function(o){subs[subOf(o.u.s).n]=1});
   var subj=Object.keys(subs).join('、')||'未指定';
   var d=new Date(),ds=(d.getMonth()+1)+'-'+d.getDate();
+  var nNeed=arr.filter(function(o){return o.w&&o.w.need}).length;
   var lines=['【闯关需求单】','想练：'+(wishText()||'（未写，麻烦按错题判断）'),'错题涉及：'+subj,
-    '错因：'+causeSummary(),'日期：'+ds,'错题：'+arr.length+' 道（明细见下）',''];
-  return lines.concat(wrongLines()).join('\n')
+    '难度感受：'+(ST.diff||'（未选）'),'重点想问：'+nNeed+' 道（已置顶，先讲这几道）',
+    '错因：'+causeSummary(),'日期：'+ds,'错题：'+arr.length+' 道（下面只列最近 8 道，全量用「一键复制全部错题」）',''];
+  return lines.concat(wrongLines(8)).join('\n')
 }
 function bindWish(){
   var inp=document.getElementById('wishIn');
@@ -2426,7 +2488,7 @@ function fbViaForm(){
   var w=null;
   try{w=window.open(FB_FORM,'_blank')}catch(e){}
   var after=function(okCopy){
-    ST.sentAt=Date.now();save();
+    ST.sentAt=Date.now();fbLogAdd((ST.wrong&&Object.keys(ST.wrong).length)||0);save();
     var st=document.getElementById('fbSt');if(st)st.innerHTML=fbStatusLine();
     toast(okCopy?'已复制 · 粘到表单里点提交':'表单已打开，手动复制一下再粘');
   };
@@ -2440,7 +2502,7 @@ function sendFeedback(){
   if(!FB_URL){   /* 没后端也没表单：本地复制，不空等 8 秒 */
     var p0=feedbackPayload();
     if(!p0.wrong.length&&!p0.wish){toast('还没写想练什么，也没错题');return}
-    ST.sentAt=Date.now();save();
+    ST.sentAt=Date.now();fbLogAdd(p0.wrong.length);save();
     var st0=document.getElementById('fbSt');if(st0)st0.innerHTML=fbStatusLine();
     copyDossier('已复制 · 粘给豆包就行');
     return;
@@ -2451,7 +2513,7 @@ function sendFeedback(){
     if(btn){btn.disabled=false;btn.textContent='提交反馈给豆包'}
     var st=document.getElementById('fbSt');
     if(okFlag){
-      ST.sentAt=Date.now();save();
+      ST.sentAt=Date.now();fbLogAdd((ST.wrong&&Object.keys(ST.wrong).length)||0);save();
       if(st)st.innerHTML=fbStatusLine();
       toast(msg||'已提交，出题后会出现新题');
     }else{
@@ -2634,7 +2696,7 @@ eng:{t:'英语 · 七上',s:'鲁教版（五四制）2024 版 · 7 个 Unit',u:[
  {no:'U2',id:'mn_eng2',name:'Rain or Shine',line:'天气 · 现在进行时（二）',tag:'天气',c:'#2b6cb0',
   secs:[['核心句型',['—[[What’s the weather like?]] —It’s sunny.','—[[How’s it going?]] —Pretty good. / Not bad.','It [[is raining]] hard outside.']],
         ['核心语法',['问天气两种：[[What’s the weather like?]] = [[How’s the weather?]]','天气词：sunny / cloudy / windy / rainy / snowy，由名词 + [[-y]] 变来','电话用语：[[This is … speaking.]] / [[Who’s that?]]']]],
-  tips:['weather 是 [[不可数名词]]：a weather × → [[the weather]] √','rain 可作名词也可作动词：It’s raining. = It’s rainy.','How’s it going? 问的是 [[近况]]，不是天气'],
+  tips:['weather 是 [[不可数名词]]：a weather × → [[the weather]] √','rain 可作名词也可作动词：It’s raining now.（正在下）／ It’s rainy today.（天气多雨），两者[[不等号]]','How’s it going? 问的是 [[近况]]，不是天气'],
   cite:'课本 Unit 2 语法聚焦（页码待核）',go:''},
  {no:'U3',id:'mn_eng3',name:'A Day to Remember',line:'一般过去时（一）· 讲过去的一天',tag:'一般过去时',c:'#b7791f',
   secs:[['核心句型',['—[[Did you go]] to the farm? —Yes, I did. / No, I didn’t.','We [[went]] to a farm and [[took]] many photos.','I [[didn’t see]] him yesterday.']],
@@ -2649,12 +2711,12 @@ eng:{t:'英语 · 七上',s:'鲁教版（五四制）2024 版 · 7 个 Unit',u:[
  {no:'U5',id:'mn_eng5',name:'Happy Holiday',line:'不定代词 · 假期经历',tag:'不定代词',c:'#6b46c1',
   secs:[['核心句型',['Did you do [[anything special]]?','I went [[somewhere interesting]].','There’s [[nothing wrong]] with it.']],
         ['核心语法',['不定代词：some- / any- / no- / every- + [[thing / one / body]]','形容词修饰不定代词要 [[后置]]：something interesting','肯定句多用 [[some-]]，否定句和疑问句多用 [[any-]]']]],
-  tips:['语序错：interesting anything × → [[anything interesting]] √','everyone 作主语，谓语用 [[单数]]：Everyone [[is]] here.','something 不能直接加 [[of]] 修饰'],
+  tips:['语序错：interesting anything × → [[anything interesting]] √','everyone 作主语，谓语用 [[单数]]：Everyone [[is]] here.','本单元不考 something of… 结构（如 something of a hero），别拿它当反例'],
   cite:'课本 Unit 5 语法聚焦（页码待核）',go:''},
  {no:'U6',id:'mn_eng6',name:'Home Sweet Home',line:'can / could 表请求与许可',tag:'can/could',c:'#2c7a7b',
   secs:[['核心句型',['[[Could you please]] clean your room? —Sure. / Sorry, I can’t.','[[Can I]] use your phone? —Of course.','You [[can’t]] smoke here.']],
         ['核心语法',['can / could 后一律接 [[动词原形]]','[[could]] 比 can [[更委婉]]，不表示过去','请求句型：[[Could you please + 原形?]]，答语 Sure / Of course / Sorry, I can’t']]],
-  tips:['could 后加 to：could to help × → [[could help]] √','答语用 Yes, I could × → [[Sure / Of course]] √','can’t 表 [[不允许]]，不是“不能做到”'],
+  tips:['could 后加 to：could to help × → [[could help]] √','答语用 Yes, I could × → [[Sure / Of course]] √','You can’t smoke here. 的 can’t 表 [[不允许/禁止]]；can’t 也可表 [[不能、不会]]（I can’t swim.）'],
   cite:'课本 Unit 6 语法聚焦（页码待核）',go:''},
  {no:'U7',id:'mn_eng7',name:'Avoid Danger, Keep Safe',line:'安全与建议 · 祈使句',tag:'祈使句/建议',c:'#276749',
   secs:[['核心句型',['[[Don’t run]] in the hallway.','You [[should wear]] a helmet.','[[Let’s]] cross the road carefully.']],
@@ -2664,14 +2726,14 @@ eng:{t:'英语 · 七上',s:'鲁教版（五四制）2024 版 · 7 个 Unit',u:[
  {no:'语',id:'mn_engG',name:'语法主线',line:'时态 · 情态动词 · 不定代词',tag:'总览',c:'#4a5568',
   secs:[['一条线看下来',['[[现在进行时]]（U1–U2）：be + doing，正在发生','[[一般过去时]]（U3–U4）：did / was / were，已经发生','[[不定代词]]（U5）：something / anything / nothing + 形容词后置','[[can / could]]（U6）：请求与许可，后接原形','[[祈使句与 should]]（U7）：提醒与建议']],
         ['时态判断三步',['先看 [[时间标志词]]（now / yesterday / last week）','再看 [[动词形式]] 是否与时间匹配','最后检查 [[be 动词或助动词]] 有没有丢']]],
-  tips:['同一句里 [[时态要一致]]，别一半现在一半过去','否定和疑问都靠 [[助动词]]，实义动词回到原形'],
+  tips:['同一个谓语不能一半现在一半过去；按 [[时间状语]] 定时态（复合句里两个分句可以各用各的时态）','实义动词的否定和疑问靠 [[助动词]]（do / did），实义动词回到原形；[[be 动词]] 直接在 be 上变（He isn’t… / Is he…?）'],
   cite:'按 Unit 1–7 语法聚焦归纳（综合，逐条可在对应 Unit 复核）',go:''},
  {no:'词',id:'mn_engW',name:'词汇主线',line:'语境猜词 · 词族 · 高频搭配',tag:'词汇',c:'#805ad5',
   secs:[['语境猜词',['看 [[前后句]] 和 [[转折词]]（but / however）判断褒贬','看词性与 [[构词]]：-ful / -less / -ist / un-','猜不出就 [[跳过]]，先抓主干']],
         ['-sist 词族（拔高）',['[[assist]] 帮助 / [[insist]] 坚持 / [[persist]] 持续 / [[resist]] 抵抗 / [[consist]] 组成']],
         ['高频搭配',['[[take photos]] 拍照、[[have a good time]] 玩得开心','[[go on a trip]] 去旅行、[[look after]] 照顾']]],
   tips:['别把 [[形近词]] 当同义词：insist ≠ assist','词汇题先判断 [[词性]] 再选，不要凭感觉'],
-  cite:'课本各 Unit 词汇表 + 附录（逐词待核）',go:'eng8|base'}
+  cite:'课本各 Unit 词汇表 + 附录（逐词待核）',go:'eng8|adv'}
 ]},
 geo:{t:'地理 · 七上',s:'鲁教版（五四制）2024 版 · 5 章（中国地理）',u:[
  {no:'1',id:'mn_geo1',name:'第一章 从世界看中国',line:'疆域 · 人口 · 民族',tag:'位置与人口',c:'#2f7a58',
@@ -2704,7 +2766,7 @@ geo:{t:'地理 · 七上',s:'鲁教版（五四制）2024 版 · 5 章（中国�
   tips:['章名与节名按教材：第二节是 [[环境保护与发展]]（旧稿写的“可持续发展”已改）','我国自然灾害特点是 [[种类多、分布广、发生频繁]]'],
   cite:'课本第五章（第一节 自然灾害与防灾减灾、第二节 环境保护与发展；节名已按 2024 目录核对）',go:''}
 ]},
-his:{t:'历史 · 八上',s:'统编版（五四学制）中国历史第三册 · 8 单元',u:[
+his:{t:'历史 · 中国历史第三册',s:'统编版（五四学制）· 初二上（七年上）· 8 单元',u:[
  {no:'1',id:'mn_his1',name:'第一单元 中国开始沦为半殖民地半封建社会',line:'鸦片战争 · 第二次鸦片战争 · 太平天国',tag:'1840–1864',c:'#9b2c2c',
   secs:[['鸦片战争',['[[1840—1842]]，[[林则徐虎门销烟]]（1839）为直接起因','[[《南京条约》]]（1842）：割 [[香港岛]]、赔款 [[2100 万银元]]、五口通商、[[协定关税]]','影响：中国 [[开始沦为]] 半殖民地半封建社会']],
         ['第二次鸦片战争',['[[1856—1860]]，[[英法联军]] 火烧 [[圆明园]]','[[《天津条约》《北京条约》]]：增开商埠、割 [[九龙司]]','影响：半殖民地化程度 [[进一步加深]]']],
@@ -2713,7 +2775,7 @@ his:{t:'历史 · 八上',s:'统编版（五四学制）中国历史第三册 ·
   cite:'课本第一单元（第 1 课 鸦片战争、第 2 课 第二次鸦片战争、第 3 课 太平天国运动）',go:''},
  {no:'2',id:'mn_his2',name:'第二单元 近代化的早期探索与民族危机的加剧',line:'洋务运动 · 甲午 · 戊戌 · 辛丑',tag:'1860s–1901',c:'#b7791f',
   secs:[['洋务运动',['19 世纪 [[60—90 年代]]，“[[自强]]”“[[求富]]”','代表：[[曾国藩、李鸿章、左宗棠、张之洞]]','性质：[[地主阶级]] 的自救运动，[[没有使中国富强]]']],
-        ['甲午中日战争',['[[1894—1895]]，[[黄海海战]]（邓世昌）','[[《马关条约》]]：割 [[台湾全岛及所有附属岛屿、澎湖列岛]]、赔 [[2 亿两]]、开 [[沙市、重庆、苏州、杭州]]','影响：[[大大加深]] 半殖民地化程度']],
+        ['甲午中日战争',['[[1894—1895]]，[[黄海海战]]（邓世昌）','[[《马关条约》]]：割 [[台湾全岛及所有附属岛屿、澎湖列岛]] 与 [[辽东半岛]]（后三国干涉还辽）、赔 [[2 亿两]]、开 [[沙市、重庆、苏州、杭州]]','影响：[[大大加深]] 半殖民地化程度']],
         ['戊戌变法',['[[1898]]，[[康有为、梁启超]] 变法，[[百日维新]]','结果：[[戊戌六君子]] 被杀，变法失败','作用：[[思想启蒙]]']],
         ['八国联军侵华',['[[1900—1901]]，[[《辛丑条约》]]：赔 [[4.5 亿两]]、[[划定使馆界]]、禁止中国人民反帝','影响：中国 [[完全沦为]] 半殖民地半封建社会']]],
   tips:['《马关条约》赔款 [[2 亿两]]，《辛丑条约》[[4.5 亿两]]，别混','洋务运动学的是 [[技术]]，戊戌变法动的是 [[制度]]'],
@@ -2783,13 +2845,14 @@ chn:{t:'语文 · 七上',s:'统编版（2024）· 6 个单元',tag:'',u:[
   cite:'课本第一单元（篇目已核对目录；字词表待核）',go:''},
  {no:'2',id:'mn_chn2',name:'第二单元 至爱亲情',line:'秋天的怀念 · 散步 · 世说新语',tag:'亲情',c:'#9b2c2c',
   secs:[['课文与写法',['史铁生 [[《秋天的怀念》]]：[[细节描写]] 写母爱','莫怀戚 [[《散步》]]：[[以小见大]]，[[对称句]]','《世说新语》两则：[[《咏雪》]]、[[《陈太丘与友期行》]]']],
-        ['文言积累',['[[俄而]] 不久、[[欣然]] 高兴的样子、[[委而去之]] 舍弃','[[尊君]]、[[家君]] 的敬称与谦称']],
-        ['名著与积累',['《朝花夕拾》：[[鲁迅]] 回忆性散文集，含 [[《从百草园到三味书屋》]]']]],
+        ['文言积累',['[[俄而]] 不久、[[欣然]] 高兴的样子、[[相委而去]]（委：舍弃）','[[尊君]]、[[家君]] 的敬称与谦称']],
+        ['名句积累',['[[撒盐空中差可拟]]、[[未若柳絮因风起]] 两句比喻的差别']]],
   tips:['《世说新语》是 [[笔记小说]]，作者 [[刘义庆]]','“尊君”指 [[对方父亲]]，“家君”指 [[自己父亲]]'],
   cite:'课本第二单元（篇目已核对目录）',go:''},
  {no:'3',id:'mn_chn3',name:'第三单元 学习生活',line:'从百草园到三味书屋 · 论语十二章',tag:'成长',c:'#2b6cb0',
   secs:[['课文与写法',['鲁迅 [[《从百草园到三味书屋》]]：[[对比]] 写百草园与三味书屋','[[《论语》十二章]]：[[语录体]]，孔子及其弟子言行']],
         ['文言重点',['[[学而时习之]]、[[温故而知新]]、[[三人行必有我师]]','[[知之者不如好之者]]，好之者不如乐之者','通假与活用：[[说]] 通“悦”、[[乐]] 意动']],
+        ['名著导读（本单元整本书阅读）',['[[《朝花夕拾》]]：[[鲁迅]] 回忆性散文集，共 10 篇','含 [[《从百草园到三味书屋》]]、[[《阿长与〈山海经〉》]]、[[《藤野先生》]] 等']],
         ['字词',['易错字：[[菜畦]]、[[皂荚树]]、[[宿儒]]、[[人声鼎沸]]']]],
   tips:['《论语》是 [[记录孔子言行]] 的书，不是孔子亲笔','“[[乐]]”在这里是 [[以…为乐]]'],
   cite:'课本第三单元（篇目已核对目录；默写句待按课本核）',go:'chn3|base'},
@@ -2799,16 +2862,16 @@ chn:{t:'语文 · 七上',s:'统编版（2024）· 6 个单元',tag:'',u:[
         ['字词',['易错字：[[殉职]]、[[拈轻怕重]]、[[麻木不仁]]、[[见异思迁]]']]],
   tips:['《诫子书》是 [[家书/书信体]] 议论性文言','“[[险躁]]”的“险”是 [[轻薄]] 的意思，不是危险'],
   cite:'课本第四单元（13 纪念白求恩、14 回忆我的母亲、15* 梅岭三章、16 诫子书；篇目已核对）',go:''},
- {no:'5',id:'mn_chn5',name:'第五单元 人与动物（活动·探究）',line:'猫 · 我的白鸽 · 狼',tag:'待核',c:'#2c7a7b',
-  secs:[['课文与写法',['郑振铎 [[《猫》]]：三次养猫，[[对比]] 与 [[自责]]','[[《狼》]] 蒲松龄（《聊斋志异》）：[[寓意]] 讽刺','活动·探究单元：[[观察—记录—写作]]']],
+ {no:'5',id:'mn_chn5',name:'第五单元 人与动物（活动·探究）',line:'猫 · 我的白鸽 · 大雁归来 · 狼',tag:'人与动物',c:'#2c7a7b',
+  secs:[['课文与写法',['郑振铎 [[《猫》]]（17 课）：三次养猫，[[对比]] 与 [[自责]]','陈忠实 [[《我的白鸽》]]（18 课）：[[细节描写]] 写人与动物的信赖','利奥波德 [[《大雁归来》]]（19 课）：[[科学观察]] 与 [[生态伦理]]','蒲松龄 [[《狼》]]（20 课，《聊斋志异》）：[[寓意]] 讽刺','活动·探究单元：[[观察—记录—写作]]']],
         ['文言重点（《狼》）',['[[缀行甚远]]、[[眈眈相向]]、[[意暇甚]]、[[禽兽之变诈几何哉]]']]],
-  tips:['本单元篇目以孩子课本为准（标 [[待核]]）','《狼》的“[[止增笑耳]]”是 [[讽刺]] 收束'],
-  cite:'待核：第五单元为活动·探究单元，篇目请对照课本目录',go:''},
- {no:'6',id:'mn_chn6',name:'第六单元 想象之翼',line:'皇帝的新装 · 天上的街市 · 寓言四则',tag:'待核',c:'#276749',
-  secs:[['课文与写法',['安徒生 [[《皇帝的新装》]]：[[夸张]] 与 [[讽刺]]','郭沫若 [[《天上的街市》]]：[[联想与想象]]','寓言四则：[[《赫耳墨斯和雕像者》]]、[[《蚊子和狮子》]] 等']],
+  tips:['本单元篇目按 2024 统编七上目录：17 猫、18 我的白鸽、19 大雁归来、20 狼','《狼》的“[[止增笑耳]]”是 [[讽刺]] 收束'],
+  cite:'2024 统编版七上第五单元（活动·探究）：17 猫／郑振铎、18 我的白鸽／陈忠实、19 大雁归来／利奥波德、20 狼／蒲松龄',go:''},
+ {no:'6',id:'mn_chn6',name:'第六单元 想象之翼',line:'小圣施威降大圣 · 皇帝的新装 · 女娲造人 · 寓言四则',tag:'想象',c:'#276749',
+  secs:[['课文与写法',['吴承恩 [[《小圣施威降大圣》]]（21 课）：[[神话]] 想象、[[孙悟空]] 形象','安徒生 [[《皇帝的新装》]]（22 课）：[[夸张]] 与 [[讽刺]]','袁珂 [[《女娲造人》]]（23 课，自读）：[[神话]] 的 [[想象]] 与人文色彩','寓言四则（24 课）：[[《赫耳墨斯和雕像者》]]、[[《蚊子和狮子》]] 等']],
         ['名著',['《西游记》：[[吴承恩]]，[[孙悟空]] 形象、[[取经]] 情节主线']]],
   tips:['童话与寓言区别：寓言 [[短小含讽喻]]，童话 [[情节完整]]','名著题要记 [[人物+情节+性格]] 三件套'],
-  cite:'待核：第六单元篇目与名著要求请对照课本',go:''}
+  cite:'2024 统编版七上第六单元：21 小圣施威降大圣／吴承恩、22 皇帝的新装／安徒生、23* 女娲造人／袁珂、24 寓言四则（《天上的街市》不在新版本单元）',go:''}
 ]}
 };
 
@@ -2948,6 +3011,26 @@ document.addEventListener('visibilitychange',function(){
 document.addEventListener('click',function(ev){
   var t=ev.target;
   if(t.id==='nextUnit'){queueNext()}
+  if(t.id==='needBtn'){
+    var _q=t.dataset.qid,_w=ST.wrong[_q];
+    if(!_w){toast('先答错一次才会进错题本');return}
+    _w.need=_w.need?0:1;save();
+    t.textContent=_w.need?'☑ 已标：这题我还不懂':'☐ 这题我还不懂，想让豆包细讲';
+    toast(_w.need?'已标记，反馈时置顶':'已取消标记');
+  }
+  if(t.id==='fbGo'){
+    S.view='wrong';render();window.scrollTo(0,0);
+    setTimeout(function(){
+      var i2=document.getElementById('wishIn');
+      if(i2){try{i2.scrollIntoView({block:'center'})}catch(e){};i2.focus()}
+      toast('在这写一句想问的，点「复制反馈给豆包」');
+    },90);
+  }
+  if(t.closest&&t.closest('[data-cu]')){
+    var _cu=t.closest('[data-cu]').dataset.cu;
+    if(!qsOf(_cu,'cust').length){toast('还没生成：把反馈发给豆包，下一版就出在这里');return}
+    openQuiz(_cu,'cust');
+  }
   if(t.id==='again'){progClear(progKey());S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)}
   if(t.id==='bw'){S.view='wrong';render();window.scrollTo(0,0)}
   if(t.id==='bs'){
