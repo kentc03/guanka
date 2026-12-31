@@ -317,7 +317,7 @@ html.wm #tab{padding-right:126px;padding-left:28px}
 .toast.on{opacity:1}
 
 /* ===== 首页（第二十八节改版 / home_mockup）===== */
-.hm-top{display:flex;align-items:flex-start;gap:10px;padding:8px 0 0}
+.hm-top{display:flex;align-items:center;gap:10px;padding:8px 0 0}
 .hm-top .who{flex:1;min-width:0}
 .hm-top .dtrow{display:flex;align-items:baseline;gap:8px}
 .hm-top .dt{flex:0 1 auto;min-width:0;font-size:11.5px;color:#a0a0a5;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -326,8 +326,8 @@ html.wm #tab{padding-right:126px;padding-left:28px}
 .hm-top .dtm{flex:0 0 auto;font-size:11.5px;color:#9b9484;letter-spacing:.2px;white-space:nowrap}
 html[data-theme="anime"] .hm-top .dtm{color:#7a86a0}
 
-.hm-top .foxcol{flex:0 0 44px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.hm-top .hm-th{width:44px;font-size:9.5px;line-height:1.2;padding:3px 0;border-radius:999px;cursor:pointer;
+.hm-top .foxcol{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:8px}
+.hm-top .hm-th{font-size:11px;line-height:1;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
   border:1px solid #e3ddcd;background:#fff;color:#8d8877;font-family:inherit;letter-spacing:.2px}
 .hm-top .hm-th:active{transform:scale(.96)}
 html[data-theme="sticker"] .hm-top .hm-th{border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
@@ -2179,7 +2179,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.24';
+var QB_VER='2026-12-31.25';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2224,7 +2224,6 @@ if(ST.defV!=='.23'){ST.theme='classic';ST.defV='.23';save()}
 /* ===== 界面风格：经典 / 描边贴纸 / 2D 动漫（默认动漫，可随时切）===== */
 var THEMES=[['classic','经典'],['sticker','描边'],['anime','动漫']];
 /* 首页一键切换：经典（第一版）⇄ 动漫（现在这版）；描边版仍在学习页选 */
-function themeShort(){var n=themeNow();return n==='classic'?'↺ 2D 版':(n==='anime'?'↺ 第一版':'↺ 2D 版')}
 function themeSwap(){applyTheme(themeNow()==='anime'?'classic':'anime');render();toast(themeNow()==='classic'?'已切到第一版（经典）':'已切回 2D 版')}
 function themeNow(){var t=ST.theme||'classic';return (t==='classic'||t==='sticker'||t==='anime')?t:'classic'}
 function applyTheme(t){
@@ -2623,9 +2622,9 @@ function viewHome(){
   var shortQ=QUOTES.filter(function(o){return (o.t||'').length<=20});
   var pool=shortQ.length?shortQ:QUOTES;
   var q=pool[Math.floor((now.getMonth()*31+now.getDate())%pool.length)];
-  var h='<div class="hm-top"><div class="who"><div class="dtrow"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+wk+' · <span class="dtx">距期末 '+(days>0?days:0)+' 天</span></div>'
+  var h='<div class="hm-top"><div class="who"><div class="dtrow"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · <span class="dtx">距期末 '+(days>0?days:0)+' 天</span></div>'
    +'<div class="dtm">📚 累计 '+(ST.time?fmtDur(ST.time):'还没开始')+'</div></div>'
-   +'<h1>今天也来闯一关吧 🌿</h1></div><div class="foxcol"><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div><button class="hm-th" id="hmTh" title="在第一版（经典）和当前 2D 版之间切换">'+themeShort()+'</button></div></div>';
+   +'<h1>今天也来闯一关吧 🌿</h1></div><div class="foxcol"><button class="hm-th" id="hmTh" title="在第一版（经典）和 2D 版之间切换">切换</button><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div></div></div>';
 
   /* 今日任务大卡：推荐胶囊 + 今日一句卡（第五十三节 53.1） */
   var c1=(x.fin||0)>0,c2=(x.rev||0)>0,c3=(x.chal||0)>0;
