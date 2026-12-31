@@ -277,9 +277,9 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
   background:linear-gradient(150deg,#2f7a58 0%,#256b4c 48%,#1f5e43 100%);
   box-shadow:0 8px 24px rgba(31,94,67,.22)}
 .hm-hero:before{content:"";position:absolute;right:-52px;top:-58px;width:190px;height:190px;
-  border-radius:50%;background:rgba(255,255,255,.09)}
+  border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
 .hm-hero:after{content:"";position:absolute;right:-96px;top:52px;width:210px;height:210px;
-  border-radius:50%;background:rgba(255,255,255,.055)}
+  border-radius:50%;background:rgba(255,255,255,.055);pointer-events:none}
 .hm-hero>*{position:relative}
 .hm-hr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .hm-tag{font-size:12.5px;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.16);
@@ -294,9 +294,11 @@ html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
 .hm-main{width:100%;border:0;border-radius:20px;background:#fff;color:#1f5e43;font-size:17.5px;
   font-weight:700;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;
   font-family:inherit;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.10)}
-.hm-main:active{transform:scale(.985)}
+.hm-main:active{background:#eef5f0}
 .hm-main i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#1f5e43;color:#fff;
-  font-size:17px;display:flex;align-items:center;justify-content:center}
+  font-size:17px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hm-main span{pointer-events:none}
+.hm-main{touch-action:manipulation}
 .hm-hint{font-size:12px;color:rgba(255,255,255,.72);text-align:center;margin:9px 0 0}
 .hm-rescue{display:flex;align-items:center;gap:8px;justify-content:center;margin:9px 0 0;
   font-size:12px;color:rgba(255,255,255,.9);cursor:pointer}
@@ -1775,6 +1777,16 @@ function recInfo(){
   });
   return pick
 }
+/* 首页主按钮动作：优先继续没做完的关，否则进推荐关 */
+function goFirst(){
+  if(Date.now()-(goFirst._t||0)<400)return;
+  goFirst._t=Date.now();
+  var r=resumeInfo();
+  if(r){openQuiz(r.uid,r.mode);return}
+  var rec=recInfo();
+  if(rec)openQuiz(rec.uid,rec.mode);
+  else toast('题库还没就绪')
+}
 /* 统一入口：从首页直接进做题页，不绕科目页 */
 function openQuiz(uid,mode){
   var list=qsOf(uid,mode);
@@ -2674,13 +2686,15 @@ function bindUnits(){
   });
   /* 首页唯一主按钮：有没做完的关就继续它，否则进推荐的那一关 */
   var hg=document.getElementById('hmGo');
-  if(hg)hg.onclick=function(){
-    var r=resumeInfo();
-    if(r){openQuiz(r.uid,r.mode);return}
-    var rec=recInfo();
-    if(rec)openQuiz(rec.uid,rec.mode);
-    else toast('题库还没就绪')
-  };
+  if(hg)hg.onclick=goFirst;
+  /* 兜底：万一有装饰层/伪元素盖在按钮上，委托到 document 也能起效（400ms 内不重复触发） */
+  if(!window.__goFirstBound){
+    window.__goFirstBound=1;
+    document.addEventListener('click',function(e){
+      var t=e.target;
+      if(t&&t.closest&&t.closest('.hm-main'))goFirst();
+    },true);
+  }
   ['hmWrong','hmWrong2'].forEach(function(id){
     var e2=document.getElementById(id);
     if(e2)e2.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)}
