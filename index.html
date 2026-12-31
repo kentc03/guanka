@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f5f1">
+<title>期末闯关 · 初二上</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#f6f5f1;color:#1c1c1e;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55;
+  padding-bottom:env(safe-area-inset-bottom)}
+#app{max-width:720px;margin:0 auto;padding:0 16px 92px}
+.hd{padding:22px 0 10px}
+.hd h1{margin:0;font-size:26px;letter-spacing:-.5px}
+.hd p{margin:6px 0 0;color:#8a8a8e;font-size:13px}
+
+/* 倒计时 */
+.cd{margin:14px 0 18px;background:#fff;border-radius:16px;padding:14px 16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;align-items:center;gap:14px}
+.cd .n{font-size:32px;font-weight:700;line-height:1;color:#c0392b;font-variant-numeric:tabular-nums}
+.cd .t{font-size:13px;color:#8a8a8e}
+.cd .t b{display:block;color:#1c1c1e;font-size:15px;font-weight:600;margin-bottom:2px}
+
+/* 科目卡 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sub{background:#fff;border-radius:18px;padding:16px;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;transition:transform .12s}
+.sub:active{transform:scale(.975)}
+.sub .bar{position:absolute;left:0;top:0;bottom:0;width:5px}
+.sub .nm{font-size:19px;font-weight:700;margin-left:8px}
+.sub .vr{font-size:11px;color:#a0a0a5;margin:4px 0 10px 8px}
+.sub .pg{height:5px;border-radius:3px;background:#eee;margin:0 0 7px 8px;overflow:hidden}
+.sub .pg i{display:block;height:100%;border-radius:3px}
+.sub .st{font-size:12px;color:#8a8a8e;margin-left:8px;display:flex;justify-content:space-between}
+.sub .st em{font-style:normal;color:#c0392b;font-weight:600}
+
+/* 通用块 */
+.sec{margin:22px 0 8px;font-size:13px;color:#8a8a8e;letter-spacing:.5px}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
+
+/* 单元行 */
+.un{padding:15px 16px;border-bottom:1px solid #f0efec;display:flex;align-items:center;gap:12px;cursor:pointer}
+.un:last-child{border-bottom:0}
+.un:active{background:#fafaf8}
+.un .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;color:#fff;flex:0 0 38px}
+.un .tx{flex:1;min-width:0}
+.un .tx b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.un .tx span{font-size:12px;color:#a0a0a5}
+.un .rt{font-size:12px;color:#c7c7cc;flex:0 0 auto}
+.empty{opacity:.45}
+
+/* 关卡选择 */
+.lv{padding:16px;display:flex;gap:12px}
+.lv .b{flex:1;border-radius:14px;padding:16px 14px;text-align:center;cursor:pointer;
+  border:1.5px solid #eae9e5;transition:transform .12s}
+.lv .b:active{transform:scale(.97)}
+.lv .b h4{margin:0 0 4px;font-size:16px}
+.lv .b p{margin:0;font-size:12px;color:#a0a0a5}
+.lv .b .s{margin-top:8px;font-size:14px;letter-spacing:2px;color:#d9d9de;height:20px}
+.lv .b.done .s{color:#f0a500}
+
+/* 做题 */
+.qtop{display:flex;align-items:center;gap:10px;padding:16px 0 8px}
+.qtop .bk{font-size:15px;color:#8a8a8e;cursor:pointer}
+.qtop .pg2{flex:1;height:4px;background:#e8e7e3;border-radius:2px;overflow:hidden}
+.qtop .pg2 i{display:block;height:100%;background:#1c1c1e;border-radius:2px;transition:width .25s}
+.qtop .ct{font-size:13px;color:#a0a0a5;font-variant-numeric:tabular-nums}
+.qbox{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.qtag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;background:#f2f1ee;
+  color:#8a8a8e;margin-bottom:12px}
+.qstem{font-size:17px;line-height:1.65;font-weight:500}
+.qstem .tbl{margin:12px 0;font-size:13px;width:100%;border-collapse:collapse}
+.qstem .tbl th,.qstem .tbl td{border:1px solid #e6e5e1;padding:6px 8px;text-align:center;font-weight:400}
+.qstem .tbl th{background:#f8f7f4;font-weight:600}
+.opts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.opt{border:1.5px solid #eae9e5;border-radius:13px;padding:13px 15px;font-size:15.5px;
+  line-height:1.5;cursor:pointer;transition:.14s;display:flex;gap:11px;align-items:flex-start}
+.opt:active{background:#fafaf8}
+.opt .k{width:22px;height:22px;border-radius:50%;background:#f2f1ee;color:#8a8a8e;font-size:12px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 22px;margin-top:1px;font-weight:600}
+.opt.ok{border-color:#34a853;background:#f2faf3}
+.opt.ok .k{background:#34a853;color:#fff}
+.opt.no{border-color:#d93025;background:#fdf3f2}
+.opt.no .k{background:#d93025;color:#fff}
+.opt.dim{opacity:.5}
+.exp{margin-top:16px;background:#f8f7f4;border-radius:13px;padding:14px 15px;font-size:14px;
+  line-height:1.65;color:#3a3a3c}
+.exp b{color:#1c1c1e}
+.exp .why{margin-top:8px;color:#8a6d3b;font-size:13px;padding-top:8px;border-top:1px dashed #e0dfda}
+.next{margin-top:16px;width:100%;padding:15px;border:0;border-radius:14px;background:#1c1c1e;color:#fff;
+  font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.next:active{opacity:.85}
+
+/* 结算 */
+.res{text-align:center;padding:34px 16px 26px}
+.res .st{font-size:44px;letter-spacing:6px;color:#f0a500}
+.res .st.gray{color:#d9d9de}
+.res h2{margin:14px 0 6px;font-size:22px}
+.res p{margin:0;color:#8a8a8e;font-size:14px}
+.res .grid2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:22px;text-align:center}
+.res .grid2 div{background:#fff;border-radius:13px;padding:13px 6px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.res .grid2 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.res .grid2 span{font-size:11px;color:#a0a0a5}
+.btnrow{display:flex;gap:10px;margin-top:18px}
+.btnrow button{flex:1;padding:14px;border:0;border-radius:13px;font-size:15px;font-weight:600;
+  font-family:inherit;cursor:pointer}
+.b1{background:#1c1c1e;color:#fff}
+.b2{background:#fff;color:#1c1c1e;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* 错题本 */
+.wq{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.wq .m{font-size:11px;color:#a0a0a5;display:flex;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.wq .m i{font-style:normal;background:#f4f3f0;padding:2px 7px;border-radius:5px}
+.wq .s2{font-size:15px;line-height:1.6;margin-bottom:11px}
+.wq .row{font-size:13.5px;line-height:1.7;display:flex;gap:8px;margin-bottom:5px}
+.wq .row .lb{flex:0 0 54px;color:#a0a0a5}
+.wq .row .va.bad{color:#d93025}
+.wq .row .va.good{color:#34a853;font-weight:600}
+.wq .ex{font-size:13px;color:#5a5a5e;line-height:1.65;background:#f8f7f4;border-radius:10px;
+  padding:10px 12px;margin-top:9px}
+.kind{font-size:11px;padding:2px 7px;border-radius:5px;background:#fdeceb;color:#d93025}
+.kind.slow{background:#fff4e0;color:#b57500}
+.kind.guess{background:#eef2fb;color:#3c5aa8}
+
+/* 自检 */
+.chk{padding:13px 16px;border-bottom:1px solid #f0efec;display:flex;align-items:center;gap:12px;cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk .bx{width:22px;height:22px;border-radius:6px;border:2px solid #d9d9de;flex:0 0 22px;
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;transition:.15s}
+.chk.on .bx{background:#34a853;border-color:#34a853;color:#fff}
+.chk .ns{font-size:14.5px}
+.chk.on .ns{color:#a0a0a5;text-decoration:line-through}
+
+/* 思维导图 */
+.seg{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;-webkit-overflow-scrolling:touch}
+.seg::-webkit-scrollbar{display:none}
+.seg b{padding:8px 15px;border-radius:20px;background:#fff;font-size:14px;font-weight:500;
+  white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.seg b.on{background:#1c1c1e;color:#fff}
+.mm{background:#fff;border-radius:16px;padding:20px 16px 24px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:12px}
+.mm .root{display:inline-block;background:#1c1c1e;color:#fff;font-size:15px;font-weight:700;
+  padding:9px 18px;border-radius:12px;margin-bottom:4px}
+.mm ul{list-style:none;margin:0;padding-left:22px;position:relative}
+.mm>ul{padding-left:18px;margin-top:6px}
+.mm li{position:relative;padding:7px 0 7px 18px}
+.mm li::before{content:'';position:absolute;left:0;top:0;height:50%;width:14px;
+  border-left:1.5px solid #dcdbd6;border-bottom:1.5px solid #dcdbd6;border-bottom-left-radius:7px}
+.mm li::after{content:'';position:absolute;left:0;top:50%;bottom:0;border-left:1.5px solid #dcdbd6}
+.mm li:last-child::after{display:none}
+.mm .nd{display:inline-block;font-size:14px;line-height:1.5}
+.mm .lv1>.nd{font-weight:600;font-size:14.5px}
+.mm .lv2>.nd{color:#5a5a5e;font-size:13.5px}
+.mm .leaf>.nd{color:#8a8a8e;font-size:13px}
+.mm .leaf::before{border-color:#e8e7e3}
+
+/* 底部导航 */
+#tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #eae9e5;
+  display:flex;padding:8px 0 calc(6px + env(safe-area-inset-bottom));z-index:50}
+#tab b{flex:1;text-align:center;font-size:10.5px;font-weight:500;color:#a0a0a5;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+#tab b.on{color:#1c1c1e;font-weight:600}
+#tab .i{font-size:19px;line-height:1;filter:grayscale(1) opacity(.45)}
+#tab b.on .i{filter:none}
+
+.note{background:#fff9ed;border:1px solid #f2e4c4;border-radius:13px;padding:13px 15px;
+  font-size:13px;line-height:1.65;color:#8a6d3b;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.84);
+  color:#fff;font-size:13.5px;padding:10px 18px;border-radius:22px;z-index:99;
+  opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;text-align:center}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="tab"></nav>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ 数据：五科教材结构（已按 2024 版目录核对） ============ */
+var SUB=[
+ {id:'geo',n:'地理',c:'#2E7D5B',v:'鲁教版·五四制 2024'},
+ {id:'bio',n:'生物',c:'#4C8C2B',v:'鲁科版·五四制 2024'},
+ {id:'his',n:'历史',c:'#A63A2E',v:'人教部编·中国历史第三册'},
+ {id:'chn',n:'语文',c:'#8C5A2B',v:'统编·五四制 2024'},
+ {id:'eng',n:'英语',c:'#2B5C8C',v:'鲁教版·五四制 2024'}
+];
+
+var UNITS=[
+ {id:'geo1',s:'geo',t:'第一章 从世界看中国',d:'疆域 · 人口 · 民族',num:'1'},
+ {id:'geo2',s:'geo',t:'第二章 中国的自然环境',d:'地形 · 气候 · 河流湖泊',num:'2',ready:1},
+ {id:'geo3',s:'geo',t:'第三章 中国的自然资源',d:'土地 · 水 · 矿产 · 海洋',num:'3'},
+ {id:'geo4',s:'geo',t:'第四章 中国的经济发展',d:'农业 · 工业 · 交通运输',num:'4'},
+ {id:'geo5',s:'geo',t:'第五章 建设美丽中国',d:'防灾减灾 · 环境保护',num:'5'},
+
+ {id:'bio1',s:'bio',t:'第四单元 第一章 生态系统',d:'生物与环境 · 结构与功能 · 生物圈',num:'4-1'},
+ {id:'bio2',s:'bio',t:'第四单元 第二章 生态安全',d:'自我调节 · 人类活动影响',num:'4-2'},
+ {id:'bio3',s:'bio',t:'第五单元 第一章 绿色开花植物的生命周期',d:'种子萌发 · 植株生长 · 开花结果',num:'5-1'},
+ {id:'bio4',s:'bio',t:'第五单元 第二章 植物的物质与能量',d:'水的利用 · 光合 · 呼吸',num:'5-2',ready:1},
+
+ {id:'his1',s:'his',t:'第一单元 中国开始沦为半殖民地半封建社会',d:'鸦片战争 · 太平天国',num:'1'},
+ {id:'his2',s:'his',t:'第二单元 近代化的早期探索与民族危机',d:'洋务 · 甲午 · 戊戌 · 辛丑',num:'2',ready:1},
+ {id:'his3',s:'his',t:'第三单元 资产阶级民主革命与中华民国',d:'孙中山 · 辛亥革命 · 北洋',num:'3'},
+ {id:'his4',s:'his',t:'第四单元 新民主主义革命的开始',d:'新文化运动 · 五四 · 建党',num:'4'},
+ {id:'his5',s:'his',t:'第五单元 从国共合作到国共对立',d:'北伐 · 井冈山 · 长征',num:'5'},
+ {id:'his6',s:'his',t:'第六单元 中华民族的抗日战争',d:'九一八 · 七七 · 抗战胜利',num:'6'},
+ {id:'his7',s:'his',t:'第七单元 人民解放战争',d:'内战爆发 · 三大战役',num:'7'},
+ {id:'his8',s:'his',t:'第八单元 近代经济与社会生活',d:'民族工业 · 教育文化',num:'8'},
+
+ {id:'chn1',s:'chn',t:'第一单元 四季美景',d:'春 · 济南的冬天 · 古代诗歌四首',num:'1'},
+ {id:'chn2',s:'chn',t:'第二单元 至爱亲情',d:'秋天的怀念 · 散步 · 世说新语',num:'2'},
+ {id:'chn3',s:'chn',t:'第三单元 学习生活',d:'百草园到三味书屋 · 论语十二章',num:'3',ready:1},
+ {id:'chn4',s:'chn',t:'第四单元 人生感悟',d:'纪念白求恩 · 诫子书',num:'4'},
+ {id:'chn5',s:'chn',t:'第五单元 人与动物（活动·探究）',d:'猫 · 我的白鸽 · 狼',num:'5'},
+ {id:'chn6',s:'chn',t:'第六单元 想象之翼',d:'西游记 · 皇帝的新装 · 寓言四则',num:'6'},
+
+ {id:'eng1',s:'eng',t:'Unit 1 Here and Now',d:'现在进行时',num:'1'},
+ {id:'eng2',s:'eng',t:'Unit 2 Rain or Shine',d:'天气 · 现在进行时（二）',num:'2'},
+ {id:'eng3',s:'eng',t:'Unit 3 A Day to Remember',d:'一般过去时（一）· 学校旅行',num:'3',ready:1},
+ {id:'eng4',s:'eng',t:'Unit 4 Once upon a Time',d:'一般过去时（二）· 讲故事',num:'4'},
+ {id:'eng5',s:'eng',t:'Unit 5 Happy Holiday',d:'不定代词 · 假期经历',num:'5'},
+ {id:'eng6',s:'eng',t:'Unit 6 Home Sweet Home',d:'can/could 表请求',num:'6'},
+ {id:'eng7',s:'eng',t:'Unit 7 Avoid Danger, Keep Safe',d:'安全与建议',num:'7'},
+ {id:'eng8',s:'eng',t:'【专项】超纲词汇 · 第1批',d:'课本外词汇 · 语境猜词 · 词族',num:'★',ready:1}
+];
+
+/* ============ 题库 ============ */
+/* k=难度 1~3  src=来源 */
+var Q={
+ "geo2": {
+  "base": [
+   {
+    "id": "g2b1",
+    "s": "我国地势第二级阶梯与第三级阶梯的分界线是",
+    "o": [
+     "天山山脉—阴山山脉—燕山山脉",
+     "昆仑山脉—祁连山脉—横断山脉",
+     "大兴安岭—太行山脉—巫山—雪峰山",
+     "秦岭—淮河一线"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "教材改编",
+    "e": "第一、二级阶梯分界是<b>昆仑山—祁连山—横断山</b>；第二、三级阶梯分界是<b>大兴安岭—太行山—巫山—雪峰山</b>。C 项三个都是东西走向山脉，D 项是南北方分界线。",
+    "w": "这题 80% 的错都在 A、B 之间摇摆——记住口诀：第一二级是\"昆祁横\"（三个字），第二三级是\"大太巫雪\"（四个字），数量的差别就是记忆锚点。"
+   },
+   {
+    "id": "g2b2",
+    "s": "我国地势西高东低、呈三级阶梯分布，对气候的有利影响是",
+    "o": [
+     "有利于海洋湿润气流深入内陆形成降水",
+     "使我国大多数河流自西向东流入海洋",
+     "使我国北方冬季气温普遍高于同纬度地区",
+     "使东部水能资源集中分布在第一级阶梯"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "教材改编",
+    "e": "A 是<b>气候</b>影响，正确。B 是<b>河流</b>影响（水文），答非所问。C 方向错——我国冬季北冷南暖。D 错在位置：水能集中在<b>阶梯交界处</b>，不是第一级阶梯内部。",
+    "w": "这类题的陷阱不在知识，在\"问的是气候还是河流\"。读题干时先圈出\"对××的影响\"这五个字。"
+   },
+   {
+    "id": "g2b3",
+    "s": "我国季风气候显著，其最主要的原因是",
+    "o": [
+     "海岸线漫长，沿海地区深受沿岸洋流影响",
+     "地形复杂多样，山区面积广大，垂直差异明显",
+     "南北跨纬度广，热量条件由南向北差异很大",
+     "位于亚欧大陆东部、太平洋西岸，海陆热力性质差异显著"
+    ],
+    "a": 3,
+    "k": 2,
+    "src": "教材改编",
+    "e": "季风的根本成因是<b>海陆热力性质差异</b>——我国背靠世界最大的大陆、面向最大的大洋，差异被放到最大。B、C 是气候\"复杂多样\"的原因，不是\"季风显著\"的原因。",
+    "w": "\"复杂多样\"和\"季风显著\"是两个特征，问哪个答哪个，这是本节最常混的一对。"
+   },
+   {
+    "id": "g2b4",
+    "s": "秦岭—淮河一线是我国重要的地理分界线，与其大致吻合的是",
+    "o": [
+     "一月平均气温 10℃ 等温线、年降水量 400 毫米线",
+     "一月平均气温 0℃ 等温线、年降水量 800 毫米线",
+     "七月平均气温 0℃ 等温线、年降水量 1600 毫米线",
+     "一月平均气温 0℃ 等温线、年降水量 400 毫米线"
+    ],
+    "a": 1,
+    "k": 1,
+    "src": "教材原文",
+    "e": "秦岭—淮河＝<b>一月 0℃ 等温线</b>＋<b>800mm 年等降水量线</b>，同时是亚热带与暖温带、湿润区与半湿润区、水田与旱地的分界。",
+    "w": "D 项把 800 换成了 400 才错——400mm 是<b>半湿润与半干旱</b>的分界（大致大兴安岭—张家口—兰州—拉萨一线），不在秦岭淮河。"
+   },
+   {
+    "id": "g2b5",
+    "s": "我国年降水量的空间分布规律是",
+    "o": [
+     "从南向北递减，与距海远近没有关系",
+     "从西北内陆向东南沿海逐渐递减",
+     "从东南沿海向西北内陆逐渐递减",
+     "从东向西先递减、越过某线后转为递增"
+    ],
+    "a": 2,
+    "k": 1,
+    "src": "教材原文",
+    "e": "受夏季风影响程度自东南向西北减弱，降水量<b>从东南沿海向西北内陆递减</b>。",
+    "w": "降水看\"距海远近＋夏季风\"，气温看\"纬度＋地形\"，两条线不要串。"
+   }
+  ],
+  "adv": [
+   {
+    "id": "g2a1",
+    "s": "表中为我国四个城市的气候资料，判断甲、丁两地所属气候类型，正确的是<div class=\"tbl\"><table><tr><th>城市</th><th>1月均温</th><th>7月均温</th><th>年降水量</th></tr><tr><td>甲</td><td>-4.7℃</td><td>26.0℃</td><td>682mm</td></tr><tr><td>乙</td><td>3.0℃</td><td>28.8℃</td><td>1180mm</td></tr><tr><td>丙</td><td>-19.4℃</td><td>23.0℃</td><td>457mm</td></tr><tr><td>丁</td><td>13.6℃</td><td>28.4℃</td><td>1680mm</td></tr></table></div>",
+    "o": [
+     "甲为温带季风气候，丁为亚热带季风气候",
+     "甲为温带大陆性气候，丁为热带季风气候",
+     "甲为亚热带季风气候，丁为温带季风气候",
+     "甲为温带季风气候，丁为热带季风气候"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "判读两步：①一月均温定温度带——甲 -4.7℃（＜0℃）属温带，丁 13.6℃（＞0℃ 但＜15℃）属亚热带；②年降水量定型——甲 682mm 属温带季风，丁 1680mm 属亚热带季风。<b>丁最冷月只有 13.6℃，不满足热带季风\"全年高温（最冷月＞15℃）\"这一条。</b>",
+    "w": "丁的 1680mm 已经接近热带季风常见的量级（多在 1500–2000mm 以上），最容易把人拉过去；真正卡住的是<b>一月均温 15℃</b>这条线——不满足就不是热带季风。"
+   },
+   {
+    "id": "g2a2",
+    "s": "我国许多大河自西向东流，并在阶梯交界处形成丰富的水能资源。这主要说明",
+    "o": [
+     "植被决定河流汛期，落差大处水能丰富",
+     "气候决定河流流量，降水多的地方水能丰富",
+     "地形决定河流含沙量，流速快的地方水能集中",
+     "地势决定河流流向，阶梯落差大处水能集中"
+    ],
+    "a": 3,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "流向由<b>地势</b>决定（西高东低），水能由<b>落差＋流量</b>共同决定，而阶梯交界处恰好落差最大，所以水能集中。",
+    "w": "这题考的是\"两个知识点各答一半\"：只答流向不答落差，或只答落差不管流向，都会掉坑。"
+   },
+   {
+    "id": "g2a3",
+    "s": "某地理兴趣小组沿 30°N 纬线自东向西考察（忽略地形起伏影响），测得沿途年降水量依次约为 1200mm、700mm、200mm。造成这种变化的主导因素是",
+    "o": [
+     "南北纬度不同导致的热量条件差异",
+     "距海远近导致的水分条件差异",
+     "海拔升高导致的气温条件差异",
+     "人类开垦强度导致的土地利用差异"
+    ],
+    "a": 1,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "题干限定<b>同一条纬线（30°N）</b>：正午太阳高度、白昼长短基本相同，热量差异很小；自东向西距海越来越远，夏季风送来的水汽逐级减少，年降水量从 1200mm 降到 200mm——能变的只有水分。",
+    "w": "\"30°N\"是钩子。记住一句：<b>沿纬线走看水分，沿经线走看热量</b>。地形起伏题干已排除，别把青藏高原再拉进来。"
+   },
+   {
+    "id": "g2a4",
+    "s": "我国冬季气温南北差异大、夏季普遍高温，下列解释正确的是",
+    "o": [
+     "冬季南北太阳高度差异较小，夏季北方受海洋影响强导致普遍高温",
+     "冬季南方受冬季风影响强、太阳辐射少，夏季北方太阳高度角大导致普遍高温",
+     "冬季北方受冬季风影响强且太阳辐射少，夏季北方白昼长可部分弥补纬度劣势",
+     "冬季北方纬度高、正午太阳高度小，夏季南方白昼长导致普遍高温"
+    ],
+    "a": 2,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "冬季：北方纬度高→太阳高度小、昼短→获热少，且离冬季风源地近→降温剧烈，两者叠加，南北温差被放大。夏季：北方虽纬度较高，但<b>白昼更长</b>，部分弥补太阳高度的不足，加之夏季风使南北普遍增温，于是普遍高温。",
+    "w": "易错点是 D：把\"夏季南方白昼长\"当理由——事实相反，夏季<b>纬度越高昼越长</b>，北方才是白昼长的一方。"
+   },
+   {
+    "id": "g2a5",
+    "s": "某地位于我国东部季风区，年降水量约 550 毫米，一月均温约 -6℃，河流有结冰期。该地最可能位于",
+    "o": [
+     "华北平原",
+     "长江中下游平原",
+     "珠江三角洲",
+     "塔里木盆地"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "三个条件逐一筛：①东部季风区——排除塔里木盆地；②一月 -6℃、河流结冰——排除长江中下游与珠江三角洲（一月均在 0℃ 以上、无结冰期）；③年降水 550mm——华北平原约 500–600mm，吻合。",
+    "w": "这类题的正确做法是\"用最硬的那条先砍\"：跑得最快的是\"一月 -6℃＋结冰期\"，一刀砍掉两个南方选项，剩下的用降水量确认。"
+   }
+  ]
+ },
+ "bio4": {
+  "base": [
+   {
+    "id": "b4b1",
+    "s": "光合作用的场所是",
+    "o": [
+     "细胞核",
+     "线粒体",
+     "叶绿体",
+     "液泡"
+    ],
+    "a": 2,
+    "k": 1,
+    "src": "教材原文",
+    "e": "光合作用在<b>叶绿体</b>中进行；<b>线粒体</b>是呼吸作用的场所。这两个细胞器一进一出，是本节的第一组对照。",
+    "w": "把\"叶绿体—制造有机物\"和\"线粒体—分解有机物\"绑成一对记，比单记一个不容易串。"
+   },
+   {
+    "id": "b4b2",
+    "s": "关于植物的呼吸作用，下列说法正确的是",
+    "o": [
+     "在有光和无光条件下都能进行",
+     "只在有光的条件下才能进行",
+     "只在叶绿体中进行",
+     "只在夜间才能进行"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "教材改编",
+    "e": "呼吸作用<b>时时刻刻都在进行</b>，有光无光都进行，场所是线粒体（活细胞都有）。光合作用才需要光。",
+    "w": "这是本节最高频的错：孩子常把\"白天光合、晚上呼吸\"当成非此即彼。其实白天两者同时进行，只是光合强度远大于呼吸。"
+   },
+   {
+    "id": "b4b3",
+    "s": "植物体内运输水分和无机盐的结构及其所在部位是",
+    "o": [
+     "筛管，位于韧皮部",
+     "筛管，位于木质部",
+     "导管，位于韧皮部",
+     "导管，位于木质部"
+    ],
+    "a": 3,
+    "k": 2,
+    "src": "教材原文",
+    "e": "<b>导管在木质部</b>，向上运输水和无机盐；<b>筛管在韧皮部</b>，向下运输有机物。一个在\"木\"里走\"水\"，一个在\"皮\"里走\"糖\"。",
+    "w": "四个选项是\"结构×部位\"的 2×2 组合，蒙对的概率是 25%，所以答对也不代表会。这题答对要能同时说出筛管那一半才算掌握。"
+   },
+   {
+    "id": "b4b4",
+    "s": "蒸腾作用对植物自身的意义不包括",
+    "o": [
+     "促进根对水分的吸收",
+     "为光合作用直接提供能量",
+     "促进水和无机盐在体内的运输",
+     "降低叶片温度，避免灼伤"
+    ],
+    "a": 1,
+    "k": 2,
+    "src": "教材改编",
+    "e": "光合作用的能量来自<b>光</b>，不是蒸腾作用。蒸腾作用的意义是拉动水分吸收与运输、降低叶片温度、参与生物圈水循环。",
+    "w": "\"不包括\"这类否定题，先在心里把三个\"意义\"摆出来，再找那个伪造的。"
+   },
+   {
+    "id": "b4b5",
+    "s": "移栽植物时常常去掉部分枝叶，主要目的是",
+    "o": [
+     "提高光合作用效率，加快生长",
+     "减弱呼吸作用，节约有机物",
+     "降低蒸腾作用，减少水分散失",
+     "促进根系对无机盐的吸收"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "教材改编",
+    "e": "移栽时根系受损、吸水能力下降，保留大量叶片会因蒸腾失水过多而萎蔫。去枝叶＝<b>降蒸腾、保水分</b>，这是\"以水为中心\"的推理。",
+    "w": "孩子常选 C（\"提高光合效率\"）——但那会让植物更需要水，方向相反。判断依据是\"根受伤了，吸水跟不上\"。"
+   }
+  ],
+  "adv": [
+   {
+    "id": "b4a1",
+    "s": "温室大棚中，白天适当提高二氧化碳浓度、夜间适当降低温度，其主要目的是",
+    "o": [
+     "白天增强光合作用积累有机物，夜间减弱呼吸作用减少消耗",
+     "白天增强呼吸作用释放能量，夜间减弱光合作用避免消耗",
+     "白天减弱蒸腾作用保持水分，夜间增强光合作用积累有机物",
+     "白天提高温度促进吸收，夜间提高湿度减少蒸腾"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "这是\"一增一减\"两步：白天增 CO₂→光合原料增多→制造的有机物变多；夜间降温→呼吸酶活性降低→消耗的有机物变少。<b>净积累＝制造－消耗</b>，两头同时优化。",
+    "w": "这题必须同时说对两个方向。只答\"白天增产\"或只答\"夜间省耗\"的都是半懂——拔高题就是在这里卡人。"
+   },
+   {
+    "id": "b4a2",
+    "s": "在果树主干上环剥一圈树皮（不伤木质部），当年果实往往更大更甜，但几年后树可能死亡。下列解释正确的是",
+    "o": [
+     "环剥阻断导管，叶片蒸腾作用减弱，果实中有机物积累增多",
+     "环剥阻断导管，根吸收的水分不能向上运输，果实因缺水而糖分浓缩",
+     "环剥阻断筛管，根吸收的无机盐不能向上运输，叶片光合作用因此增强",
+     "环剥阻断筛管，叶片制造的有机物不能向下运输而更多流向果实；根长期得不到有机物而衰弱"
+    ],
+    "a": 3,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "两步推理：①树皮里有<b>筛管</b>，环剥→有机物下运受阻→在环剥口以上积累→更多供给果实，所以当年果大味甜；②但根得不到有机物→呼吸与生长受抑→几年后根系衰弱、整株死亡。这正是\"当年增产、日后衰亡\"的统一解释。",
+    "w": "这题最容易错在把\"树皮\"直接等同于\"导管\"。树皮＝韧皮部，里面有筛管；导管在里面的木质部，环剥不伤木质部，所以水和无机盐照常上运。"
+   },
+   {
+    "id": "b4a3",
+    "s": "\"绿叶在光下制造有机物\"实验中，把天竺葵暗处理一昼夜的目的是",
+    "o": [
+     "让叶片充分吸水，便于后面用酒精脱色",
+     "耗尽叶片中原有的淀粉，排除对实验结果的干扰",
+     "使叶片停止呼吸作用，避免消耗生成的淀粉",
+     "让叶片预先积累更多淀粉，使结果更明显"
+    ],
+    "a": 1,
+    "k": 3,
+    "src": "教材实验改编",
+    "e": "变量是\"光\"，检测指标是\"淀粉\"。若叶片里本来就有淀粉，遮光部分也会变蓝，实验就废了。暗处理一昼夜＝<b>把原有淀粉运走耗尽</b>，让\"变蓝\"只能来自本次光照下的产物。",
+    "w": "这是\"控制无关变量\"的经典题。判断方法：问自己\"如果不做这一步，会有什么假象？\"——假象就是遮光部分也变蓝。"
+   },
+   {
+    "id": "b4a4",
+    "s": "一天中，温室中植物体内有机物积累总量最多的时刻通常出现在",
+    "o": [
+     "日出时",
+     "正午",
+     "傍晚",
+     "午夜"
+    ],
+    "a": 2,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "积累总量是<b>从早到晚的累计值</b>，不是瞬时速率。只要光合强于呼吸，总量就一直在涨，直到傍晚光照减弱、光合低于呼吸时才开始下降。所以峰值在<b>傍晚</b>。",
+    "w": "选\"正午\"是最常见的错——正午光合速率最高，但那是\"速度的峰值\"，不是\"存量的峰值\"。速度与存量，两个概念要分清。"
+   },
+   {
+    "id": "b4a5",
+    "s": "关于绿色植物在生物圈中的作用，叙述正确的是",
+    "o": [
+     "通过光合作用维持生物圈中的碳—氧平衡",
+     "通过呼吸作用维持生物圈中的碳—氧平衡",
+     "通过蒸腾作用降低大气湿度、减少降水",
+     "通过消耗有机物为其他生物提供氧气"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "教材改编",
+    "e": "光合作用吸收 CO₂、放出 O₂，是碳—氧平衡的<b>维持者</b>。呼吸作用方向相反（耗氧放碳），不是维持者。蒸腾作用是<b>增加</b>大气湿度。D 项\"消耗有机物提供氧气\"逻辑颠倒。",
+    "w": "这题四个选项都在\"光合/呼吸/蒸腾\"三个作用之间做方向判断，本质是考\"谁吸谁放\"。画一个箭头表比死记快。"
+   }
+  ]
+ },
+ "his2": {
+  "base": [
+   {
+    "id": "h2b1",
+    "s": "洋务运动的口号是",
+    "o": [
+     "\"变法图强\"",
+     "\"扶清灭洋\"",
+     "\"自强\"\"求富\"",
+     "\"民主\"\"科学\""
+    ],
+    "a": 2,
+    "k": 1,
+    "src": "教材原文",
+    "e": "洋务派前期以\"<b>自强</b>\"为口号办军事工业，后期以\"<b>求富</b>\"为口号办民用工业。B 是义和团，C 是戊戌变法，D 是新文化运动。",
+    "w": "四个选项正好是近代四次运动的旗号，把它们串成一条线记，考试常拿来做\"张冠李戴\"题。"
+   },
+   {
+    "id": "h2b2",
+    "s": "使中国社会半殖民地化程度大大加深的条约是",
+    "o": [
+     "《马关条约》",
+     "《南京条约》",
+     "《辛丑条约》",
+     "《北京条约》"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "教材原文",
+    "e": "四级递进：<b>《南京条约》</b>开始沦为 → <b>《北京条约》</b>进一步加深 → <b>《马关条约》</b>大大加深 → <b>《辛丑条约》</b>完全沦为。",
+    "w": "\"开始／进一步／大大／完全\"这四个程度词必须和条约一一对上，这是本单元第一条主线。"
+   },
+   {
+    "id": "h2b3",
+    "s": "《马关条约》中最能体现列强侵华方式变化的条款是",
+    "o": [
+     "开放沙市、重庆、苏州、杭州为商埠",
+     "赔偿日本兵费白银二亿两",
+     "割让辽东半岛、台湾全岛及附属岛屿",
+     "允许日本在通商口岸开设工厂"
+    ],
+    "a": 3,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "开设工厂＝直接在华<b>投资生产</b>，标志列强侵华由<b>商品输出</b>为主转向<b>资本输出</b>为主。赔款、割地、开埠在《南京条约》里已有，不构成\"方式变化\"。",
+    "w": "题干的关键词是\"<b>方式变化</b>\"，不是\"危害最大\"。看清问的是\"变了什么\"，不是\"最狠的是哪条\"。"
+   },
+   {
+    "id": "h2b4",
+    "s": "戊戌变法失败的根本原因是",
+    "o": [
+     "慈禧太后发动政变，囚禁光绪帝并捕杀维新人士",
+     "资产阶级维新派力量弱小，把希望寄托在没有实权的皇帝身上",
+     "列强联合出兵，直接镇压了维新派",
+     "各地农民起义此起彼伏，社会动荡不安"
+    ],
+    "a": 1,
+    "k": 2,
+    "src": "教材改编",
+    "e": "B 是<b>直接原因</b>（政变），A 才是<b>根本原因</b>：民族资产阶级力量弱小，既不敢发动群众，又无军队实权，只能依靠一个没有实权的皇帝。",
+    "w": "\"根本\"与\"直接\"是本单元最常见的设问陷阱。根本＝深层的社会经济与阶级原因；直接＝最后一根稻草。"
+   },
+   {
+    "id": "h2b5",
+    "s": "中国完全沦为半殖民地半封建社会的标志是",
+    "o": [
+     "八国联军攻占北京",
+     "《马关条约》的签订",
+     "《辛丑条约》的签订",
+     "义和团运动被镇压"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "教材原文",
+    "e": "1901 年《辛丑条约》规定巨额赔款、划定使馆界、严禁人民反帝，清政府完全成为\"洋人的朝廷\"，标志中国<b>完全沦为</b>半殖民地半封建社会。",
+    "w": "C、D 是过程，A 才是\"标志\"。历史题里\"标志\"必须落到文件或事件本身，不能选过程描述。"
+   }
+  ],
+  "adv": [
+   {
+    "id": "h2a1",
+    "s": "\"是书何以作？曰：为以夷攻夷而作，为以夷款夷而作，为师夷长技以制夷而作。\"——《海国图志·叙》<br>该材料反映的思想主张是",
+    "o": [
+     "学习西方先进技术以抵御外来侵略",
+     "效仿西方政治制度以实行君主立宪",
+     "推翻清朝统治以建立民主共和国",
+     "排斥一切外来事物以保全社稷"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "\"师夷长技以制夷\"＝学西方的<b>技术</b>，目的是<b>抵抗侵略</b>。魏源的这一主张直接影响了后来的洋务运动，但始终停在\"器物\"层面，不触及制度。",
+    "w": "B、C 是后面两个阶段的方案（制度、革命）。近代探索有条清晰的台阶：<b>器物（洋务）→制度（戊戌、辛亥）→思想（新文化）</b>，材料题就是让你判断站在哪一级台阶上。"
+   },
+   {
+    "id": "h2a2",
+    "s": "与《南京条约》相比，《马关条约》反映出的列强侵华方式的主要变化是",
+    "o": [
+     "由以政治控制为主转向以文化渗透为主",
+     "由以资本输出为主转向以商品输出为主",
+     "由以军事侵略为主转向以经济侵略为主",
+     "由以商品输出为主转向以资本输出为主"
+    ],
+    "a": 3,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "《南京条约》时代列强要的是<b>开放口岸卖商品</b>；《马关条约》允许设厂，变成<b>直接在华投资、利用廉价原料和劳动力</b>，即资本输出。",
+    "w": "A 与 B 只是方向对调，靠\"哪个在前\"区分——商品输出在前（19 世纪中期），资本输出在后（19 世纪末）。"
+   },
+   {
+    "id": "h2a3",
+    "s": "洋务运动常被评价为\"有心栽花花不开，无心插柳柳成荫\"。其中\"柳成荫\"指的是",
+    "o": [
+     "使中国真正走上了富强道路",
+     "客观上促进了中国民族资本主义的产生",
+     "废除了列强强加的一系列不平等条约",
+     "在中国建立起君主立宪的政治制度"
+    ],
+    "a": 1,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "\"花不开\"＝没有实现自强求富的目的；\"柳成荫\"＝<b>客观上</b>引进了西方技术、培养了人员、刺激了民族资本主义产生。评价洋务运动必须\"一分为二\"，且主观目的与客观作用要分开说。",
+    "w": "这题的核心是\"客观上\"三个字。B、C、D 都把\"客观作用\"错当成了\"主观成果\"，是评价类题目最常见的滑坡。"
+   },
+   {
+    "id": "h2a4",
+    "s": "下列事件按时间先后排序正确的是<br>①甲午中日战争 ②洋务运动开始 ③戊戌变法 ④八国联军侵华",
+    "o": [
+     "②③①④",
+     "①②③④",
+     "②①③④",
+     "①③②④"
+    ],
+    "a": 2,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "时间轴：洋务运动（19 世纪 60 年代起）→ 甲午中日战争（1894—1895）→ 戊戌变法（1898）→ 八国联军侵华（1900）。",
+    "w": "排序题的锚点是\"甲午\"：它以战败震动了整个朝野，既是洋务运动的终点，也是变法运动的起点。把 1894 当分水岭，前后都好排。"
+   },
+   {
+    "id": "h2a5",
+    "s": "1895 年，一群在京应试的举人联名上书光绪帝，反对签订丧权辱国的条约。这一事件",
+    "o": [
+     "揭开了维新变法运动的序幕",
+     "标志着中国完全沦为半殖民地半封建社会",
+     "宣告了洋务运动的彻底破产",
+     "促成了中国同盟会的成立"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "教材改编",
+    "e": "这是<b>公车上书</b>，它把维新思想从书斋推向政治实践，成为维新变法运动的序幕。同盟会成立于 1905 年，与本题无关。",
+    "w": "B 对应的《辛丑条约》（1901），C 对应的也是甲午战败本身。一个事件只能挂一个\"标志\"，挂错就是没分清主次。"
+   }
+  ]
+ },
+ "chn3": {
+  "base": [
+   {
+    "id": "c3b1",
+    "s": "\"学而时习之，不亦说乎\"中\"说\"的意思是",
+    "o": [
+     "学说，主张",
+     "说明，解释",
+     "同\"悦\"，愉快",
+     "劝说，说服"
+    ],
+    "a": 2,
+    "k": 1,
+    "src": "教材原文",
+    "e": "\"说\"是通假字，同\"悦\"，意为<b>愉快</b>。全句：学了知识按时温习，不也很愉快吗？",
+    "w": "通假字要先看读音再看字形。\"说\"读 yuè 时才是\"悦\"，读 shuō 时是\"说明\"。"
+   },
+   {
+    "id": "c3b2",
+    "s": "下列关于鲁迅的表述，正确的一项是",
+    "o": [
+     "原名周树人，《从百草园到三味书屋》选自散文集《朝花夕拾》",
+     "原名周作人，《从百草园到三味书屋》选自散文诗集《野草》",
+     "原名周树人，《从百草园到三味书屋》选自小说集《呐喊》",
+     "原名周建人，《从百草园到三味书屋》选自散文集《朝花夕拾》"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "教材注释",
+    "e": "鲁迅原名<b>周树人</b>，《从百草园到三味书屋》收在回忆性散文集<b>《朝花夕拾》</b>里。周作人、周建人是他的两个弟弟，也都是名人，专拿来混淆。",
+    "w": "这题的杀招是\"周作人/周建人\"——三兄弟都姓周、都有文名。记忆锚点：《朝花夕拾》是\"回忆\"，百草园正是回忆童年。"
+   },
+   {
+    "id": "c3b3",
+    "s": "\"三人行，必有我师焉。择其善者而从之，其不善者而改之\"强调的是",
+    "o": [
+     "对待有缺点的人应当立即远离",
+     "拜师必须选择比自己年长的人",
+     "只要多走路就能增长见识",
+     "无论何人都有可取之处，应善于向他人学习"
+    ],
+    "a": 3,
+    "k": 2,
+    "src": "教材原文",
+    "e": "\"三人\"是虚指，\"必有我师\"强调<b>处处可学、人人可师</b>；后半句进一步说：好的学，不好的引以为戒。",
+    "w": "\"三人\"不是真的三个人，是文言里的虚数用法（类似\"三思\"\"九曲\"）。看到数词先判断是不是虚指。"
+   },
+   {
+    "id": "c3b4",
+    "s": "《〈论语〉十二章》中\"学而不思则罔，思而不学则殆\"的\"罔\"\"殆\"，解释都正确的一项是",
+    "o": [
+     "罔：欺骗蒙蔽人心；殆：危险失败",
+     "罔：迷惑而无所适从；殆：疑惑不解",
+     "罔：空虚无有所得；殆：懈怠懒惰",
+     "罔：迷惑而无所适从；殆：危险失败"
+    ],
+    "a": 1,
+    "k": 2,
+    "src": "教材原文",
+    "e": "\"罔\"＝迷惑、感到迷茫而无所适从；\"殆\"＝疑惑（教材注释）。两句对举：只读书不思考，就会迷惑而无所得；只空想不读书，就会疑惑不解。",
+    "w": "A 与 D 前半句一样，区别只在\"殆\"。把\"殆\"讲成\"危险\"是拿现代义套古义，这是文言题最常见的错法。"
+   },
+   {
+    "id": "c3b5",
+    "s": "下列句子中成语使用恰当的一项是",
+    "o": [
+     "面对突如其来的变故，他首当其冲地挺身而出",
+     "这部小说情节曲折，读来令人忍俊不禁地流下眼泪",
+     "他学习刻苦，每次考试都名列前茅",
+     "她的演讲栩栩如生，赢得了全场阵阵掌声"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "\"名列前茅\"指名次排在前面，与\"学习刻苦\"逻辑一致。其余三处都误用：忍俊不禁＝忍不住笑，与\"流下眼泪\"矛盾；首当其冲＝最先受到攻击或遭遇灾难，不是\"带头冲上去\"；栩栩如生只形容艺术形象逼真，不能形容演讲。",
+    "w": "成语题两步：先看词义，再看语境逻辑。三个错项对应三种典型错法——语义重复、望文生义、对象错配。"
+   }
+  ],
+  "adv": [
+   {
+    "id": "c3a1",
+    "s": "下列对《论语》十二章的理解，不正确的一项是",
+    "o": [
+     "\"知之者不如好之者，好之者不如乐之者\"说明学习方法比学习兴趣更重要",
+     "\"温故而知新，可以为师矣\"强调复习旧知识时要能获得新体会",
+     "\"学而不思则罔，思而不学则殆\"说明学习与思考必须结合",
+     "\"逝者如斯夫，不舍昼夜\"以流水比喻时光流逝之快"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "教材改编",
+    "e": "\"知之→好之→乐之\"是一条<b>由浅入深的态度阶梯</b>：知道＜喜欢＜以此为乐。它讲的是<b>兴趣与乐趣</b>的层级，恰恰说明兴趣比\"知道\"更重要，与选项表述完全相反。",
+    "w": "这是\"反向理解\"题：四个选项里三个是原文的忠实复述，只有一个把主次颠倒了。做题时不要只找\"陌生表述\"，要找\"主次被调换\"的那一个。"
+   },
+   {
+    "id": "c3a2",
+    "s": "《从百草园到三味书屋》中，写\"读的书渐渐加多\"、先生\"似乎很不高兴\"，其用意是",
+    "o": [
+     "说明私塾教学水平低劣，学生一无所获",
+     "突出老师厌恶学生，师生关系极其紧张",
+     "表明作者自幼不喜读书，厌恶一切学习",
+     "含蓄批评三味书屋式的教育束缚儿童身心"
+    ],
+    "a": 3,
+    "k": 3,
+    "src": "教材改编",
+    "e": "作者用\"似乎\"\"大概\"这类模糊词，态度是<b>含蓄的批评</b>而非激烈控诉：批判的是<b>教育方式</b>（死读书、束缚天性），不是某位老师的人品，更不是否定读书本身。文中对先生的描写其实带着尊敬与温情。",
+    "w": "B、C、D 都是\"过度解读\"：把温和的讽刺读成了对抗，把对制度的批评读成了对人的否定。散文阅读题里，\"最克制的那一项\"往往才是对的。"
+   },
+   {
+    "id": "c3a3",
+    "s": "《从百草园到三味书屋》写雪地捕鸟：\"扫开一块雪，露出地面，用一枝短棒支起一面大的竹筛来，下面撒些秕谷，棒上系一条长绳，人远远地牵着……将绳子一拉，便罩住了。\"对其赏析正确的一项是",
+    "o": [
+     "用比喻和拟人手法，写出雪后百草园清新美丽的景色",
+     "用一连串动词，准确写出捕鸟过程，表现百草园的乐趣",
+     "用心理描写，表现\"我\"捕鸟时既紧张又失望的心情",
+     "用夸张手法，突出冬天百草园的荒凉冷清与无趣"
+    ],
+    "a": 1,
+    "k": 3,
+    "src": "教材原文",
+    "e": "扫、支、撒、系、牵、看、拉、罩——一连串动词把捕鸟动作写细，写出孩童捕鸟的过程与乐趣，是\"百草园是乐园\"的具体例证。这段没有比喻拟人，也不是夸张。",
+    "w": "看到\"雪\"就选景物描写，是忽略了下文全是动作；把一连串动词当成心理描写，也是常见误读。"
+   },
+   {
+    "id": "c3a4",
+    "s": "关于《朝花夕拾》，下列说法正确的一项是",
+    "o": [
+     "是小说集，含《故乡》《孔乙己》等篇目",
+     "是散文诗集，含《复仇》《希望》等篇章",
+     "是回忆性散文集，含《狗·猫·鼠》《阿长与〈山海经〉》等",
+     "是杂文集，含《论雷峰塔的倒掉》等文章"
+    ],
+    "a": 2,
+    "k": 3,
+    "src": "教材名著导读",
+    "e": "《朝花夕拾》是<b>回忆性散文集</b>，共 10 篇，包括《狗·猫·鼠》《阿长与〈山海经〉》《从百草园到三味书屋》《藤野先生》等。《野草》是散文诗集，《呐喊》《彷徨》是小说集。",
+    "w": "鲁迅四本集子常被混：《朝花夕拾》散文、《野草》散文诗、《呐喊》小说、《坟》杂文。按\"体裁\"分组记最牢。"
+   },
+   {
+    "id": "c3a5",
+    "s": "下列句子没有语病的一项是",
+    "o": [
+     "这项活动使我们收获了很多",
+     "通过这次活动，使我们收获了很多",
+     "这项活动使我们收获很多收获",
+     "通过这项活动使我们收获很多"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "B、D 是\"<b>通过……使……</b>\"造成的<b>主语残缺</b>——\"通过\"引出的短语做了状语，\"使\"又需要一个主语，结果全句没有主语。C 是\"<b>收获</b>\"重复赘余（动词、宾语同词）。只有 A 主干完整：活动（主）使（谓）我们收获很多（宾）。",
+    "w": "\"通过……使……\"是病句第一大户。判断口诀：删掉\"通过\"看句子还通不通，通就是原句有毛病。"
+   }
+  ]
+ },
+ "eng3": {
+  "base": [
+   {
+    "id": "e3b1",
+    "s": "— What did you do on your school trip yesterday?<br>— We ___ to a farm and ___ a lot of photos.",
+    "o": [
+     "went; take",
+     "go; take",
+     "went; took",
+     "go; took"
+    ],
+    "a": 2,
+    "k": 1,
+    "src": "教材改编",
+    "e": "yesterday 与 did 已把时态锁死在<b>一般过去时</b>，and 连接的两个动词必须同时态：went、took。",
+    "w": "四个选项是\"时态×两个空\"的组合，只要抓住 yesterday，第一个空就能定，第二个空自然跟上。"
+   },
+   {
+    "id": "e3b2",
+    "s": "The number of students in our class ___ 45, and a number of them ___ from Shandong.",
+    "o": [
+     "is; are",
+     "are; is",
+     "is; is",
+     "are; are"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "<b>the number of</b>＝\"……的数量\"，主语是 number，<b>谓语用单数</b>（is）；<b>a number of</b>＝\"许多\"，主语是复数名词，<b>谓语用复数</b>（are）。",
+    "w": "只差一个冠词，主谓就翻个儿。记忆锚点：the number（那个数字）是\"一个\"，a number of（好些个）是\"一群\"。"
+   },
+   {
+    "id": "e3b3",
+    "s": "Three ___ and two ___ took part in the trip.",
+    "o": [
+     "Germen; Englishmans",
+     "Germen; Englishmen",
+     "Germans; Englishmans",
+     "Germans; Englishmen"
+    ],
+    "a": 3,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "German 的复数是规则变化 <b>Germans</b>（不是 Germen）；Englishman 的复数是 <b>Englishmen</b>（man→men）。",
+    "w": "German 里虽然有\"man\"，但不是 man 的复合词，所以不走 men 那条路。真正走 man→men 的是 Englishman、Frenchman、policeman。"
+   },
+   {
+    "id": "e3b4",
+    "s": "Each of the students ___ an English-Chinese dictionary.",
+    "o": [
+     "have",
+     "has",
+     "having",
+     "to have"
+    ],
+    "a": 1,
+    "k": 2,
+    "src": "教材改编",
+    "e": "\"each of + 复数名词\"作主语时，谓语用<b>单数</b>：has。同类还有 neither of、either of、one of。",
+    "w": "看到 of 后面是复数就写 have，是最常见的错。主语是 each，不是 students。"
+   },
+   {
+    "id": "e3b5",
+    "s": "I have some useful ___ about learning English. Let me ___ you.",
+    "o": [
+     "advice; advice",
+     "advise; advice",
+     "advice; advise",
+     "advise; advise"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "<b>advice</b> 是名词（不可数，没有 advices），<b>advise</b> 是动词。第一空 some useful ___ 需要名词，第二空 Let me ___ you 需要动词。",
+    "w": "同根名词与动词的区分看位置：前面有 some/a 就是名词，后面跟宾语就是动词。"
+   }
+  ],
+  "adv": [
+   {
+    "id": "e3a1",
+    "s": "— Did you go to the farm last Sunday?<br>— No, I ___ the piano at home all the morning.",
+    "o": [
+     "was playing",
+     "played",
+     "have played",
+     "play"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "超纲·中考衔接",
+    "e": "\"all the morning\"指过去某一段时间内<b>持续进行</b>的动作，用<b>过去进行时</b> was playing。一般过去时 played 只表示\"做了\"，不含\"一直在做\"的持续感。",
+    "w": "判断过去进行时的信号是\"过去的时间段\"（all morning / at that time / from 7 to 9），不是\"过去的某个点\"。"
+   },
+   {
+    "id": "e3a2",
+    "s": "It ___ hard when we got to the bus stop, so we ___ at the station for half an hour.",
+    "o": [
+     "is raining; stayed",
+     "rained; stayed",
+     "was raining; stay",
+     "was raining; stayed"
+    ],
+    "a": 3,
+    "k": 3,
+    "src": "超纲·中考衔接",
+    "e": "\"when we got to the bus stop\"是一个过去的时间点，那一刻正在下雨——过去进行时 was raining；之后\"在车站待了半小时\"是过去的动作——一般过去时 stayed。这是\"长动作被短动作打断\"的经典结构。",
+    "w": "只按\"过去发生\"一律用一般过去时（B）是最常见错法；后半句写 stay（C）则是忘了过去式。"
+   },
+   {
+    "id": "e3a3",
+    "s": "— ___ you ever ___ to the Great Wall?<br>— Yes, twice.",
+    "o": [
+     "Did; go",
+     "Have; been",
+     "Have; gone",
+     "Did; been"
+    ],
+    "a": 1,
+    "k": 3,
+    "src": "超纲·中考衔接",
+    "e": "ever 是<b>现在完成时</b>的标志词；twice 表示\"去过两次\"的<b>经历</b>，用 have been to（去过已回），不用 have gone to（去了未回）。",
+    "w": "have been to 与 have gone to 的区别是\"人在不在\"：been 是\"去过回来了\"，gone 是\"去了还没回来\"。问经历只能用 been。"
+   },
+   {
+    "id": "e3a4",
+    "s": "The trip was so ___ that we all felt ___ at the end of the day.",
+    "o": [
+     "tiring; tiring",
+     "tired; tiring",
+     "tiring; tired",
+     "tired; tired"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "教材改编",
+    "e": "-ing 形容词修饰<b>事物</b>（令人……的）：the trip was tiring；-ed 形容词修饰<b>人</b>的感受（感到……的）：we felt tired。",
+    "w": "口诀：<b>-ing 让人累，-ed 是人累</b>。主语是物用 -ing，主语是人用 -ed。"
+   },
+   {
+    "id": "e3a5",
+    "s": "— Would you like to go with us?<br>— Sorry, I can't. I ___ for the exam.",
+    "o": [
+     "am preparing",
+     "prepared",
+     "have prepared",
+     "prepare"
+    ],
+    "a": 0,
+    "k": 3,
+    "src": "自编·中考难度",
+    "e": "说话当下\"正在准备\"＝<b>现在进行时</b> am preparing。用一般过去时 prepared 会说成\"我准备过了\"，与\"不能去\"的理由对不上；have prepared 强调\"已准备好\"，也与\"不能去\"矛盾。",
+    "w": "这题的判断依据不是语法标志词，而是<b>逻辑</b>：拒绝邀请的理由必须是\"现在正忙\"，所以只能选进行时。"
+   }
+  ]
+ },
+ "eng8": {
+  "base": [
+   {
+    "id": "e8b1",
+    "s": "The instructions were so vague that nobody could follow them.<br>句中 vague 最接近的意思是",
+    "o": [
+     "detailed",
+     "simple",
+     "unclear",
+     "correct"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "vague＝<b>模糊的、不明确的</b>。从句\"nobody could follow them\"（没人能照着做）就是语境给出的线索——不清楚才没法照做。",
+    "w": "猜词题的第一原则：<b>先看上下文给的因果，再想词义</b>。这里\"没人能照做\"直接指向\"不清楚\"。"
+   },
+   {
+    "id": "e8b2",
+    "s": "She was reluctant to speak in public, so she stayed silent.<br>句中 reluctant 最接近的意思是",
+    "o": [
+     "unwilling",
+     "eager",
+     "unable",
+     "ready"
+    ],
+    "a": 0,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "reluctant＝<b>不情愿的</b>。so she stayed silent 表明她选择了不说话，说明是\"不愿\"而非\"不能\"（unable）。",
+    "w": "unwilling 与 unable 只差一个词根：unwilling 是\"不愿\"，unable 是\"不能\"。语境说\"她保持沉默\"，是主观选择，所以是不愿。"
+   },
+   {
+    "id": "e8b3",
+    "s": "词族闯关：insist / persist / resist / consist 中，表示\"坚持\"的一组是",
+    "o": [
+     "persist, consist",
+     "resist, consist",
+     "insist, resist",
+     "insist, persist"
+    ],
+    "a": 3,
+    "k": 2,
+    "src": "自编·词族卡",
+    "e": "-sist 家族＝\"站着\"：in-（向内站）→<b>insist 坚持主张</b>；per-（始终站）→<b>persist 坚持不懈</b>；re-（反着站）→<b>resist 抵抗</b>；con-（一起站）→<b>consist 由……组成</b>。",
+    "w": "一个词根串四个词：<b>sist＝站</b>。站着不走＝坚持，反向站着＝抵抗，站在一起＝组成。凑齐这一族，这四个词再不会混。"
+   },
+   {
+    "id": "e8b4",
+    "s": "He achieved his goal through years of effort.<br>句中 achieve 的意思是",
+    "o": [
+     "放弃，舍弃",
+     "达到，实现",
+     "推迟，延缓",
+     "怀疑，质疑"
+    ],
+    "a": 1,
+    "k": 2,
+    "src": "教材拓展词",
+    "e": "achieve＝<b>达到、实现</b>，常搭配 goal / success。同族词 achievement（成就）。",
+    "w": "拆字记忆：a + chieve（同 chief，\"顶端\"）→ 走到顶端 → 实现目标。"
+   },
+   {
+    "id": "e8b5",
+    "s": "The number of rare birds in this area has declined sharply.<br>句中 decline 的意思是",
+    "o": [
+     "保持不变",
+     "上升，增长",
+     "下降，减少",
+     "反复波动"
+    ],
+    "a": 2,
+    "k": 2,
+    "src": "自编·中考难度",
+    "e": "decline＝<b>下降、减少</b>，与 sharply（急剧地）搭配，指数量锐减。同义替换常用 decrease、drop、fall。",
+    "w": "这类词在中考阅读里几乎必考\"同义替换\"：decline≈decrease，increase≈rise。把这两组反义对记住，图表题也能用上。"
+   }
+  ]
+ }
+};
+
+/* 题目 → 单元 反查表 */
+var QMAP={};
+Object.keys(Q).forEach(function(uid){
+  ['base','adv'].forEach(function(m){
+    (Q[uid][m]||[]).forEach(function(q){QMAP[q.id]={u:uid,m:m,q:q}})
+  })
+});
+
+/* ============ 状态 ============ */
+var KEY='gk3';
+var ST=load();
+var S={view:'home',sub:'geo',unit:null,mode:'base',qi:0,ans:[],t0:0,qt0:0,lastRes:null,mmSub:'geo'};
+
+function load(){
+  try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    return {star:d.star||{},wrong:d.wrong||{},stat:d.stat||{n:0,r:0},chk:d.chk||{}};
+  }catch(e){return {star:{},wrong:{},stat:{n:0,r:0},chk:{}}}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1900)}
+
+function unitOf(id){for(var i=0;i<UNITS.length;i++)if(UNITS[i].id===id)return UNITS[i];return null}
+function subOf(id){for(var i=0;i<SUB.length;i++)if(SUB[i].id===id)return SUB[i];return null}
+function qsOf(uid,mode){var q=Q[uid];if(!q)return[];return q[mode]||[]}
+function starOf(uid,mode){return ST.star[uid+'-'+mode]||0}
+function wrongCountOf(subId){
+  var n=0;for(var k in ST.wrong){
+    var info=QMAP[k];if(!info)continue;
+    var u=unitOf(info.u);if(u&&u.s===subId)n++;
+  }return n
+}
+function unitDone(subId){
+  var list=UNITS.filter(function(u){return u.s===subId&&u.ready}),a=0;
+  list.forEach(function(u){if(starOf(u.id,'base')>0)a++});return {a:a,b:list.length}
+}
+
+/* ============ 渲染 ============ */
+function render(){
+  var el=document.getElementById('app'),h='';
+  if(S.view==='home')h=viewHome();
+  else if(S.view==='subject')h=viewSubject();
+  else if(S.view==='unit')h=viewUnit();
+  else if(S.view==='quiz')h=viewQuiz();
+  else if(S.view==='result')h=viewResult();
+  else if(S.view==='wrong')h=viewWrong();
+  else if(S.view==='checklist')h=viewChecklist();
+  else if(S.view==='mindmap')h=viewMind();
+  el.innerHTML=h;
+  tabbar();
+  if(S.view==='unit')bindUnits();
+  if(S.view==='subject')bindUnits();
+  if(S.view==='quiz')bindQuiz();
+  if(S.view==='checklist')bindChk();
+  if(S.view==='mindmap')bindMM();
+}
+
+function tabbar(){
+  var t=document.getElementById('tab');
+  var map=[['home','🎯','闯关'],['wrong','📕','错题本'],['checklist','✅','目录自检'],['mindmap','🧠','思维导图']];
+  t.innerHTML=map.map(function(m){
+    var on=(S.view===m[0])||(m[0]==='home'&&['subject','unit','quiz','result'].indexOf(S.view)>=0);
+    return '<b class="'+(on?'on':'')+'"><span class="i">'+m[1]+'</span>'+m[2]+'</b>'
+  }).join('');
+  var bs=t.querySelectorAll('b');
+  bs.forEach(function(b,i){b.onclick=function(){S.view=map[i][0];render();window.scrollTo(0,0)}});
+}
+
+function viewHome(){
+  var days=daysLeft();
+  var h='<div class="hd"><h1>期末闯关</h1><p>烟台 · 初二上（七年上）· 五科全本 · 一关 5 题</p></div>';
+  h+='<div class="cd"><div class="n">'+days+'</div><div class="t"><b>离期末还有 '+days+' 天</b>按 10 天准备计划走，每天 30 题</div></div>';
+  h+='<div class="grid">';
+  SUB.forEach(function(s){
+    var d=unitDone(s.id),w=wrongCountOf(s.id);
+    var pct=d.b?Math.round(d.a/d.b*100):0;
+    h+='<div class="sub" data-sub="'+s.id+'"><i class="bar" style="background:'+s.c+'"></i>'
+      +'<div class="nm">'+s.n+'</div><div class="vr">'+s.v+'</div>'
+      +'<div class="pg"><i style="width:'+pct+'%;background:'+s.c+'"></i></div>'
+      +'<div class="st"><span>已过 '+d.a+'/'+d.b+' 单元</span><span>错题 <em>'+w+'</em></span></div></div>';
+  });
+  h+='</div>';
+  h+='<div class="note"><b>关于这一版：</b>五科结构已按 2024 版教材目录搭好；每科<b>先填 1 个单元的完整题目</b>作为难度样板（共 55 题），其余单元按批次补。这批题刻意做成"不能靠选最长、不能靠排除法"——你看难度够不够。</div>';
+  return h;
+}
+
+function daysLeft(){
+  var now=new Date(),end=new Date('2027-01-10T00:00:00');
+  var d=Math.ceil((end-now)/86400000);return d>0?d:0;
+}
+
+function viewSubject(){
+  var s=subOf(S.sub);
+  var h='<div class="qtop"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span>'
+    +'<span class="ct">'+s.n+'</span></div>';
+  h+='<div class="hd" style="padding-top:4px"><h1 style="font-size:22px">'+s.n+'</h1><p>'+s.v+' · 全本 '+UNITS.filter(function(u){return u.s===s.id}).length+' 个单元</p></div>';
+  h+='<div class="card">';
+  UNITS.filter(function(u){return u.s===s.id}).forEach(function(u){
+    var b=starOf(u.id,'base'),a=starOf(u.id,'adv');
+    var st='';
+    if(u.ready){st='基础'+stars(b)+' 拔高'+stars(a)}
+    else st='待填充';
+    h+='<div class="un'+(u.ready?'':' empty')+'" data-unit="'+u.id+'">'
+      +'<div class="ic" style="background:'+(u.ready?s.c:'#c7c7cc')+'">'+u.num+'</div>'
+      +'<div class="tx"><b>'+u.t+'</b><span>'+u.d+' · '+st+'</span></div>'
+      +'<div class="rt">›</div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+function stars(n){if(!n)return'···';var x='';for(var i=0;i<3;i++)x+=i<n?'★':'☆';return x}
+
+function viewUnit(){
+  var u=unitOf(S.unit),s=subOf(u.s);
+  if(!u.ready)return notReady(u,s);
+  var h='<div class="qtop"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span>'
+    +'<span class="ct">'+s.n+'</span></div>';
+  h+='<div class="hd" style="padding-top:4px"><h1 style="font-size:20px;line-height:1.35">'+u.t+'</h1><p>'+u.d+'</p></div>';
+  var hasAdv=qsOf(u.id,'adv').length>0;
+  h+='<div class="lv">'
+    +'<div class="b'+(starOf(u.id,'base')?' done':'')+'" data-lv="base"><h4>基础关</h4><p>教材与习题 · '+qsOf(u.id,'base').length+' 题</p><div class="s">'+stars(starOf(u.id,'base'))+'</div></div>';
+  if(hasAdv){
+    h+='<div class="b'+(starOf(u.id,'adv')?' done':'')+'" data-lv="adv"><h4>拔高关</h4><p>换情境 · 举一反三 · '+qsOf(u.id,'adv').length+' 题</p><div class="s">'+stars(starOf(u.id,'adv'))+'</div></div>';
+  }else{
+    h+='<div class="b" style="opacity:.5;border-style:dashed"><h4>单关专项</h4><p>本单元只有一关</p><div class="s">···</div></div>';
+  }
+  h+='</div>';
+  var wl=[];
+  (qsOf(u.id,'base').concat(qsOf(u.id,'adv'))).forEach(function(q){if(ST.wrong[q.id])wl.push(q)});
+  h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e">本单元错题 <b style="color:#d93025">'+wl.length+'</b> 道'+(wl.length?' · 做对一次自动消除':' · 全对')+'</div>';
+  h+='<div class="btnrow"><button class="b2" id="goWrong">看错题本</button></div>';
+  return h;
+}
+
+function notReady(u,s){
+  return '<div class="qtop"><span class="bk" data-back="1">‹ 返回</span></div>'
+   +'<div class="hd"><h1 style="font-size:20px;line-height:1.4">'+u.t+'</h1><p>'+u.d+'</p></div>'
+   +'<div class="note">这个单元的题目在第 2–3 批补上（按计划 1/3–1/7 陆续到）。<br><br>'
+   +'本版先给你看结构和难度：<b>'+s.n+'</b>的样板单元已经填满 10 题，可以先做那一关判断难度够不够。</div>'
+   +'<div class="btnrow"><button class="b1" id="goReady">去做已填充的单元</button></div>';
+}
+
+var _hiddenAt=0;
+function shuffle4(){var a=[0,1,2,3];for(var i=3;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function quizList(){
+  if(S.mode==='wrong')return S.wrongList||[];
+  var u=unitOf(S.unit);if(!u)return[];
+  return qsOf(u.id,S.mode);
+}
+function optPerm(q){
+  if(S.permQ!==q.id||!S.perm||S.perm.length!==4){S.perm=shuffle4();S.permQ=q.id}
+  return S.perm;
+}
+function viewQuiz(){
+  var list=quizList(),q=list[S.qi];
+  if(!q)return '<div class="note">这一关没有题目。</div>';
+  var perm=optPerm(q);
+  var u=(S.mode==='wrong')?null:unitOf(S.unit),s=u?subOf(u.s):null;
+  var pct=Math.round(S.qi/list.length*100);
+  var tag=(S.mode==='wrong')?'错题重做':(s.n+' · '+(S.mode==='base'?'基础关':'拔高关'));
+  var h='<div class="qtop"><span class="bk" data-back="1">‹ 退出</span>'
+    +'<div class="pg2"><i style="width:'+pct+'%"></i></div>'
+    +'<span class="ct">'+S.qi+'/'+list.length+'</span></div>';
+  h+='<div class="qbox">';
+  h+='<span class="qtag">'+tag+' · 难度'+stars(q.k)+' · '+q.src+'</span>';
+  h+='<div class="qstem">'+q.s+'</div><div class="opts">';
+  perm.forEach(function(oi,i){
+    h+='<div class="opt" data-opt="'+i+'"><span class="k">'+'ABCD'[i]+'</span><span>'+q.o[oi]+'</span></div>';
+  });
+  h+='</div><div id="fb"></div></div>';
+  return h;
+}
+
+function bindQuiz(){
+  var list=quizList(),q=list[S.qi];
+  if(!q)return;
+  var perm=optPerm(q);
+  var u=(S.mode==='wrong')?null:unitOf(S.unit);
+  S.qt0=Date.now();_hiddenAt=0;
+  var box=document.querySelector('.opts');
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    o.onclick=function(){
+      if(box.dataset.done)return;
+      box.dataset.done='1';
+      var pos=+o.dataset.opt, real=perm[pos], correctPos=perm.indexOf(q.a);
+      var ok=(real===q.a), used=Date.now()-S.qt0;
+      // 蒙对：只有"答对"且极快才算；答错且快属于"没印象"，不能标成蒙对
+      var guess=(ok&&used<700);
+      var prev=ST.wrong[q.id];
+      opts.forEach(function(x,i){
+        if(i===correctPos)x.classList.add('ok');
+        else if(i===pos)x.classList.add('no');
+        else x.classList.add('dim');
+      });
+      ST.stat.n++;if(ok)ST.stat.r++;
+      var cleared=0,stillLeft=0;
+      if(!ok||guess){
+        var w=prev||{c:0,ok:0};
+        w.c=w.c+1;w.my=real;w.t=used;w.g=guess?1:0;
+        if(!ok)w.ok=0;
+        ST.wrong[q.id]=w;
+      }else if(prev){
+        if(prev.ok){delete ST.wrong[q.id];cleared=1}
+        else{prev.ok=1;prev.t=used;ST.wrong[q.id]=prev;stillLeft=1}
+      }
+      save();
+      var fb='<div class="exp"><b>正确答案：'+'ABCD'[correctPos]+'. '+q.o[q.a]+'</b><br>'+q.e;
+      if(q.w)fb+='<div class="why"><b>为什么容易错：</b>'+q.w+'</div>';
+      if(guess)fb+='<div class="why">⚡ 只用了 '+(used/1000).toFixed(1)+' 秒就选对——按"蒙对"记入错题本，隔天再问一次。</div>';
+      if(!ok)fb+='<div class="why">✗ 用时 '+(used/1000).toFixed(1)+' 秒，已记入错题本。</div>';
+      if(cleared)fb+='<div class="why">✓ 连续两次答对，这题已从错题本消除。</div>';
+      if(stillLeft)fb+='<div class="why">✓ 答对一次，这题还留在错题本——隔天再答对一次才消除。</div>';
+      fb+='</div>';
+      fb+='<button class="next" id="nx">'+(S.qi+1<list.length?'下一题':'看结果')+'</button>';
+      document.getElementById('fb').innerHTML=fb;
+      document.getElementById('nx').onclick=function(){
+        S.qi++;
+        if(S.qi<list.length){S.view='quiz';render();window.scrollTo(0,0)}
+        else finish(u,list);
+      };
+      S.ans.push({ok:ok,guess:guess,t:used});
+    };
+  });
+  var bks=document.querySelectorAll('[data-back]');
+  bks.forEach(function(b){b.onclick=function(){
+    if(confirm('退出会丢掉这一关的进度，确定吗？')){
+      S.view=(S.mode==='wrong')?'wrong':'subject';render()
+    }
+  }});
+}
+
+function finish(u,list){
+  var right=S.ans.filter(function(a){return a.ok}).length;
+  // 星级只算"真答对"：蒙对不进星级，否则会出现"满星 + 全进错题本"
+  var eff=S.ans.filter(function(a){return a.ok&&!a.guess}).length;
+  var guesses=S.ans.filter(function(a){return a.ok&&a.guess}).length;
+  var total=list.length;
+  var st=eff===total?3:(total-eff<=1?2:(eff>=Math.ceil(total/2)?1:0));
+  if(u){var key=u.id+'-'+S.mode;if((ST.star[key]||0)<st)ST.star[key]=st;save()}
+  S.lastRes={right:right,eff:eff,guesses:guesses,total:total,st:st,u:u,mode:S.mode,ans:S.ans.slice()};
+  S.ans=[];S.view='result';render();window.scrollTo(0,0);
+}
+
+function viewResult(){
+  var r=S.lastRes;
+  var title=(r.mode==='wrong')?'错题重做':(r.u.t+' · '+(r.mode==='base'?'基础关':'拔高关'));
+  var h='<div class="res"><div class="st'+(r.st?'':' gray')+'">'+(r.st?stars(r.st):'☆☆☆')+'</div>';
+  h+='<h2>'+(r.st===3?'全对，满星':r.st===2?'只差一点':r.st===1?'过半，还要再过一遍':'错得比较多，别急')+'</h2>';
+  h+='<p>'+title+'</p>';
+  h+='<div class="grid2"><div><b>'+r.eff+'/'+r.total+'</b><span>答对</span></div>'
+   +'<div><b>'+Math.round(r.eff/r.total*100)+'%</b><span>正确率</span></div>'
+   +'<div><b>'+(r.ans.reduce(function(a,b){return a+b.t},0)/1000).toFixed(0)+'s</b><span>总用时</span></div></div>';
+  if(r.guesses)h+='<div class="note" style="margin:14px 0 0">其中 '+r.guesses+' 题是"蒙对"（不到 0.7 秒选对），不计入星级，已进错题本。</div>';
+  h+='<div class="btnrow"><button class="b1" id="again">再做一遍</button><button class="b2" id="bw">看错题本</button></div>';
+  h+='<div class="btnrow"><button class="b2" id="bs">'+(r.mode==='wrong'?'回错题本':'回单元列表')+'</button></div>';
+  h+='</div>';
+  return h;
+}
+
+function viewWrong(){
+  var ks=Object.keys(ST.wrong);
+  var h='<div class="hd"><h1>错题本</h1><p>连答两次对才消除 · 这就是你的背诵清单</p></div>';
+  if(!ks.length)return h+'<div class="note" style="background:#f2faf3;border-color:#c6e7cc;color:#2b6b3a">还没有错题。做几关就会在这里出现。</div>';
+  h+='<div class="btnrow" style="margin:0 0 10px"><button class="b1" id="redoWrong">重做这 '+ks.length+' 道错题</button></div>';
+  h+='<div class="btnrow" style="margin:0 0 16px"><button class="b2" id="copy">一键复制全部错题</button></div>';
+  var bySub={};
+  ks.forEach(function(k){
+    var info=QMAP[k];if(!info)return;
+    var u=unitOf(info.u);if(!u)return;
+    if(!bySub[u.s])bySub[u.s]=[];
+    bySub[u.s].push({k:k,u:u});
+  });
+  SUB.forEach(function(s){
+    if(!bySub[s.id])return;
+    h+='<div class="sec">'+s.n+' · '+bySub[s.id].length+' 道</div>';
+    bySub[s.id].forEach(function(o){
+      var w=ST.wrong[o.k];
+      var q=QMAP[o.k].q;
+      if(!q)return;
+      var kind=(w.t<4000)?'kind':'kind slow';
+      var kindTxt=(w.t<4000)?'没印象':'记混了';
+      if(w.g){kind='kind guess';kindTxt='蒙对'}
+      var flag=w.ok?'<i style="color:#2b6b3a;font-weight:700">已对1次·再对1次消除</i>':'';
+      h+='<div class="wq"><div class="m"><i>'+o.u.t+'</i><span class="'+kind+'">'+kindTxt+'</span><i>错 '+w.c+' 次</i><i>'+(w.t/1000).toFixed(1)+' 秒</i>'+flag+'</div>';
+      h+='<div class="s2">'+q.s+'</div>';
+      h+='<div class="row"><span class="lb">你选的</span><span class="va bad">'+q.o[w.my]+'</span></div>';
+      h+='<div class="row"><span class="lb">正确</span><span class="va good">'+q.o[q.a]+'</span></div>';
+      h+='<div class="ex">'+q.e+'</div></div>';
+    });
+  });
+  return h;
+}
+
+function viewChecklist(){
+  var h='<div class="hd"><h1>目录自检</h1><p>做完一个单元打勾 · 空格就是还没复习到的</p></div>';
+  SUB.forEach(function(s){
+    var us=UNITS.filter(function(u){return u.s===s.id});
+    var done=us.filter(function(u){return ST.chk[u.id]}).length;
+    h+='<div class="sec">'+s.n+' · '+done+'/'+us.length+'</div><div class="card">';
+    us.forEach(function(u){
+      h+='<div class="chk'+(ST.chk[u.id]?' on':'')+'" data-chk="'+u.id+'"><span class="bx">✓</span>'
+        +'<span class="ns">'+u.t+'</span></div>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+
+function viewMind(){
+  var h='<div class="hd"><h1>本册思维导图</h1><p>按 2024 版教材目录整理 · 点上面切科目</p></div>';
+  h+='<div class="seg">'+SUB.map(function(s){
+    return '<b class="'+(S.mmSub===s.id?'on':'')+'" data-mm="'+s.id+'">'+s.n+'</b>'
+  }).join('')+'</div>';
+  h+='<div class="mm">'+MM[S.mmSub]+'</div>';
+  return h;
+}
+
+/* ============ 思维导图数据 ============ */
+var MM={
+geo:'<span class="root">中国地理（鲁教版七上）</span>'
+ +'<ul>'
+ +'<li class="lv1"><span class="nd">第一章 从世界看中国</span><ul>'
+ +'<li class="lv2"><span class="nd">疆域：半球位置、纬度位置、海陆位置、四至点</span></li>'
+ +'<li class="lv2"><span class="nd">人口：分布不均，黑河—腾冲线</span></li>'
+ +'<li class="lv2"><span class="nd">民族：56 个，分布"大散居、小聚居、交错杂居"</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第二章 中国的自然环境</span><ul>'
+ +'<li class="lv2"><span class="nd">地形：西高东低三级阶梯（昆祁横／大太巫雪）</span></li>'
+ +'<li class="lv2"><span class="nd">气候：季风显著（海陆热力差异）、复杂多样、雨热同期</span></li>'
+ +'<li class="lv2"><span class="nd">河流湖泊：长江、黄河的水文特征与治理</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第三章 中国的自然资源</span><ul>'
+ +'<li class="lv2"><span class="nd">土地资源：类型齐全、耕地比重小、分布不均</span></li>'
+ +'<li class="lv2"><span class="nd">水资源：时空分布不均，南水北调</span></li>'
+ +'<li class="lv2"><span class="nd">矿产与海洋资源：分布与开发</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第四章 中国的经济发展</span><ul>'
+ +'<li class="lv2"><span class="nd">农业：因地制宜，东耕西牧</span></li>'
+ +'<li class="lv2"><span class="nd">工业：沿海、沿江、沿铁路分布</span></li>'
+ +'<li class="lv2"><span class="nd">交通运输：铁路干线、方式选择</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第五章 建设美丽中国</span><ul>'
+ +'<li class="lv2"><span class="nd">自然灾害与防灾减灾</span></li>'
+ +'<li class="lv2"><span class="nd">环境保护与可持续发展</span></li></ul></li>'
+ +'</ul>',
+bio:'<span class="root">生物学（鲁科版七上）</span>'
+ +'<ul>'
+ +'<li class="lv1"><span class="nd">第四单元 生物与环境</span><ul>'
+ +'<li class="lv2"><span class="nd">第一章 生态系统</span><ul>'
+ +'<li class="leaf"><span class="nd">生物与环境的相互作用（生态因素、适应与影响）</span></li>'
+ +'<li class="leaf"><span class="nd">生态系统的结构和功能（生产者／消费者／分解者、食物链、能量流动）</span></li>'
+ +'<li class="leaf"><span class="nd">生物圈是最大的生态系统</span></li></ul></li>'
+ +'<li class="lv2"><span class="nd">第二章 生态安全</span><ul>'
+ +'<li class="leaf"><span class="nd">生态系统的自我调节能力（有一定限度）</span></li>'
+ +'<li class="leaf"><span class="nd">人类活动对生态环境的影响</span></li>'
+ +'<li class="leaf"><span class="nd">保护生物圈就是保护生态安全</span></li></ul></li>'
+ +'</ul></li>'
+ +'<li class="lv1"><span class="nd">第五单元 植物的生活</span><ul>'
+ +'<li class="lv2"><span class="nd">第一章 绿色开花植物的生命周期</span><ul>'
+ +'<li class="leaf"><span class="nd">种子的萌发（自身条件＋外界条件）</span></li>'
+ +'<li class="leaf"><span class="nd">植株的生长（根尖结构、芽的发育、无机盐）</span></li>'
+ +'<li class="leaf"><span class="nd">开花和结果（花的结构、传粉、受精、果实形成）</span></li></ul></li>'
+ +'<li class="lv2"><span class="nd">第二章 植物体内的物质与能量变化</span><ul>'
+ +'<li class="leaf"><span class="nd">水的利用与散失（蒸腾作用的意义）</span></li>'
+ +'<li class="leaf"><span class="nd">光合作用（叶绿体、原料、产物、条件）</span></li>'
+ +'<li class="leaf"><span class="nd">呼吸作用（线粒体，有光无光都进行）</span></li>'
+ +'<li class="leaf"><span class="nd">植物在生物圈中的作用（碳—氧平衡、水循环）</span></li></ul></li>'
+ +'</ul></li></ul>',
+his:'<span class="root">中国近代史（人教部编第三册）</span>'
+ +'<ul>'
+ +'<li class="lv1"><span class="nd">列强侵略一条线</span><ul>'
+ +'<li class="leaf"><span class="nd">鸦片战争（1840）→《南京条约》→开始沦为</span></li>'
+ +'<li class="leaf"><span class="nd">第二次鸦片战争→《北京条约》→进一步加深</span></li>'
+ +'<li class="leaf"><span class="nd">甲午中日战争（1894）→《马关条约》→大大加深、设厂＝资本输出</span></li>'
+ +'<li class="leaf"><span class="nd">八国联军（1900）→《辛丑条约》→完全沦为</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">救亡探索一条线（器物→制度→思想）</span><ul>'
+ +'<li class="leaf"><span class="nd">洋务运动（自强、求富）——器物</span></li>'
+ +'<li class="leaf"><span class="nd">戊戌变法（1898）——制度（君主立宪）</span></li>'
+ +'<li class="leaf"><span class="nd">辛亥革命（1911）——制度（民主共和）</span></li>'
+ +'<li class="leaf"><span class="nd">新文化运动（1915）——思想</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">新民主主义革命</span><ul>'
+ +'<li class="leaf"><span class="nd">五四运动（1919）→ 中国共产党诞生（1921）</span></li>'
+ +'<li class="leaf"><span class="nd">北伐战争 → 井冈山道路 → 长征（1934—1936，遵义会议）</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">抗战与解放</span><ul>'
+ +'<li class="leaf"><span class="nd">九一八（1931）→ 七七事变（1937）→ 抗战胜利（1945）</span></li>'
+ +'<li class="leaf"><span class="nd">内战爆发 → 三大战役 → 南京解放（1949）</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">经济社会</span><ul>'
+ +'<li class="leaf"><span class="nd">民族工业的曲折发展、社会生活变化、教育文化</span></li></ul></li></ul>',
+chn:'<span class="root">语文（统编五四制七上）</span>'
+ +'<ul>'
+ +'<li class="lv1"><span class="nd">第一单元 四季美景</span><ul><li class="leaf"><span class="nd">春／济南的冬天／雨的四季／古代诗歌四首</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第二单元 至爱亲情</span><ul><li class="leaf"><span class="nd">秋天的怀念／散步／散文诗二首／《世说新语》二则</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第三单元 学习生活</span><ul><li class="leaf"><span class="nd">从百草园到三味书屋／往事依依／再塑生命的人／《论语》十二章</span></li>'
+ +'<li class="leaf"><span class="nd">名著：《朝花夕拾》</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第四单元 人生感悟</span><ul><li class="leaf"><span class="nd">纪念白求恩／回忆我的母亲／梅岭三章／诫子书</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第五单元 人与动物（活动·探究）</span><ul><li class="leaf"><span class="nd">猫／我的白鸽／大雁归来／狼</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">第六单元 想象之翼</span><ul><li class="leaf"><span class="nd">小圣施威降大圣／皇帝的新装／女娲造人／寓言四则</span></li>'
+ +'<li class="leaf"><span class="nd">名著：《西游记》</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">必背古诗文（贯穿全册）</span><ul>'
+ +'<li class="leaf"><span class="nd">观沧海／次北固山下／闻王昌龄左迁龙标遥有此寄／天净沙·秋思</span></li>'
+ +'<li class="leaf"><span class="nd">峨眉山月歌／江南逢李龟年／行军九日思长安故园／夜上受降城闻笛</span></li>'
+ +'<li class="leaf"><span class="nd">秋词／夜雨寄北／十一月四日风雨大作／潼关</span></li></ul></li></ul>',
+eng:'<span class="root">英语（鲁教版五四制七上）</span>'
+ +'<ul>'
+ +'<li class="lv1"><span class="nd">Unit 1 Here and Now（现在进行时）</span></li>'
+ +'<li class="lv1"><span class="nd">Unit 2 Rain or Shine（天气·现在进行时二）</span></li>'
+ +'<li class="lv1"><span class="nd">Unit 3 A Day to Remember（一般过去时一）</span></li>'
+ +'<li class="lv1"><span class="nd">Unit 4 Once upon a Time（一般过去时二）</span></li>'
+ +'<li class="lv1"><span class="nd">Unit 5 Happy Holiday（不定代词）</span></li>'
+ +'<li class="lv1"><span class="nd">Unit 6 Home Sweet Home（can/could 表请求）</span></li>'
+ +'<li class="lv1"><span class="nd">Unit 7 Avoid Danger, Keep Safe（安全与建议）</span></li>'
+ +'<li class="lv1"><span class="nd">语法主线</span><ul>'
+ +'<li class="leaf"><span class="nd">现在进行时 → 一般过去时（一、二）→ 不定代词 → can/could</span></li></ul></li>'
+ +'<li class="lv1"><span class="nd">词汇主线（超纲词专项）</span><ul>'
+ +'<li class="leaf"><span class="nd">语境猜词：vague／reluctant／decline／achieve</span></li>'
+ +'<li class="leaf"><span class="nd">词族卡：-sist（insist／persist／resist／consist）</span></li></ul></li></ul>'
+};
+
+/* ============ 绑定 ============ */
+function bindUnits(){
+  document.querySelectorAll('[data-sub]').forEach(function(e){
+    e.onclick=function(){S.sub=e.dataset.sub;S.view='subject';render();window.scrollTo(0,0)}
+  });
+  document.querySelectorAll('[data-unit]').forEach(function(e){
+    e.onclick=function(){S.unit=e.dataset.unit;S.view='unit';render();window.scrollTo(0,0)}
+  });
+  document.querySelectorAll('[data-back]').forEach(function(e){
+    e.onclick=function(){
+      if(S.view==='unit'){S.view='subject'}
+      else if(S.view==='subject'){S.view='home'}
+      else S.view='home';
+      render();window.scrollTo(0,0)
+    }
+  });
+  var gr=document.getElementById('goReady');
+  if(gr)gr.onclick=function(){
+    var u=UNITS.filter(function(x){return x.s===S.sub&&x.ready})[0];
+    if(u){S.unit=u.id;S.view='unit';render()}
+  };
+  var gw=document.getElementById('goWrong');
+  if(gw)gw.onclick=function(){S.view='wrong';render();window.scrollTo(0,0)};
+  document.querySelectorAll('[data-lv]').forEach(function(e){
+    e.onclick=function(){
+      S.mode=e.dataset.lv;S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)
+    }
+  });
+}
+
+function bindChk(){
+  document.querySelectorAll('[data-chk]').forEach(function(e){
+    e.onclick=function(){
+      var k=e.dataset.chk;
+      if(ST.chk[k])delete ST.chk[k];else ST.chk[k]=1;
+      save();render();
+    }
+  });
+}
+function bindMM(){
+  document.querySelectorAll('[data-mm]').forEach(function(e){
+    e.onclick=function(){S.mmSub=e.dataset.mm;render();window.scrollTo(0,0)}
+  });
+}
+
+/* 计时暂停：切后台 / 锁屏期间不计入用时 */
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){_hiddenAt=Date.now()}
+  else if(_hiddenAt){if(S.qt0)S.qt0+=Date.now()-_hiddenAt;_hiddenAt=0}
+});
+
+/* 结果页按钮 & 错题本复制 —— 用事件委托 */
+document.addEventListener('click',function(ev){
+  var t=ev.target;
+  if(t.id==='again'){S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)}
+  if(t.id==='bw'){S.view='wrong';render();window.scrollTo(0,0)}
+  if(t.id==='bs'){
+    if(S.lastRes.mode==='wrong'){S.view='wrong'}else{S.sub=S.lastRes.u.s;S.view='subject'}
+    render();window.scrollTo(0,0)
+  }
+  if(t.id==='redoWrong'){
+    var rl=[];
+    Object.keys(ST.wrong).forEach(function(k){var info=QMAP[k];if(info&&info.q)rl.push(info.q)});
+    if(!rl.length){toast('没有错题');return}
+    S.wrongList=rl;S.mode='wrong';S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)
+  }
+  if(t.id==='copy'){
+    var lines=[];
+    Object.keys(ST.wrong).forEach(function(k){
+      var info=QMAP[k];if(!info)return;
+      var u=unitOf(info.u);if(!u)return;
+      var q=info.q;
+      lines.push('【'+subOf(u.s).n+'·'+u.t+'】错'+ST.wrong[k].c+'次');
+      lines.push(q.s.replace(/<[^>]+>/g,''));
+      lines.push('我的答案：'+q.o[ST.wrong[k].my]);
+      lines.push('正确答案：'+q.o[q.a]);
+      lines.push('');
+    });
+    var txt=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('已复制 '+Object.keys(ST.wrong).length+' 道错题')})
+      .catch(function(){fallbackCopy(txt)});
+    }else fallbackCopy(txt);
+  }
+});
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('已复制')}catch(e){toast('复制失败，请长按选择')}
+  document.body.removeChild(ta);
+}
+
+render();
+</script>
+</body>
+</html>
