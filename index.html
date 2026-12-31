@@ -2181,7 +2181,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.22';
+var QB_VER='2026-12-31.23';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2216,17 +2216,19 @@ function load(){
   return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
           day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
           dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1),
-          time:d.time||0,timeDay:d.timeDay||{d:'',s:0}}
+          time:d.time||0,timeDay:d.timeDay||{d:'',s:0},defV:d.defV||''}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
+/* 默认风格改为第一版（经典）：只在本次口径变更时迁移一次，之后手动切换照旧记住 */
+if(ST.defV!=='.23'){ST.theme='classic';ST.defV='.23';save()}
 
 /* ===== 界面风格：经典 / 描边贴纸 / 2D 动漫（默认动漫，可随时切）===== */
 var THEMES=[['classic','经典'],['sticker','描边'],['anime','动漫']];
 /* 首页一键切换：经典（第一版）⇄ 动漫（现在这版）；描边版仍在学习页选 */
 function themeShort(){var n=themeNow();return n==='classic'?'↺ 2D 版':(n==='anime'?'↺ 第一版':'↺ 2D 版')}
 function themeSwap(){applyTheme(themeNow()==='anime'?'classic':'anime');render();toast(themeNow()==='classic'?'已切到第一版（经典）':'已切回 2D 版')}
-function themeNow(){var t=ST.theme||'anime';return (t==='classic'||t==='sticker'||t==='anime')?t:'anime'}
+function themeNow(){var t=ST.theme||'classic';return (t==='classic'||t==='sticker'||t==='anime')?t:'classic'}
 function applyTheme(t){
   if(t){ST.theme=t;try{save()}catch(e){}}
   var n=themeNow();
