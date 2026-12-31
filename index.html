@@ -2146,7 +2146,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.15';
+var QB_VER='2026-12-31.16';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2576,7 +2576,7 @@ function viewHome(){
    +'<span class="hm-chip'+(c2?' on':'')+'">'+(c2?'✓':'②')+' 复习错题</span>'
    +'<span class="hm-chip'+(c3?' on':'')+'">'+(c3?'✓':'③')+' 挑战 1 关</span></div>'
    +'<button class="hm-main" id="hmGo"><span>'+(res?'继续上次 · 第 '+(res.qi+1)+' 题':'开始今日第一关')+'</span><i>→</i></button>'
-   +'<div class="hm-rec"><span>⏱ 约 2 分钟 · '+(rec?(rec.cont?'接着上次：':'推荐：')+subOf(rec.u.s).n+' · '+unitWhere(rec.u)+(rec.cont?' '+(rec.done||0)+'/'+rec.n:''):'先选一科')+'</span></div>'
+   +'<div class="hm-rec"><span>'+(rec?(rec.cont?('⏱ 还剩 '+(rec.n-(rec.done||0))+' 题 · 约 '+Math.max(1,Math.round((rec.n-(rec.done||0))*0.4))+' 分钟'):('⏱ 约 2 分钟 · 推荐：'+subOf(rec.u.s).n+' · '+unitWhere(rec.u))):'⏱ 约 2 分钟 · 先选一科')+'</span></div>'
    +'<div class="hm-qcard"><div class="qc1"><svg viewBox="0 0 24 24"><path d="M3.2 5.6c0-.8.7-1.4 1.5-1.4H11v14.6H4.9c-.5 0-1 .3-1.2.8l-.5-.7V5.6Z" fill="#FFE0A3" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><path d="M20.8 5.6c0-.8-.7-1.4-1.5-1.4H13v14.6h6.1c.5 0 1 .3 1.2.8l.5-.7V5.6Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
    +'<span>'+(q?q.s:'')+' · 今日一句</span></div></div>'
    +'</div>';
