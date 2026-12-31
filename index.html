@@ -2177,9 +2177,12 @@ Object.keys(Q).forEach(function(uid){
    wrong[qid]={n(错次), streak(连续答对次数), firstOk(首次答对时间), lastAt(最近作答),
                cause(最近错因), causes(各错因次数), my(上次所选选项文本)} */
 var KEY='gk4',OLDKEY='gk3';
+var _genWiped=false;
+/* 存档代：改这个值=下一次打开时学习记录整体清零 */
+var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.26';
+var QB_VER='2026-12-31.28';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2211,13 +2214,22 @@ function load(){
     d={star:o.star||{},prog:o.prog||{},q:o.q||null,chk:o.chk||{},wrong:migWrong(o.wrong||{}),
        day:{},stat:{n:0,r:0}}
   }
-  return {ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
+  var r={ver:4,star:d.star||{},prog:d.prog||{},q:d.q||null,chk:d.chk||{},wrong:d.wrong||{},
           day:d.day||{},stat:d.stat||{n:0,r:0},pre:d.pre||{},wish:d.wish||[],fbLog:d.fbLog||[],
           dev:d.dev||'',diff:d.diff||'',sentAt:d.sentAt||0,theme:d.theme||'',mnSelf:(d.mnSelf===0?0:1),
-          time:d.time||0,timeDay:d.timeDay||{d:'',s:0},defV:d.defV||''}
+          time:d.time||0,timeDay:d.timeDay||{d:'',s:0},defV:d.defV||'',gen:d.gen||''};
+  /* 存档代 GEN：一次性把学习记录清零（进度/星级/错题/统计/累计时长/愿望/提交日志），
+     主题与自测、设备等偏好保留，之后照常累积 */
+  if(r.gen!==GEN){
+    r.gen=GEN;r.star={};r.prog={};r.q=null;r.chk={};r.wrong={};r.day={};
+    r.stat={n:0,r:0};r.pre={};r.wish=[];r.fbLog=[];r.sentAt=0;r.time=0;r.timeDay={d:'',s:0};
+    _genWiped=true;
+  }
+  return r
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var ST=load();
+if(_genWiped)save();   /* 清零后立刻落盘，避免下次打开按旧存档再清一遍 */
 /* 默认风格改为第一版（经典）：只在本次口径变更时迁移一次，之后手动切换照旧记住 */
 if(ST.defV!=='.23'){ST.theme='classic';ST.defV='.23';save()}
 
