@@ -508,6 +508,63 @@ html.wm #tab{padding-right:126px;padding-left:28px}
 .unit2 .ut .us i{font-style:normal;color:#f0a500;letter-spacing:.5px}
 .unit2 .ur{color:#c8c8cc;font-size:16px}
 .unit2:active{transform:scale(.99)}
+
+/* ===== 2D 描边风主题（.11）===== */
+:root{--ink:#20242e;--paper:#fdf6e6;--green:#2f7a58;--sun:#ffd166}
+html,body{background:var(--paper);color:var(--ink);
+  background-image:radial-gradient(rgba(32,36,46,.10) 1.3px,transparent 1.3px);
+  background-size:16px 16px;background-attachment:fixed}
+.hd h1,.hm-top h1{font-weight:800;letter-spacing:-.2px}
+.cd,.sub,.hm-card,.hm-qcard,.hm-ach,.hm-rescue,.tip,.sb-rec,.ck,.cu2,.un,.unit2,.note,.quote,.qbox,.res .grid2,.zj,.chk,.wish,.wq,.mat,.card,.mode2 .mc,.lv .b,.prebox{
+  border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;
+  border-radius:16px!important;background:#fffdf7}
+.note{background:#fff6d9!important;color:#6b5216!important}
+.quote{background:#f3f8ff!important;border-left:2px solid var(--ink)!important}
+.un,.unit2,.zj,.wq{margin-bottom:9px}
+.hm-hero,.sb-hero{border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);
+  background-image:none!important}
+.hm-hero{background:var(--green)!important}
+.hm-hero:before,.hm-hero:after,.sb-hero:before,.sb-hero:after{display:none}
+.hm-tag,.sb-chip,.sb-lv,.chips b,.kind,.hm-chip,.sb-meta b{border:1.5px solid var(--ink)}
+.hm-tag,.sb-chip{background:rgba(255,255,255,.92)!important;color:var(--ink)!important}
+.sb-ic{background:#fff!important;border:2px solid var(--ink)!important;border-radius:16px!important}
+.sb-ic svg{width:34px;height:34px;display:block}
+.hm-sub .ic{border:2px solid var(--ink);border-radius:14px}
+.hm-sub .ic svg{width:25px;height:25px;display:block;margin:0 auto}
+.hm-top .fox{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px;background:#fff}
+.hm-top .fox svg{width:34px;height:34px;display:block}
+.b1,.rgo,.next,.mn-go{background:var(--green)!important;color:#fff!important;border:2px solid var(--ink)!important;
+  box-shadow:4px 4px 0 var(--ink)!important;border-radius:14px!important;font-weight:700}
+.b2{border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;
+  border-radius:14px!important;font-weight:700;background:#fffdf7!important;color:var(--ink)!important}
+.b1:active,.b2:active,.rgo:active,.next:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)!important}
+.opts .opt,.opt{border:2px solid var(--ink)!important;border-radius:14px!important;
+  background:#fffdf7!important;box-shadow:3px 3px 0 rgba(32,36,46,.85)}
+.opt.dim{box-shadow:none;opacity:.55}
+.opt.ok{border-color:var(--green)!important;background:#e9f7ee!important}
+.opt.no{border-color:#c0392b!important;background:#fdecea!important}
+.opt .k{border:1.5px solid var(--ink);border-radius:9px;background:#fff}
+.pg,.pg2,.bar,.mode2 .mc .bar{border:1.5px solid var(--ink);border-radius:999px;background:#fff!important;overflow:hidden}
+#tab{background:#fffdf7!important;border-top:2px solid var(--ink)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#tab .i{font-size:0;line-height:0;filter:none!important}
+#tab .i svg{width:21px;height:21px;display:block;margin:0 auto}
+#tab b{color:#6c6a63}
+#tab b.on{color:var(--ink)}
+#tab b .i{opacity:.42}
+#tab b.on .i{opacity:1}
+.res h2{font-weight:800}
+.up{margin:16px 0 0;padding:14px 15px;background:#fff4cf;border:2.5px solid var(--ink);
+  border-radius:18px;box-shadow:5px 5px 0 var(--ink);text-align:left}
+.up b{display:block;font-size:15.5px}
+.up span{display:block;font-size:12.5px;color:#6b5a2a;margin:5px 0 11px;line-height:1.5}
+.up button{width:100%}
+.hm-qcard,.hm-qcard b,.hm-qcard span,.hm-qcard .qc1{color:var(--ink)!important}
+.hm-qcard .qc1{background:#fff3cf;border:1.5px solid var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.hm-qcard .qc1 svg{width:20px;height:20px;display:block}
+.hm-qcard .qc2 span{color:#7a7266!important}
+.sec{border-bottom:2px dashed rgba(32,36,46,.35);padding-bottom:6px}
+.toast{border:2px solid var(--ink);border-radius:12px;background:#20242e;color:#fff}
 </style>
 </head>
 <body>
@@ -1905,7 +1962,7 @@ Object.keys(Q).forEach(function(uid){
 var KEY='gk4',OLDKEY='gk3';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.10';
+var QB_VER='2026-12-31.11';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2134,7 +2191,7 @@ function render(){
 
 function tabbar(){
   var t=document.getElementById('tab');
-  var map=[['home','🎯','闯关'],['wrong','📕','错题本'],['report','📊','学习'],['checklist','✅','自检'],['mindmap','🧠','导图']];
+  var map=[['home','<svg viewBox="0 0 24 24"><path d="M6 20.5V4.2h10.4l-2.2 4.1 2.2 4.1H6" fill="#FFD166" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 20.5V3.6" stroke="#20242E" stroke-width="1.7" stroke-linecap="round"/></svg>','闯关'],['wrong','<svg viewBox="0 0 24 24"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="2.4" fill="#F7C6C0" stroke="#20242E" stroke-width="1.7"/><path d="M8.4 3.4v17.2" stroke="#20242E" stroke-width="1.7"/><path d="M11.6 8h5.2M11.6 11.6h5.2" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg>','错题本'],['report','<svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3" fill="#FFF6D6" stroke="#20242E" stroke-width="1.7"/><path d="M7.6 16.4v-4M12 16.4V7.6M16.4 16.4v-6.4" stroke="#20242E" stroke-width="2" stroke-linecap="round"/></svg>','学习'],['checklist','<svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3.4" fill="#D8F0DA" stroke="#20242E" stroke-width="1.7"/><path d="M8 12.4l2.8 2.8L16.4 9" fill="none" stroke="#20242E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>','自检'],['mindmap','<svg viewBox="0 0 24 24"><path d="M12 6.4v5.2M12 11.6H7.2v3.2M12 11.6h4.8v3.2" fill="none" stroke="#20242E" stroke-width="1.7"/><circle cx="12" cy="4.6" r="2.6" fill="#CFE0FF" stroke="#20242E" stroke-width="1.6"/><circle cx="7.2" cy="17.4" r="2.4" fill="#FFE0A3" stroke="#20242E" stroke-width="1.6"/><circle cx="16.8" cy="17.4" r="2.4" fill="#B9E4C9" stroke="#20242E" stroke-width="1.6"/></svg>','导图']];
   t.innerHTML=map.map(function(m){
     var on=(S.view===m[0])||(m[0]==='home'&&['subject','unit','quiz','result'].indexOf(S.view)>=0);
     return '<b class="'+(on?'on':'')+'"><span class="i">'+m[1]+'</span>'+m[2]+'</b>'
@@ -2187,7 +2244,7 @@ function recOf(subId){
   return list.filter(function(u){return !starOf(u.id,'base')})[0]||list[0]
 }
 
-var HM_ICON={geo:'🌏',bio:'🌿',his:'📜',chn:'📖',eng:'🎧'};
+var HM_ICON={geo:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="#A8DADC" stroke="#20242E" stroke-width="1.7"/><path d="M12 3.4c3.1 3.1 3.1 14.1 0 17.2M12 3.4c-3.1 3.1-3.1 14.1 0 17.2M3.5 9.6h17M3.5 14.4h17" fill="none" stroke="#20242E" stroke-width="1.2"/></svg>',bio:'<svg viewBox="0 0 24 24"><path d="M20 4C11 4 4.5 8.6 4.5 15.6c0 2.1.7 3.7 1.5 4.7 2.6.3 5.6-.6 8.4-3.2C17.3 14.3 19 9.4 20 4Z" fill="#B9E4C9" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.2 19.8C9 14.4 13 10.2 17.8 6.2" fill="none" stroke="#20242E" stroke-width="1.5" stroke-linecap="round"/></svg>',his:'<svg viewBox="0 0 24 24"><rect x="5.2" y="3.2" width="13.6" height="17.6" rx="2.4" fill="#EAD9BC" stroke="#20242E" stroke-width="1.7"/><path d="M9 8.2h6M9 12h6M9 15.8h3.6" stroke="#20242E" stroke-width="1.5" stroke-linecap="round"/></svg>',chn:'<svg viewBox="0 0 24 24"><path d="M3.2 5.6c0-.8.7-1.4 1.5-1.4H11v14.6H4.9c-.5 0-1 .3-1.2.8l-.5-.7V5.6Z" fill="#FFE0A3" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><path d="M20.8 5.6c0-.8-.7-1.4-1.5-1.4H13v14.6h6.1c.5 0 1 .3 1.2.8l.5-.7V5.6Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/></svg>',eng:'<svg viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="12.6" rx="3.6" fill="#CFE0FF" stroke="#20242E" stroke-width="1.7"/><path d="M8.4 16.8 7.2 20l4.2-3.2" fill="#CFE0FF" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><text x="12" y="13.4" font-size="8.6" font-weight="700" text-anchor="middle" fill="#20242E" font-family="system-ui,sans-serif">A</text></svg>'};
 var HM_ACH=[['first','🚩','首次通关'],['streak','🔥','连续 3 天'],['perfect','⭐','一关满星'],['clear','🛡','错题清空']];
 
 /* 今天做完了几关 / 挑战关是否完成（finish 里写，跨天自动归零） */
@@ -2279,7 +2336,7 @@ function viewHome(){
   var pool=shortQ.length?shortQ:QUOTES;
   var q=pool[Math.floor((now.getMonth()*31+now.getDate())%pool.length)];
   var h='<div class="hm-top"><div class="who"><div class="dt">'+(now.getMonth()+1)+'月'+now.getDate()+'日 · '+wk+'</div>'
-   +'<h1>今天也来闯一关吧 🌿</h1></div><div class="fox">🦊</div></div>';
+   +'<h1>今天也来闯一关吧 🌿</h1></div><div class="fox"><svg viewBox="0 0 24 24"><path d="M5 5.2 7.6 10h8.8L19 5.2l.9 9.2c0 3-3.1 5.4-7.9 5.4S4.1 17.4 4.1 14.4L5 5.2Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.4" cy="13.6" r="1.2" fill="#20242E"/><circle cx="14.6" cy="13.6" r="1.2" fill="#20242E"/><path d="M10.4 16.6c1 .8 2.2.8 3.2 0" fill="none" stroke="#20242E" stroke-width="1.4" stroke-linecap="round"/></svg></div></div>';
 
   /* 今日任务大卡：推荐胶囊 + 今日一句卡（第五十三节 53.1） */
   var c1=(x.fin||0)>0,c2=(x.rev||0)>0,c3=(x.chal||0)>0;
@@ -2293,7 +2350,7 @@ function viewHome(){
    +'<span class="hm-chip'+(c3?' on':'')+'">'+(c3?'✓':'③')+' 挑战 1 关</span></div>'
    +'<button class="hm-main" id="hmGo"><span>'+(res?'继续上次 · 第 '+(res.qi+1)+' 题':'开始今日第一关')+'</span><i>→</i></button>'
    +'<div class="hm-rec"><span>⏱ 约 2 分钟 · 推荐：'+(rec?(subOf(rec.u.s).n+' · 第'+(rec.u.num||'')+'章'):'先选一科')+'</span></div>'
-   +'<div class="hm-qcard"><div class="qc1">📖</div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
+   +'<div class="hm-qcard"><div class="qc1"><svg viewBox="0 0 24 24"><path d="M3.2 5.6c0-.8.7-1.4 1.5-1.4H11v14.6H4.9c-.5 0-1 .3-1.2.8l-.5-.7V5.6Z" fill="#FFE0A3" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/><path d="M20.8 5.6c0-.8-.7-1.4-1.5-1.4H13v14.6h6.1c.5 0 1 .3 1.2.8l.5-.7V5.6Z" fill="#FFC85C" stroke="#20242E" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="qc2"><b>「'+(q?q.t:'')+'」</b>'
    +'<span>'+(q?q.s:'')+' · 今日一句</span></div></div>'
    +'</div>';
 
@@ -2631,6 +2688,11 @@ function bindQuiz(){
         else finish(u,list);
       };
       S.ans.push({ok:ok});
+      if(S.mode==='base'&&!S.advHint){
+        var _dn=S.ans.length,_rt=S.ans.filter(function(a){return a.ok}).length;
+        if(_dn>=3&&_rt===_dn&&_dn<list.length){S.advHint=1;
+          setTimeout(function(){toast('连对 '+_dn+' 题，这关做完直接去拔高关')},600)}
+      }
       progSave();
     };
   });
@@ -2722,6 +2784,13 @@ function viewResult(){
    +'<div><b>'+Math.round(r.right/r.total*100)+'%</b><span>正确率</span></div>'
    +'<div><b>'+r.wrongN+'</b><span>进错题本</span></div></div>';
   if(r.u&&r.u.zj)h+='<div class="note" style="background:#f8f7f4;border-color:#eae9e5;color:#5a5a5e;margin:14px 0 0">本份覆盖：'+r.u.d+'。答错的题已进错题本，可以按它对应的章节回课本查。</div>';
+  var _acc=Math.round(r.right/r.total*100);
+  var _isBase=(r.mode==='base'&&r.u&&!r.u.zj&&!r.u.cu&&!r.u.mz);
+  if(_isBase&&_acc>=80){
+    h+='<div class="up"><b>基础关拿下 '+_acc+'% · 该上难度了</b>'
+     +'<span>同一个考点换情境再考一遍——拔高关能答对，才算真的会了。</span>'
+     +'<button class="b1" id="goAdv">去挑战拔高关 ›</button></div>';
+  }
   if(r.q){
     var _left=r.q.list.length-r.q.pos;
     h+='<div class="note" style="background:#f2faf3;border-color:#c6e7cc;color:#2b6b3a;margin:14px 0 0">'
@@ -3539,6 +3608,7 @@ document.addEventListener('click',function(ev){
     if(!qsOf(_cu,'cust').length){toast('还没生成：把反馈发给豆包，下一版就出在这里');return}
     openQuiz(_cu,'cust');
   }
+  if(t.id==='goAdv'&&S.lastRes&&S.lastRes.u){openQuiz(S.lastRes.u.id,'adv');return}
   if(t.id==='again'){progClear(progKey());S.qi=0;S.ans=[];S.permQ=null;S.view='quiz';render();window.scrollTo(0,0)}
   if(t.id==='bw'){S.view='wrong';render();window.scrollTo(0,0)}
   if(t.id==='bs'){
