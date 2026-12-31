@@ -544,8 +544,18 @@ html[data-theme="anime"] #avClose{background:linear-gradient(160deg,#5aa9f2,#4a7
 .tip .tnx{position:absolute;right:10px;top:9px;font-size:11.5px;color:#b5813f;background:rgba(255,255,255,.75);
   border-radius:10px;padding:3px 8px;cursor:pointer;border:1px solid #f0e0c2}
 .tip .tnx:active{transform:scale(.96)}
+html[data-theme="sticker"] .tip .tnx{border:2px solid #20242E;border-radius:8px;color:#20242E;font-weight:800;background:#fff;box-shadow:1.5px 1.5px 0 #20242E}
+html[data-theme="anime"] .tip .tnx{border-color:#dcd4fb;color:#6b57c9;background:#fbfaff}
 /* 学科页 */
 .sb-top{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
+.sb-top .bk,.sb-top .ct{font-size:13px;font-weight:700;color:#3d3d42;background:#fff;border:1px solid #eae7dd;
+  padding:5px 11px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.sb-top .bk:active,.sb-top .ct:active{transform:scale(.94)}
+.sb-top .bk{color:#8a8578}
+.sb-top .ct{color:#1f6b3d}
+html[data-theme="sticker"] .sb-top .bk,html[data-theme="sticker"] .sb-top .ct{border:2px solid #20242E;box-shadow:2px 2px 0 #20242E;color:#20242E;font-weight:800}
+html[data-theme="anime"] .sb-top .bk,html[data-theme="anime"] .sb-top .ct{border-color:#e2ddff;color:#5d4bc4;box-shadow:0 2px 8px rgba(120,110,255,.12)}
+html[data-theme="anime"] .sb-top .bk{color:#8b86a8}
 .sb-hero{border-radius:24px;padding:15px 16px 16px;color:#fff;position:relative;overflow:hidden;
   box-shadow:0 8px 22px rgba(0,0,0,.16)}
 .sb-hero:before{content:"";position:absolute;left:-40px;top:-50px;width:170px;height:170px;border-radius:50%;
@@ -2294,7 +2304,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2026-12-31.37';
+var QB_VER='2026-12-31.38';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -2950,7 +2960,7 @@ function viewSubject(){
   var rec=recOf(s.id);
   var BOOK={geo:'中国地理 · 共 5 章',bio:'生物与环境／植物的生活',his:'中国近现代史 · 8 个单元',
             chn:'统编五四制 · 6 个单元',eng:'2024 新教材 · 7 个 Unit'};
-  var h='<div class="sb-top"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span><span class="ct">换一科</span></div>';
+  var h='<div class="sb-top"><span class="bk" data-back="1">‹ 返回</span><span style="flex:1"></span><span class="ct" id="sbSwap" role="button">换一科 ›</span></div>';
   h+='<div class="sb-hero" style="background:'+s.c+'">'
    +'<div class="sb-hd"><div class="sb-ic">'+HM_ICON[s.id]+'</div>'
    +'<div><h1>'+s.n+'<span class="sb-lv">'+lvOf(ss.got)+'</span></h1></div></div>'
@@ -4286,6 +4296,11 @@ document.addEventListener('visibilitychange',function(){
 document.addEventListener('click',function(ev){
   var t=ev.target;
   if(t.id==='nextUnit'){queueNext()}
+  if(t.id==='sbSwap'){
+    var _o=SUB.map(function(x){return x.id}),_i=_o.indexOf(S.sub);
+    S.sub=_o[(_i+1)%_o.length];S.view='subject';render();window.scrollTo(0,0);
+    toast('已切到 '+subOf(S.sub).n);return
+  }
   if(t.id==='needBtn'){
     var _q=t.dataset.qid,_w=ST.wrong[_q];
     if(!_w){toast('先答错一次才会进错题本');return}
