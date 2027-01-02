@@ -2181,7 +2181,7 @@ var _genWiped=false;
 var GEN='2026-12-31.28';
 /* 题库版本：每次我加题/改题都改这里 + 重新发布；页面底部显示，孩子看到版本变了就知道该刷新 */
 
-var QB_VER='2027-01-02.60';
+var QB_VER='2027-01-02.61';
 
 /* 错因口径（22.2 + 23.2②）：答错后单选一次，用来区分"审题问题"和"概念问题" */
 var CAUSES=[
@@ -3030,9 +3030,12 @@ function viewQuiz(){
   var _rm=function(m){return !!m&&String(m).replace(/<[^>]+>/g,'').replace(/\s/g,'').length>6};
   if(_rm(q.mat))h+='<div class="mat">'+q.mat+'</div>';
   else{
-    var _mt='';
-    for(var _i=S.qi-1;_i>=0;_i--){if(_rm(list[_i].mat)){_mt=list[_i].mat;break}}
-    if(_mt)h+='<details class="matref"><summary>▸ 回看本组材料</summary><div class="mat" style="margin:8px 0 0">'+_mt+'</div></details>';
+    var _gn=q.tag?parseInt((String(q.tag).match(/第(\d+)[题问]/)||[])[1]||'1',10):1;
+    if(_gn>1){
+      var _mt='';
+      for(var _i=S.qi-1;_i>=0;_i--){if(_rm(list[_i].mat)){_mt=list[_i].mat;break}}
+      if(_mt)h+='<details class="matref"><summary>▸ 回看本组材料</summary><div class="mat" style="margin:8px 0 0">'+_mt+'</div></details>';
+    }
   }
   if(q.tag)h+='<div class="askno">'+q.tag+'</div>';
   if(q.t)h+='<div class="qtype">'+q.t+'题</div>';
